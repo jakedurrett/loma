@@ -157,7 +157,7 @@ main > .blk:first-child:not(.flush) { padding-top: var(--section); }
 .blk.band.gap-element { margin-bottom: var(--element); }
 
 /* Rich text */
-.rt { display: grid; gap: var(--element); }
+.rt { --rt-gap: var(--element); display: grid; gap: var(--rt-gap); }
 .rt > * { min-width: 0; }
 .rt p { white-space: pre-line; }
 .rt h2, .rt h3 { font: 500 var(--d4) var(--font-display); letter-spacing: -0.01em; margin-top: var(--text-l); }
@@ -169,12 +169,15 @@ main > .blk:first-child:not(.flush) { padding-top: var(--section); }
 .rt blockquote { font: 500 22px/1.4 var(--font-display); letter-spacing: -0.015em; border-top: 2px solid var(--mustard); padding-top: var(--group); }
 .rt > figure.emdash-image { display: grid; gap: var(--text-m); margin: 0; }
 .rt > figure > img { max-width: 100%; height: auto; }
+/* A photo in running text sits a block away from the paragraphs around it. */
+.rt > figure.emdash-image:not(:first-child) { margin-top: calc(var(--block) - var(--rt-gap)); }
+.rt > figure.emdash-image:not(:last-child) { margin-bottom: calc(var(--block) - var(--rt-gap)); }
 /* Doubled classes outrank EmDash's scoped caption rule (0,3,1), whatever the stylesheet order. */
 .rt.rt > .emdash-image.emdash-image > figcaption { margin: 0; font: 400 16px/1.4 var(--font-ui); color: inherit; text-align: left; }
 .rt-lead > p { font: 400 var(--lead)/1.45 var(--font-body); }
 .rt-mixed > p:first-child { font: 400 var(--lead)/1.45 var(--font-body); }
-.rt-small { font: 400 16px/1.6 var(--font-body); gap: var(--text-l); }
-.rt-compact { gap: var(--text-l); }
+.rt-small { --rt-gap: var(--text-l); font: 400 16px/1.6 var(--font-body); }
+.rt-compact { --rt-gap: var(--text-l); }
 .rt-compact h4 { margin-top: var(--text-l); margin-bottom: calc(var(--text-s) - var(--text-l)); }
 .rt-compact h4:first-child { margin-top: 0; }
 .drop > p:first-of-type::first-letter { -webkit-initial-letter: 3; initial-letter: 3; margin-right: 0.12em; font-family: var(--font-display); font-weight: 400; color: var(--lake); }
