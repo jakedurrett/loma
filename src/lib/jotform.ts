@@ -15,13 +15,19 @@ interface Block {
 }
 
 /**
- * A rich-text paragraph that is nothing but one JotForm link becomes the form itself.
- * The link text names the form (the iframe's title).
+ * A rich-text paragraph that is nothing but a JotForm link (or a pasted JotForm address)
+ * becomes the form itself. Linked text names the form (the iframe's title).
  */
-export function formLink(block: Block): { url: string; name: string } | undefined {
-	if (block._type !== "block" || block.markDefs?.length !== 1) return;
-	const [def] = block.markDefs;
-	const text = block.children?.map((c) => c.text ?? "").join("").trim();
+export function formLink(block: Block, fallbackName = "Form"): { url: string; name: string } | undefined {
+	if (block._type !== "block") return;
+	const text = block.children?.map((c) => c.text ?? "").join("").trim() ?? "";
+	const defs = block.markDefs ?? [];
+	if (defs.length === 0) {
+		const url = jotformUrl(text);
+		return url && !/\s/.test(text) ? { url, name: fallbackName } : undefined;
+	}
+	if (defs.length !== 1) return;
+	const [def] = defs;
 	const url = def._type === "link" ? jotformUrl(def.href) : undefined;
 	const whole = block.children?.every((c) => !c.text?.trim() || c.marks?.includes(def._key));
 	return url && text && whole ? { url, name: text } : undefined;
