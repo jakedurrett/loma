@@ -26,6 +26,18 @@
 	"exports": {
 		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
 	},
+	// Preview deploys (site-build) read only this block, not the bindings above.
+	// They share production's database, media and sessions, per the Playbook.
+	"previews": {
+		"d1_databases": [
+			{ "binding": "DB", "database_name": "loma-site", "database_id": "12328a74-f407-49d3-89d0-12907d8f0a90" },
+		],
+		"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "loma-media" }],
+		"kv_namespaces": [{ "binding": "SESSION", "id": "8c5abd0554074e299044470032cef25f" }],
+		"durable_objects": {
+			"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+		},
+	},
 	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
 	// "worker_loaders": [{ "binding": "LOADER" }],
 	// General maintenance cron trigger
