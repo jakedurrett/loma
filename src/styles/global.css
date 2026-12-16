@@ -49,7 +49,8 @@
 	--bg: var(--cream);
 	--fg: var(--ink);
 	--fg-soft: var(--soft);
-	--link-hover: var(--lake);
+	--link-line: var(--mustard);
+	--link-hover: var(--green);
 	--line: var(--rule);
 	--focus-ring: var(--ink);
 }
@@ -68,12 +69,12 @@
 }
 
 /* Surfaces. Dark surfaces flip text and focus colors; nested cards reset to light. */
-.on-green { --bg: var(--green); --fg: var(--cream); --fg-soft: var(--on-dark-soft); --line: var(--on-dark-rule); --focus-ring: var(--mustard); --link-hover: var(--mustard); }
-.on-ink { --bg: var(--ink); --fg: var(--cream); --fg-soft: var(--on-dark-soft); --line: var(--on-dark-rule); --focus-ring: var(--mustard); --link-hover: var(--mustard); }
-.on-paper, .on-mustard { --fg: var(--ink); --fg-soft: var(--soft); --line: var(--rule); --focus-ring: var(--ink); --link-hover: var(--lake); }
+.on-green { --bg: var(--green); --fg: var(--cream); --fg-soft: var(--on-dark-soft); --line: var(--on-dark-rule); --focus-ring: var(--mustard); --link-hover: var(--cream); }
+.on-ink { --bg: var(--ink); --fg: var(--cream); --fg-soft: var(--on-dark-soft); --line: var(--on-dark-rule); --focus-ring: var(--mustard); --link-hover: var(--cream); }
+.on-paper, .on-mustard { --fg: var(--ink); --fg-soft: var(--soft); --line: var(--rule); --focus-ring: var(--ink); --link-hover: var(--green); }
 .on-paper { --bg: var(--paper); }
-.on-mustard { --bg: var(--mustard); --fg-soft: var(--ink); --line: var(--ink); --link-hover: var(--ink); }
-.on-light { --fg: var(--ink); --fg-soft: var(--soft); --line: var(--rule); --focus-ring: var(--ink); --link-hover: var(--lake); }
+.on-mustard { --bg: var(--mustard); --fg-soft: var(--ink); --line: var(--ink); --link-line: var(--ink); --link-hover: var(--green); }
+.on-light { --fg: var(--ink); --fg-soft: var(--soft); --line: var(--rule); --focus-ring: var(--ink); --link-hover: var(--green); }
 [class*="on-"] { background: var(--bg); color: var(--fg); }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -84,9 +85,9 @@ img, svg, video, iframe { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3, h4, h5, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
 ul, ol { padding: 0; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: text-decoration-thickness var(--ease), text-decoration-color var(--ease), color var(--ease); }
-/* Hover: the underline thickens and takes the surface's accent (lake on light, mustard on dark). */
-a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--link-hover); }
+a { color: inherit; text-decoration-color: var(--link-line); text-decoration-thickness: 2px; text-underline-offset: 0.18em; transition: text-decoration-thickness var(--ease), text-decoration-color var(--ease), color var(--ease); }
+/* Links carry a 2px mustard underline, like the site's mustard rules; on hover it turns green (cream on dark). */
+a:hover { text-decoration-color: var(--link-hover); }
 a:active { color: var(--green); }
 .on-green a:active, .on-ink a:active { color: var(--mustard); }
 :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
@@ -121,7 +122,7 @@ p, li { text-wrap: pretty; }
 .t-time-m { font: 400 16px/1.4 var(--font-mono); }
 .t-time-s { font: 400 12px/1.4 var(--font-mono); }
 .t-badge { font: 500 12px/1.2 var(--font-ui); }
-.link { font: 600 16px/1.4 var(--font-ui); text-decoration: underline; text-underline-offset: 0.25em; }
+.link { font: 600 16px/1.4 var(--font-ui); text-decoration-line: underline; text-underline-offset: 0.25em; }
 .soft { color: var(--fg-soft); }
 
 /* Layout */
