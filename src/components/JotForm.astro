@@ -20,19 +20,16 @@ const id = src && jotformId(src);
 ) : null}
 
 <script>
-	// JotForm's own handler sizes each form to its content (and follows it through conditional
-	// fields and errors). Fetched only on pages that have a form.
-	const forms = document.querySelectorAll<HTMLIFrameElement>("iframe[data-jotform][id]");
-	if (forms.length) {
-		const handler = document.createElement("script");
-		handler.src = "https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js";
-		handler.async = true;
-		handler.onload = () => {
-			const embed = (window as unknown as { jotformEmbedHandler?: (selector: string, base: string) => void }).jotformEmbedHandler;
-			for (const form of forms) embed?.(`iframe[id='${form.id}']`, "https://form.jotform.com/");
-		};
-		document.head.appendChild(handler);
-	}
+	// Each form posts "setHeight:<px>:<formId>" as its content changes (conditional fields,
+	// errors, the thank-you message). Size the matching frame from its own messages only.
+	// (JotForm's embed handler sent one form's height to another when a page had two.)
+	addEventListener("message", (e) => {
+		if (!/^https:\/\/([a-z0-9-]+\.)*jotform\.com$/i.test(e.origin) || typeof e.data !== "string") return;
+		const [kind, px, id] = e.data.split(":");
+		if (kind !== "setHeight" || !/^\d+$/.test(px)) return;
+		const frame = document.getElementById(`JotFormIFrame-${id}`) as HTMLIFrameElement | null;
+		if (frame?.contentWindow === e.source) frame.style.height = `${px}px`;
+	});
 </script>
 
 <style>
