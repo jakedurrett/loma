@@ -26,7 +26,7 @@ const v = Astro.props.value;
 
 <section class:list={["blk", band(v.background)]}>
 	<div class="wrap grid cols-halves">
-		{v.image && <Image class="portrait" image={v.image} sizes="(max-width: 639px) 100vw, 528px" />}
+		{v.image && <Image class="portrait sticky" image={v.image} sizes="(max-width: 639px) 100vw, 528px" />}
 		<div class:list={["card", "on-light", v.card_color === "Cream" ? "on-cream" : "on-paper"]}>
 			{v.heading && <h2 class="t-d3">{v.heading}</h2>}
 			<Rich value={v.body} class="rt-small" />

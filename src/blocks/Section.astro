@@ -53,6 +53,10 @@ const layouts: Record<string, Piece[][]> = {
 	"Right, under heading": [["image"], ["heading", "body", ...rest]],
 };
 const columns = layouts[placement] ?? [];
+// The supporting column (photo or table, no body text) stays pinned while the reading column scrolls.
+const present: Partial<Record<Piece, unknown>> = { image: v.image, rows: v.rows?.length };
+const pinned = (pieces: Piece[], i: number) =>
+	columns.length > 1 && ((v.sticky_left && i === 0) || (!pieces.includes("body") && pieces.some((p) => present[p])));
 const sizes = layout === "cols-halves" ? "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 528px" : "(max-width: 1023px) 100vw, 672px";
 const calloutClass = v.callout_color === "Green" ? "on-green" : "on-mustard";
 ---
@@ -60,7 +64,7 @@ const calloutClass = v.callout_color === "Green" ? "on-green" : "on-mustard";
 <section class:list={["blk", band(v.background), space(v.space_below)]} id={v.anchor_id || undefined}>
 	<div class:list={["wrap", layout ? ["grid", layout] : "single"]}>
 		{columns.map((pieces, i) => (
-			<div class:list={["col", { sticky: v.sticky_left && i === 0 && columns.length > 1 }]}>
+			<div class:list={["col", { sticky: pinned(pieces, i) }]}>
 				{pieces.map((piece) => {
 					switch (piece) {
 						case "heading":

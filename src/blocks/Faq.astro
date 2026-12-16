@@ -28,7 +28,7 @@ const aside = Boolean(v.aside_heading || v.aside_body?.length || v.aside_form_na
 <section class:list={["blk", band(v.background)]} id={v.anchor_id || undefined}>
 	<div class:list={["wrap", "grid", { "cols-halves": aside }]}>
 		{aside && (
-			<div class="col aside">
+			<div class="col aside sticky">
 				{v.aside_heading && <h2 class="t-d2">{v.aside_heading}</h2>}
 				<Rich value={v.aside_body} class="rt-small" />
 				<JotForm url={v.aside_form_url} name={v.aside_form_name} />

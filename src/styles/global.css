@@ -129,7 +129,8 @@ p, li { text-wrap: pretty; }
 .cols-halves { grid-template-columns: 1fr 1fr; }
 .cols-wide { grid-template-columns: 672fr 384fr; }
 .col { display: grid; gap: var(--group); align-content: start; min-width: 0; }
-.sticky { position: sticky; top: calc(var(--header) + var(--block)); }
+/* Pinned column: in two-column blocks, the supporting side (photo, table, form) rides along beside the reading side. */
+.sticky { position: sticky; top: calc(var(--header) + var(--block)); align-self: start; }
 .measure { max-width: 802px; }
 @media (max-width: 1023px) {
 	.t-d1, .t-d2, .t-d3 { white-space: normal; }
@@ -168,7 +169,8 @@ main > .blk:first-child:not(.flush) { padding-top: var(--section); }
 .rt blockquote { font: 500 22px/1.4 var(--font-display); letter-spacing: -0.015em; border-top: 2px solid var(--mustard); padding-top: var(--group); }
 .rt > figure.emdash-image { display: grid; gap: var(--text-m); margin: 0; }
 .rt > figure > img { max-width: 100%; height: auto; }
-.rt > .emdash-image > figcaption { margin: 0; font: 400 16px/1.4 var(--font-ui); color: inherit; text-align: left; }
+/* Doubled classes outrank EmDash's scoped caption rule (0,3,1), whatever the stylesheet order. */
+.rt.rt > .emdash-image.emdash-image > figcaption { margin: 0; font: 400 16px/1.4 var(--font-ui); color: inherit; text-align: left; }
 .rt-lead > p { font: 400 var(--lead)/1.45 var(--font-body); }
 .rt-mixed > p:first-child { font: 400 var(--lead)/1.45 var(--font-body); }
 .rt-small { font: 400 16px/1.6 var(--font-body); gap: var(--text-l); }
