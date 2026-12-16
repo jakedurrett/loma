@@ -45,6 +45,19 @@ const page = createPublicPageContext({
 		<Font cssVariable="--font-ui" />
 		<Font cssVariable="--font-mono" />
 		<EmDashHead page={page} />
+		<script is:inline>
+			// Motion only when the visitor allows it; the nav drops in on the first page of a visit.
+			if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+				const root = document.documentElement;
+				root.classList.add("motion");
+				try {
+					if (!sessionStorage.getItem("loma-intro")) {
+						root.classList.add("intro");
+						sessionStorage.setItem("loma-intro", "1");
+					}
+				} catch {}
+			}
+		</script>
 	</head>
 	<body>
 		<EmDashBodyStart page={page} />
@@ -54,5 +67,8 @@ const page = createPublicPageContext({
 		</main>
 		<Footer />
 		<EmDashBodyEnd page={page} />
+		<script>
+			import "../scripts/motion";
+		</script>
 	</body>
 </html>

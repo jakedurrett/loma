@@ -100,6 +100,12 @@ const rel = (target?: string) => (target === "_blank" ? "noopener noreferrer" : 
 	.notice { text-align: center; padding-block: 12px; }
 	.notice :global(p) { margin: 0; }
 	.notice :global(a) { font-weight: 600; margin-left: 0.35em; }
+	/* First page of a visit: the nav drops down from under the notice. The notice itself stays
+	   put, so it can still count as the page's first large paint. */
+	:global(.intro) .notice { position: relative; animation: over 0.9s; }
+	:global(.intro) .site-header { animation: drop 0.9s var(--story) both; }
+	@keyframes over { from, to { z-index: 51; } }
+	@keyframes drop { from { translate: 0 -100%; } }
 	.site-header { position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: 1px solid var(--rule); }
 	.bar { display: flex; align-items: center; justify-content: space-between; gap: var(--element); height: var(--header); }
 	.logo { display: block; flex: none; }

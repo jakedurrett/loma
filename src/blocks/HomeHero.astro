@@ -17,7 +17,7 @@ const v = Astro.props.value;
 const schedule = v.schedule ?? [];
 ---
 
-<section class="blk flush home-hero">
+<section class="blk flush home-hero" data-intro>
 	<div class="side left on-green">
 		<div class="titles">
 			<h1 class="t-d2">{v.left_heading}</h1>
@@ -40,15 +40,15 @@ const schedule = v.schedule ?? [];
 		)}
 		{v.left_footer && <p class="t-serif-m footer">{v.left_footer}</p>}
 	</div>
-	<div class="side right on-paper">
+	<div class="side right on-paper" data-later>
 		<div class="titles">
 			<h2 class="t-d2">{v.right_heading}</h2>
 			{v.right_subhead && <p class="t-serif-l sub">{v.right_subhead}</p>}
 		</div>
 		{v.notes?.length ? (
 			<ul class="notes">
-				{v.notes.map((note) => (
-					<li data-color={note.color}>
+				{v.notes.map((note, i) => (
+					<li data-color={note.color} style={`--n: ${i}`}>
 						{note.time && <span class="t-time-s">{note.time}</span>}
 						<span>{note.text}</span>
 					</li>
@@ -94,6 +94,21 @@ const schedule = v.schedule ?? [];
 	.notes [data-color="Lake"] { background: var(--tint-lake); }
 	.notes [data-color="Sage"] { background: var(--tint-sage); }
 	.notes .t-time-s { color: var(--soft); }
+	/* Opening scene, about 2.5s: school, handled (headline, the day's card, live teachers), then
+	   the rest of life (headline, then the notes land one by one). The headline starts at once,
+	   so the largest paint is not held back. Stacked on smaller screens, the rest-of-life half
+	   sits below the fold, so there it waits for the scroll like the blocks after it. */
+	:global(.motion) .left :is(h1, .sub, .card, .footer) { animation: rise 1s var(--story) var(--at, 0ms) both; }
+	:global(.motion) .left .sub { --at: 180ms; }
+	:global(.motion) .card { --at: 360ms; --rise: 32px; animation-duration: 1.2s; }
+	:global(.motion) .footer { --at: 520ms; }
+	@media (min-width: 1024px) {
+		:global(.motion) .right :is(h2, .sub) { animation: rise 1s var(--story) var(--at, 620ms) both; }
+		:global(.motion) .right .sub { --at: 800ms; }
+		:global(.motion) .notes li { animation: land 0.8s var(--story) calc(960ms + var(--n) * 80ms) both; }
+	}
+	:global(.motion) .notes li:global(.is-in) { animation-name: land; animation-duration: 0.8s; }
+	@keyframes land { from { opacity: 0; translate: 0 -14px; scale: 1.08; } }
 	@media (max-width: 1023px) {
 		.home-hero { grid-template-columns: 1fr; }
 		.left, .right { padding-inline: var(--margin); }

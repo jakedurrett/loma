@@ -9,7 +9,7 @@ interface Props {
 const { headline, intro, image, image_caption, image_shape } = Astro.props.value;
 ---
 
-<header class="blk hero">
+<header class="blk hero" data-intro>
 	<div class="wrap">
 		<h1 class="t-d1">{headline}</h1>
 		<Rich value={intro} class="rt-lead measure" />
@@ -20,4 +20,8 @@ const { headline, intro, image, image_caption, image_shape } = Astro.props.value
 <style>
 	.hero { padding-bottom: var(--block-l); }
 	.wrap { display: grid; gap: var(--group); }
+	/* Opening scene: headline (at once, so the largest paint is not held back), intro, photo. */
+	:global(.motion) .wrap > * { animation: rise 1s var(--story) var(--at, 0ms) both; }
+	:global(.motion) .wrap > :global(.rt) { --at: 180ms; }
+	:global(.motion) .wrap > :global(.fig) { --at: 360ms; --rise: 32px; animation-duration: 1.3s; }
 </style>
