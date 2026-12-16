@@ -1,0 +1,96 @@
+---
+import Rich from "../components/Rich.astro";
+import { band } from "../lib/surface";
+import { shift } from "../lib/time";
+import { ui } from "../ui";
+
+interface Props {
+	value: {
+		heading?: string;
+		body?: unknown[];
+		zones?: { label: string; offset?: number }[];
+		rows?: { table?: string; time?: string; title?: string; description?: string; is_break?: boolean }[];
+		background?: string;
+	};
+	blockKey: string;
+}
+const v = Astro.props.value;
+const zones = v.zones?.length ? v.zones : [{ label: "", offset: 0 }];
+// A row whose table title differs from the one above starts a new table.
+const tables: { title?: string; rows: NonNullable<typeof v.rows> }[] = [];
+for (const row of v.rows ?? []) {
+	if (!tables.length || (row.table && row.table !== tables.at(-1)!.title)) tables.push({ title: row.table, rows: [] });
+	tables.at(-1)!.rows.push(row);
+}
+---
+
+<section class:list={["blk", band(v.background)]} data-schedule>
+	<div class="wrap grid cols-narrow">
+		<div class="col sticky">
+			{v.heading && <h2 class="t-d3">{v.heading}</h2>}
+			<Rich value={v.body} class="rt-small soft" />
+			{zones.length > 1 && (
+				<div class="zones" role="group" aria-label={ui.timeZone}>
+					{zones.map((z, i) => <button type="button" class="toggle t-ui" aria-pressed={i === 0 ? "true" : "false"} data-zone={i}>{z.label}</button>)}
+				</div>
+			)}
+		</div>
+		<div class="col tables">
+			{tables.map((table) => (
+				<table>
+					{table.title && <caption class="t-label sb">{table.title}</caption>}
+					<tbody>
+						{table.rows.map((row) => (
+							<tr class:list={{ break: row.is_break }}>
+								<th scope="row" class="t-time-m">
+									{zones.map((z, i) => <span data-zone={i} hidden={i > 0}>{row.time && shift(row.time, z.offset ?? 0)}</span>)}
+								</th>
+								<td>
+									<span class:list={["t-body", row.is_break ? "soft" : "title"]}>{row.title}</span>
+									{row.description && <span class="t-small soft desc">{row.description}</span>}
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			))}
+		</div>
+	</div>
+</section>
+
+<script>
+	for (const schedule of document.querySelectorAll<HTMLElement>("[data-schedule]")) {
+		const buttons = schedule.querySelectorAll<HTMLButtonElement>("button[data-zone]");
+		for (const button of buttons) {
+			button.addEventListener("click", () => {
+				for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+				for (const time of schedule.querySelectorAll<HTMLElement>("th [data-zone]")) time.hidden = time.dataset.zone !== button.dataset.zone;
+			});
+		}
+	}
+</script>
+
+<style>
+	.zones { display: flex; flex-wrap: wrap; gap: var(--text-xs); }
+	.toggle { min-width: 92px; min-height: 40px; padding-inline: 14px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); transition: background var(--ease); }
+	.toggle:hover { background: var(--white); }
+	.toggle:active { background: var(--rule); }
+	.toggle[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+	.tables { gap: var(--block); }
+	table { width: 100%; border-collapse: collapse; }
+	caption { text-align: left; padding-bottom: var(--text-m); border-bottom: 2px solid var(--ink); }
+	th, td { padding-block: var(--element); border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+	th { width: calc(128px + var(--element)); padding-right: var(--element); font-weight: 400; color: var(--lake); white-space: nowrap; }
+	td span { display: block; }
+	caption.sb { font-weight: 600; }
+	.desc { margin-top: var(--text-xs); }
+	.title { font-weight: 600; }
+	@media (max-width: 639px) {
+		.zones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+		.toggle { min-width: 0; border-radius: 0; margin-left: -1px; }
+		.toggle:first-child { border-radius: var(--radius) 0 0 var(--radius); margin-left: 0; }
+		.toggle:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+		tr { display: grid; gap: var(--text-xs); padding-block: var(--element); border-bottom: 1px solid var(--line); }
+		th, td { padding: 0; border: 0; width: auto; }
+	}
+</style>

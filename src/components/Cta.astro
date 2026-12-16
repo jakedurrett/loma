@@ -1,0 +1,17 @@
+---
+interface Props {
+	button_label?: string;
+	button_url?: string;
+	link_label?: string;
+	link_url?: string;
+	mustard?: boolean;
+}
+const { button_label, button_url, link_label, link_url, mustard } = Astro.props;
+---
+
+{(button_label || link_label) && (
+	<div class="cta">
+		{button_label && button_url && <a class:list={["btn", { "btn-mustard": mustard }]} href={button_url}>{button_label}</a>}
+		{link_label && link_url && <a class="link" href={link_url}>{link_label}</a>}
+	</div>
+)}

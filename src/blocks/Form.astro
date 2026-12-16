@@ -1,0 +1,44 @@
+---
+import JotForm from "../components/JotForm.astro";
+import Quote from "../components/Quote.astro";
+import Rich from "../components/Rich.astro";
+import { band } from "../lib/surface";
+
+interface Props {
+	value: {
+		heading?: string;
+		body?: unknown[];
+		quotes?: { quote: string; name: string; detail?: string }[];
+		footnote?: unknown[];
+		form_title?: string;
+		form_intro?: string;
+		form_name?: string;
+		form_url?: string;
+		background?: string;
+		anchor_id?: string;
+	};
+}
+const v = Astro.props.value;
+const boxed = Boolean(v.form_title || v.form_intro);
+---
+
+<section class:list={["blk", band(v.background)]} id={v.anchor_id || undefined}>
+	<div class:list={["wrap", "grid", boxed ? "cols-halves" : "cols-narrow"]}>
+		<div class="col">
+			{v.heading && <h2 class:list={[boxed ? "t-subhead" : "t-d2"]}>{v.heading}</h2>}
+			<Rich value={v.body} class={boxed ? "rt-small" : undefined} />
+			{v.quotes?.map((q) => <Quote {...q} />)}
+			<Rich value={v.footnote} class="rt-small" />
+		</div>
+		<div class:list={["col", { box: boxed }]}>
+			{v.form_title && <h3 class="t-subhead">{v.form_title}</h3>}
+			{v.form_intro && <p class="t-small">{v.form_intro}</p>}
+			<JotForm url={v.form_url} name={v.form_name} />
+		</div>
+	</div>
+</section>
+
+<style>
+	.box { gap: var(--text-m); padding: var(--element); border: 1px solid var(--line); }
+	.box h3 + p { margin-bottom: var(--text-m); }
+</style>

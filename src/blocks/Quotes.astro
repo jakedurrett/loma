@@ -1,0 +1,28 @@
+---
+import Quote from "../components/Quote.astro";
+import { band } from "../lib/surface";
+
+interface Props {
+	value: { heading?: string; columns?: string; items?: { quote: string; name: string; detail?: string }[]; background?: string };
+}
+const { heading, columns = "2", items = [], background } = Astro.props.value;
+const single = columns === "1";
+---
+
+{items.length > 0 && (
+	<section class:list={["blk", band(background)]}>
+		<div class="wrap">
+			{heading && <h2 class="t-d3">{heading}</h2>}
+			<div class:list={["list", { single }]}>
+				{items.map((q) => <Quote {...q} size={single ? "l" : "m"} stacked={!single} />)}
+			</div>
+		</div>
+	</section>
+)}
+
+<style>
+	.wrap { display: grid; gap: var(--block); }
+	.list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--block) var(--gutter); }
+	.single { grid-template-columns: 1fr; }
+	@media (max-width: 639px) { .list { grid-template-columns: 1fr; } }
+</style>

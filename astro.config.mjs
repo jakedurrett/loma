@@ -1,8 +1,20 @@
 import cloudflare from "@astrojs/cloudflare";
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
+
+const page = { maxAge: 600, swr: 60 };
+const font = (name, cssVariable, weights, styles = ["normal"]) => ({
+	provider: fontProviders.fontsource(),
+	name,
+	cssVariable,
+	weights,
+	styles,
+	subsets: ["latin"],
+	fallbacks: [cssVariable === "--font-ui" ? "sans-serif" : cssVariable === "--font-mono" ? "monospace" : "serif"],
+});
 
 export default defineConfig({
 	output: "server",
@@ -11,6 +23,14 @@ export default defineConfig({
 		layout: "constrained",
 		responsiveStyles: true,
 	},
+	fonts: [
+		font("Newsreader", "--font-display", [400, 500]),
+		font("Source Serif 4", "--font-body", [400, 600], ["normal", "italic"]),
+		font("Outfit", "--font-ui", [400, 500, 600]),
+		font("Courier Prime", "--font-mono", [400]),
+	],
+	cache: { provider: cacheCloudflare() },
+	routeRules: { "/": page, "/[slug]": page },
 	integrations: [
 		react(),
 		emdash({

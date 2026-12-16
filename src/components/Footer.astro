@@ -1,0 +1,53 @@
+---
+import { getMenuWithCacheHint, getWidgetAreaWithCacheHint } from "emdash";
+import { PortableText } from "emdash/ui";
+
+const areas = await Promise.all([getWidgetAreaWithCacheHint("footer-brand"), getWidgetAreaWithCacheHint("footer-info")]);
+const columns = await Promise.all(
+	areas.map(async ({ data, cacheHint }) => {
+		if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+		return Promise.all(
+			(data?.widgets ?? []).map(async (widget) => {
+				if (widget.type !== "menu" || !widget.menuName) return { widget, items: [] };
+				const menu = await getMenuWithCacheHint(widget.menuName);
+				if (Astro.cache?.enabled) Astro.cache.set(menu.cacheHint);
+				return { widget, items: menu.data?.items ?? [] };
+			}),
+		);
+	}),
+);
+---
+
+<footer class="site-footer on-ink">
+	<div class="wrap grid cols-halves">
+		{columns.map((widgets) => (
+			<div class="col">
+				{widgets.map(({ widget, items }) => (
+					<div class="widget">
+						{widget.title && <h2 class="t-small widget-title">{widget.title}</h2>}
+						{widget.type === "content" && <div class="rt rt-small"><PortableText value={widget.content} /></div>}
+						{items.length > 0 && (
+							<ul class="t-small">
+								{items.map((item) => <li><a href={item.url} target={item.target}>{item.label}</a></li>)}
+							</ul>
+						)}
+					</div>
+				))}
+			</div>
+		))}
+	</div>
+</footer>
+
+<style>
+	.site-footer { padding-block: var(--section); }
+	.col { gap: var(--group); }
+	.widget { display: grid; gap: var(--text-s); }
+	.widget-title { font-weight: 600; }
+	.widget ul { display: grid; gap: var(--text-s); list-style: none; }
+	.widget a { text-decoration: underline; }
+	.widget a:hover { text-decoration-thickness: 2px; }
+	.widget :global(.rt h2) { font: 500 var(--d4) var(--font-display); margin: 0; }
+	.widget :global(.rt img) { width: 229px; }
+	.widget :global(.rt figure) { margin-bottom: var(--group); }
+	.col:first-child .widget:first-child :global(.rt) { gap: 0; }
+</style>

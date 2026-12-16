@@ -1,0 +1,19 @@
+---
+import Cta from "../components/Cta.astro";
+import { band } from "../lib/surface";
+
+interface Props {
+	value: { heading: string; body?: string; button_label?: string; button_url?: string; link_label?: string; link_url?: string; background?: string };
+}
+const v = Astro.props.value;
+---
+
+<section class:list={["blk", band(v.background)]}>
+	<div class="wrap grid cols-narrow">
+		<h2 class="t-d2">{v.heading}</h2>
+		<div class="col">
+			{v.body && <p class="t-lead">{v.body}</p>}
+			<Cta {...v} />
+		</div>
+	</div>
+</section>

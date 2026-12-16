@@ -1,0 +1,21 @@
+---
+interface Props {
+	value: { label?: string; links?: { label: string; url: string }[] };
+}
+const { label, links = [] } = Astro.props.value;
+---
+
+{links.length > 0 && (
+	<nav class="blk jump" aria-label={label}>
+		<div class="wrap bar">
+			{label && <span class="t-label soft" aria-hidden="true">{label}</span>}
+			<ul>{links.map((l) => <li><a class="link" href={l.url}>{l.label}</a></li>)}</ul>
+		</div>
+	</nav>
+)}
+
+<style>
+	.bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--text-l) var(--element); padding-block: var(--element); border-block: 1px solid var(--line); }
+	ul { display: flex; flex-wrap: wrap; gap: var(--text-s) var(--element); list-style: none; }
+	.link { text-decoration-color: var(--mustard); text-decoration-thickness: 2px; }
+</style>

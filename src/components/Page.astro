@@ -1,0 +1,19 @@
+---
+import { getSeoMeta, getSiteSettings } from "emdash";
+import type { ContentEntry } from "emdash";
+import { Blocks } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import { blocks, groupGrades } from "../blocks";
+
+interface Props {
+	entry: ContentEntry<import("emdash").EmDashCollections["pages"]>;
+}
+const { entry } = Astro.props;
+const { title: siteTitle } = await getSiteSettings();
+const isHome = entry.id === "home";
+const seo = getSeoMeta(entry, { siteTitle, siteUrl: Astro.url.origin, path: Astro.url.pathname.replace(/\/$/, "") });
+---
+
+<Base title={isHome ? (siteTitle ?? seo.title) : seo.title} description={seo.description} canonical={seo.canonical} content={{ collection: "pages", id: entry.data.id, slug: entry.id }}>
+	<Blocks value={groupGrades(entry.data.layout ?? [])} components={blocks} />
+</Base>

@@ -1,0 +1,29 @@
+---
+import { band } from "../lib/surface";
+
+interface Props {
+	value: { items?: { text: string }[]; background?: string };
+}
+const { items = [], background } = Astro.props.value;
+---
+
+{items.length > 0 && (
+	<section class:list={["blk", "strip", band(background)]}>
+		<ul class="wrap t-serif-s-m">
+			{items.map((item) => <li>{item.text}</li>)}
+		</ul>
+	</section>
+)}
+
+<style>
+	.strip.band { padding-block: var(--group); }
+	ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--text-m) var(--text-l); list-style: none; }
+	li { display: flex; align-items: center; gap: var(--text-l); }
+	li + li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex: none; }
+	@media (max-width: 1023px) {
+		ul { display: grid; grid-template-columns: 1fr 1fr; }
+		li, li + li { display: list-item; margin-left: 1em; list-style: disc; }
+		li::before, li + li::before { content: none; }
+	}
+	@media (max-width: 639px) { ul { grid-template-columns: 1fr; } }
+</style>

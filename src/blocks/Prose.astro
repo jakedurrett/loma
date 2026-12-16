@@ -1,0 +1,23 @@
+---
+import Rich from "../components/Rich.astro";
+import { band } from "../lib/surface";
+
+interface Props {
+	value: { heading?: string; body?: unknown[]; background?: string; anchor_id?: string };
+}
+const { heading, body, background, anchor_id } = Astro.props.value;
+---
+
+<section class:list={["blk", band(background)]} id={anchor_id || undefined}>
+	<div class="wrap">
+		<div class="measure">
+			{heading && <h2 class="t-d3">{heading}</h2>}
+			<Rich value={body} class="rt-compact prose" />
+		</div>
+	</div>
+</section>
+
+<style>
+	.measure { display: grid; gap: var(--group); }
+	:global(.prose h2), :global(.prose h3) { margin-top: var(--group); }
+</style>

@@ -1,0 +1,45 @@
+---
+import Cta from "../components/Cta.astro";
+import { inline } from "../lib/inline";
+import { band } from "../lib/surface";
+
+interface Props {
+	value: {
+		heading?: string;
+		roles?: { title: string; detail?: string }[];
+		note?: string;
+		aside_heading?: string;
+		aside_body?: string;
+		button_label?: string;
+		button_url?: string;
+		link_label?: string;
+		link_url?: string;
+		background?: string;
+	};
+}
+const v = Astro.props.value;
+---
+
+<section class:list={["blk", band(v.background)]}>
+	<div class="wrap grid cols-halves">
+		<div class="col">
+			{v.heading && <h2 class="t-d3">{v.heading}</h2>}
+			{v.roles?.length ? (
+				<ul class="roles">
+					{v.roles.map((r) => <li><h3 class="t-subhead">{r.title}</h3>{r.detail && <p class="t-small soft">{r.detail}</p>}</li>)}
+				</ul>
+			) : null}
+			{v.note && <p class="t-small" set:html={inline(v.note)} />}
+		</div>
+		<div class="col">
+			{v.aside_heading && <h2 class="t-d3">{v.aside_heading}</h2>}
+			{v.aside_body && <p class="t-body" set:html={inline(v.aside_body)} />}
+			<Cta {...v} />
+		</div>
+	</div>
+</section>
+
+<style>
+	.roles { list-style: none; border-top: 1px solid var(--line); }
+	.roles li { display: grid; gap: var(--text-xs); padding-block: var(--text-l); border-bottom: 1px solid var(--line); }
+</style>

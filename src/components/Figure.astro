@@ -1,0 +1,26 @@
+---
+import type { ImageValue } from "emdash";
+import { Image } from "emdash/ui";
+import { ratio } from "../lib/media";
+
+interface Props {
+	image?: ImageValue | null;
+	caption?: string;
+	shape?: string;
+	class?: string;
+	sizes?: string;
+	priority?: boolean;
+}
+const { image, caption, shape, class: className, sizes = "(max-width: 1023px) 100vw, 528px", priority } = Astro.props;
+const aspect = ratio(shape);
+const [w = 1, h = 1] = aspect?.split(" / ").map(Number) ?? [];
+// Banners crop to 16:9 then 4:3 on smaller screens; tall portraits to 1:1 then 4:5 (Figma polish rules).
+const fit = w / h > 2 ? "banner" : w / h < 1 ? "tall" : undefined;
+---
+
+{image && (
+	<figure class:list={["fig", className]} data-fit={fit} style={aspect && `--shape: ${aspect}`}>
+		<Image image={image} sizes={sizes} priority={priority} />
+		{caption && <figcaption>{caption}</figcaption>}
+	</figure>
+)}

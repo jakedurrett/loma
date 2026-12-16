@@ -1,0 +1,16 @@
+---
+import { inline } from "../lib/inline";
+import { band, space } from "../lib/surface";
+
+interface Props {
+	value: { title?: string; body?: string; color?: string; background?: string; space_below?: string };
+}
+const { title, body, color, background, space_below } = Astro.props.value;
+---
+
+<div class:list={["blk", band(background), space(space_below)]}>
+	<div class:list={["wrap", "callout", color === "Green" ? "on-green" : "on-mustard"]}>
+		{title && <h2 class="t-subhead">{title}</h2>}
+		{body && <p class="t-body" set:html={inline(body)} />}
+	</div>
+</div>

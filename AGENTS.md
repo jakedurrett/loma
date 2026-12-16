@@ -42,55 +42,13 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 - When Astro's cache is enabled, pass content-query hints to `Astro.cache.set(cacheHint)`. Use the `WithCacheHint` variants for site settings, menus, taxonomies, and widget areas rendered by cached routes.
 - Taxonomy names in queries must match the seed's `"name"` field exactly (e.g., `"category"` not `"categories"`).
 
-## This Template
+## This Site
 
-A general-purpose starting point with posts, pages, categories, and tags. Less opinionated than the themed templates -- a base for sites that want to define their own design.
+Loma Academy. See `README.md` for the content model. In short:
 
-There is intentionally no `theme.css`, no custom font configuration, no styled layouts beyond browser defaults. The home, posts index, post detail, page, category, and tag pages all render with minimal styling. Start here if you want full control over the visual language; start with `blog`, `portfolio`, or `marketing` if you want a designed template to customise.
-
-## Pages
-
-| Page        | Path               | What it shows                                  |
-| ----------- | ------------------ | ---------------------------------------------- |
-| Home        | `/`                | Site title + tagline, links into Posts / About |
-| All posts   | `/posts`           | Post list                                      |
-| Post detail | `/posts/[slug]`    | Post content                                   |
-| Page        | `/[slug]`          | Static page content (e.g. `/about`)            |
-| Category    | `/category/[slug]` | Posts filtered by category                     |
-| Tag         | `/tag/[slug]`      | Posts filtered by tag                          |
-
-## Schema
-
-- `posts` collection: `title`, `featured_image`, `content` (Portable Text), `excerpt` (text).
-- `pages` collection: `title`, `content` (Portable Text).
-- Taxonomies: `category`, `tag`.
-- Single `primary` menu.
-
-Site settings have `title` and `tagline`.
-
-## Visual character
-
-None imposed. Define your own.
-
-This template ships without:
-
-- `src/styles/theme.css` -- create one and import it from `Base.astro` if you want CSS-variable theming.
-- Fonts in `astro.config.mjs` -- the `fonts:` array is empty. Add Google Fonts entries with `cssVariable` bindings if you want web fonts.
-- A `components/` directory with styled cards / tag lists / etc. -- build them as needed.
-
-## What to do here
-
-If you're customising this template, the work is to add design, not to subtract it. Reasonable first moves:
-
-1. Decide on one display + one body typeface, add them to `astro.config.mjs`, bind them to `--font-display` and `--font-body` CSS variables.
-2. Create `src/styles/theme.css` with your colour palette, type scale, and spacing tokens.
-3. Import it from `Base.astro`, then add any page-specific styles in the relevant Astro page.
-4. Build page-specific styles in each Astro page's `<style>` block, referencing the CSS variables.
-
-If you want a designed template instead, switch to `blog`, `portfolio`, or `marketing` -- each ships with a full visual system you can re-skin via `theme.css`.
-
-## What not to do
-
-- Don't treat this as a finished design. The unstyled output is intentional; shipping it as-is looks unfinished because it is.
-- Don't add component libraries (Tailwind UI, shadcn, etc.) without considering what they bring with them. The template is small on purpose.
-- Don't recreate the blog template's three-column reading view here. If that's what you want, start from `blog`.
+- One `pages` collection with a `layout` blocks field. Never add a collection per page; add or change a block type in `seed/seed.json` instead, with a matching component in `src/blocks/` registered in `src/blocks/index.ts`.
+- Home is the page with slug `home`, served at `/`.
+- Navigation and footer come from menus and widget areas. Logo, favicon, title and tagline come from site settings.
+- Nothing visitors read is hardcoded. Interface chrome for controls and screen readers lives in `src/ui.ts`.
+- Design tokens mirror the Figma variables in `src/styles/global.css`. Use the tokens; don't add new colors, sizes or spacing values.
+- Accessibility target is WCAG 2.2 AA.

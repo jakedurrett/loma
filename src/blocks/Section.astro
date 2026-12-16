@@ -1,0 +1,128 @@
+---
+import type { ImageValue } from "emdash";
+import Cta from "../components/Cta.astro";
+import Figure from "../components/Figure.astro";
+import Quote from "../components/Quote.astro";
+import Rich from "../components/Rich.astro";
+import { inline } from "../lib/inline";
+import { band, space } from "../lib/surface";
+
+interface Props {
+	value: {
+		heading?: string;
+		body?: unknown[];
+		text_size?: string;
+		columns?: string;
+		text_column?: string;
+		drop_cap?: boolean;
+		image?: ImageValue;
+		image_caption?: string;
+		image_shape?: string;
+		image_column?: string;
+		facts?: { label?: string; value?: string }[];
+		quote?: string;
+		quote_cite?: string;
+		rows?: { label?: string; title?: string; description?: string }[];
+		callout_title?: string;
+		callout_body?: string;
+		callout_color?: string;
+		button_label?: string;
+		button_url?: string;
+		link_label?: string;
+		link_url?: string;
+		sticky_left?: boolean;
+		background?: string;
+		anchor_id?: string;
+		space_below?: string;
+	};
+}
+const v = Astro.props.value;
+const layout = { "Narrow left": "cols-narrow", Halves: "cols-halves", "Wide left": "cols-wide" }[v.columns ?? ""];
+const placement = layout ? (v.text_column ?? "Right of heading") : "Single";
+const imageRight = v.image_column === "Right column";
+const size = { Lead: "rt-lead", "Lead, then body": "rt-mixed" }[v.text_size ?? "Lead"];
+
+type Piece = "heading" | "body" | "image" | "facts" | "quote" | "rows" | "callout" | "cta";
+const rest: Piece[] = ["facts", "quote", "rows", "callout", "cta"];
+const layouts: Record<string, Piece[][]> = {
+	Single: [["heading", "body", "image", ...rest]],
+	"Right of heading": [["heading", ...(imageRight ? [] : (["image"] as const))], ["body", ...rest, ...(imageRight ? (["image"] as const) : [])]],
+	"Under heading": imageRight
+		? [["heading", "body", "quote", "cta"], ["image", "facts", "rows", "callout"]]
+		: [["heading", "body", "quote", "cta", "image"], ["facts", "rows", "callout"]],
+	"Right, under heading": [["image"], ["heading", "body", ...rest]],
+};
+const columns = layouts[placement] ?? [];
+const sizes = layout === "cols-halves" ? "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 528px" : "(max-width: 1023px) 100vw, 672px";
+const calloutClass = v.callout_color === "Green" ? "on-green" : "on-mustard";
+---
+
+<section class:list={["blk", band(v.background), space(v.space_below)]} id={v.anchor_id || undefined}>
+	<div class:list={["wrap", layout ? ["grid", layout] : "single"]}>
+		{columns.map((pieces, i) => (
+			<div class:list={["col", { sticky: v.sticky_left && i === 0 && columns.length > 1 }]}>
+				{pieces.map((piece) => {
+					switch (piece) {
+						case "heading":
+							return v.heading && <h2 class="t-d2">{v.heading}</h2>;
+						case "body":
+							return <Rich value={v.body} class:list={[size, { drop: v.drop_cap }]} />;
+						case "image":
+							return <Figure image={v.image} caption={v.image_caption} shape={v.image_shape} sizes={sizes} />;
+						case "facts":
+							return v.facts?.length ? (
+								<dl class="facts">
+									{v.facts.map((f) => <div><dt class="t-caps">{f.label}</dt><dd class="t-time-m">{f.value}</dd></div>)}
+								</dl>
+							) : null;
+						case "quote":
+							return v.quote && <Quote quote={v.quote} name={v.quote_cite} size="l" />;
+						case "rows":
+							return v.rows?.length ? (
+								<ol class="rows">
+									{v.rows.map((r) => (
+										<li>
+											<span class="label">{r.label}</span>
+											<div>
+												<h3 class="t-serif-m">{r.title}</h3>
+												{r.description && <p class="t-small soft" set:html={inline(r.description)} />}
+											</div>
+										</li>
+									))}
+								</ol>
+							) : null;
+						case "callout":
+							return (v.callout_title || v.callout_body) && (
+								<div class:list={["callout", calloutClass]}>
+									{v.callout_title && <h3 class="t-subhead">{v.callout_title}</h3>}
+									{v.callout_body && <p class="t-small" set:html={inline(v.callout_body)} />}
+								</div>
+							);
+						case "cta":
+							return <Cta {...v} />;
+					}
+				})}
+			</div>
+		))}
+	</div>
+</section>
+
+<style>
+	.col { gap: var(--group); }
+	.single > .col { max-width: 802px; }
+	.col > :global(.fig:not(:first-child)) { margin-top: var(--text-l); }
+	.facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+	.facts div { display: grid; gap: var(--text-xs); padding: var(--text-m) var(--text-l) var(--text-m) 0; border-bottom: 1px solid var(--line); }
+	.facts div:nth-child(even) { padding-left: var(--text-l); border-left: 1px solid var(--line); }
+	.facts dd { color: var(--lake); }
+	.on-green .facts dd { color: var(--tint-lake); }
+	.rows { list-style: none; border-top: 1px solid var(--line); }
+	.rows li { display: grid; grid-template-columns: 128px 1fr; gap: var(--element); align-items: first baseline; padding-block: var(--element); border-bottom: 1px solid var(--line); }
+	.rows .label { font: 400 14px/1.3 var(--font-ui); color: var(--lake); }
+	.on-green .rows .label { color: var(--mustard); }
+	.rows div { display: grid; gap: var(--text-xs); }
+	.callout { margin-top: var(--text-l); }
+	@media (max-width: 639px) {
+		.rows li { grid-template-columns: 1fr; gap: var(--text-xs); }
+	}
+</style>

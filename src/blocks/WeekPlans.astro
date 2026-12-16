@@ -1,0 +1,49 @@
+---
+import { inline } from "../lib/inline";
+import { band } from "../lib/surface";
+
+interface Props {
+	value: {
+		plans?: { name: string; days?: string; last_day?: string; badge?: string; highlight?: boolean; description?: string }[];
+		background?: string;
+	};
+}
+const { plans = [], background } = Astro.props.value;
+---
+
+{plans.length > 0 && (
+	<section class:list={["blk", band(background)]}>
+		<div class="wrap grid cols-halves">
+			{plans.map((plan) => (
+				<div class="col plan">
+					<h2 class="t-d2">{plan.name}</h2>
+					<ul class="days t-ui">
+						{(plan.days ?? "").split(",").map((d) => d.trim()).filter(Boolean).map((day) => <li>{day}</li>)}
+						{plan.last_day && (
+							<li class:list={["last", { on: plan.highlight }]}>
+								{plan.last_day}
+								{plan.badge && <span class="t-badge">{plan.badge}</span>}
+							</li>
+						)}
+					</ul>
+					{plan.description && <p class="t-body" set:html={inline(plan.description)} />}
+				</div>
+			))}
+		</div>
+	</section>
+)}
+
+<style>
+	.plan { gap: var(--element); }
+	.days { display: flex; flex-wrap: wrap; gap: var(--text-s); list-style: none; margin-bottom: var(--text-s); }
+	.days li { display: grid; align-content: start; gap: var(--text-xs); width: 64px; min-height: 56px; padding: var(--text-s) 10px; background: var(--cream); color: var(--ink); border-radius: 2px; }
+	.days .last { width: auto; min-width: 104px; background: transparent; color: var(--fg); border: 1px dashed var(--line); }
+	.days .last.on { background: var(--mustard); color: var(--ink); border: 0; }
+	.t-badge { font-weight: 400; }
+	.plan p { color: var(--fg-soft); }
+	.plan p :global(a) { color: var(--fg); }
+	@media (max-width: 639px) {
+		.days { display: grid; grid-template-columns: repeat(4, 1fr) 1.75fr; gap: var(--text-xs); }
+		.days li, .days .last { width: auto; min-width: 0; padding-inline: var(--text-s); }
+	}
+</style>

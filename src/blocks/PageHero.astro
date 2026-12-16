@@ -1,0 +1,23 @@
+---
+import type { ImageValue } from "emdash";
+import Figure from "../components/Figure.astro";
+import Rich from "../components/Rich.astro";
+
+interface Props {
+	value: { headline: string; intro?: unknown[]; image?: ImageValue; image_caption?: string; image_shape?: string };
+}
+const { headline, intro, image, image_caption, image_shape } = Astro.props.value;
+---
+
+<header class="blk hero">
+	<div class="wrap">
+		<h1 class="t-d1">{headline}</h1>
+		<Rich value={intro} class="rt-lead measure" />
+		<Figure image={image} caption={image_caption} shape={image_shape} sizes="(max-width: 1199px) 100vw, 1136px" priority />
+	</div>
+</header>
+
+<style>
+	.hero { padding-bottom: var(--block-l); }
+	.wrap { display: grid; gap: var(--group); }
+</style>

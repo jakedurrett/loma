@@ -1,0 +1,145 @@
+---
+import { getMenuWithCacheHint, getSiteSettingsWithCacheHint, getWidgetAreaWithCacheHint } from "emdash";
+import { PortableText } from "emdash/ui";
+import { ui } from "../ui";
+
+const [settings, primary, action, secondary, announcement] = await Promise.all([
+	getSiteSettingsWithCacheHint(),
+	getMenuWithCacheHint("primary"),
+	getMenuWithCacheHint("action"),
+	getMenuWithCacheHint("secondary"),
+	getWidgetAreaWithCacheHint("announcement"),
+]);
+if (Astro.cache?.enabled) for (const r of [settings, primary, action, secondary, announcement]) Astro.cache.set(r.cacheHint);
+
+const { title, logo } = settings.data;
+const links = primary.data?.items ?? [];
+const enroll = action.data?.items[0];
+const extras = secondary.data?.items ?? [];
+const notice = announcement.data?.widgets.find((w) => w.type === "content" && w.content?.length);
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const current = (url: string) => (url === path ? "page" : undefined);
+const rel = (target?: string) => (target === "_blank" ? "noopener noreferrer" : undefined);
+---
+
+<a class="skip" href="#main">{ui.skip}</a>
+{notice && (
+	<aside class="notice on-mustard" aria-label={notice.title || undefined}>
+		<div class="wrap t-label-m"><PortableText value={notice.content} /></div>
+	</aside>
+)}
+<header class="site-header" data-header>
+	<div class="wrap bar">
+		<a class="logo" href="/">
+			{logo?.url ? <img src={logo.url} alt={logo.alt || title} width="214" height="40" /> : title}
+		</a>
+		<nav class="nav" aria-label={ui.mainNav}>
+			<ul>
+				{links.map((item) => (
+					<li class="nav-desktop"><a class="nav-link" href={item.url} aria-current={current(item.url)} target={item.target} rel={rel(item.target)}>{item.label}</a></li>
+				))}
+				{enroll && <li class="nav-enroll"><a class="btn btn-small" href={enroll.url} aria-current={current(enroll.url)}>{enroll.label}</a></li>}
+			</ul>
+		</nav>
+		<button class="menu-toggle t-ui" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+			<span class="menu-icon" aria-hidden="true"></span>
+			<span data-menu-label data-open={ui.close} data-closed={ui.menu}>{ui.menu}</span>
+		</button>
+	</div>
+	<div id="menu" class="menu on-green" hidden data-menu>
+		<div class="wrap menu-inner">
+			<ol class="menu-notes">
+				{links.map((item, i) => (
+					<li>
+						<a href={item.url} aria-current={current(item.url)} target={item.target} rel={rel(item.target)}>
+							<span class="t-time-m" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+							<span class="t-d2">{item.label}</span>
+						</a>
+					</li>
+				))}
+			</ol>
+			{extras.length > 0 && (
+				<ul class="menu-extras t-small">
+					{extras.map((item) => <li><a href={item.url} target={item.target} rel={rel(item.target)}>{item.label}</a></li>)}
+				</ul>
+			)}
+			{enroll && <div class="menu-cta"><a class="btn btn-mustard" href={enroll.url}>{enroll.label}</a></div>}
+		</div>
+	</div>
+</header>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+	const menu = document.querySelector<HTMLElement>("[data-menu]");
+	const label = document.querySelector<HTMLElement>("[data-menu-label]");
+	if (toggle && menu && label) {
+		const set = (open: boolean) => {
+			toggle.setAttribute("aria-expanded", String(open));
+			menu.hidden = !open;
+			label.textContent = open ? label.dataset.open! : label.dataset.closed!;
+			document.documentElement.classList.toggle("menu-open", open);
+			// The panel covers the page, so keep keyboard and screen reader focus inside the bar and the panel.
+			for (const el of document.querySelectorAll<HTMLElement>("body > :not(header)")) el.inert = open;
+			if (open) {
+				// The panel starts under the bar, wherever the bar sits (below the announcement at the top of the page).
+				menu.style.top = `${toggle.closest("header")!.getBoundingClientRect().bottom}px`;
+				menu.querySelector("a")?.focus();
+			}
+		};
+		toggle.addEventListener("click", () => set(Boolean(menu.hidden)));
+		document.addEventListener("keydown", (e) => {
+			if (e.key === "Escape" && !menu.hidden) { set(false); toggle.focus(); }
+		});
+		matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && set(false));
+	}
+</script>
+
+<style>
+	.skip { position: absolute; left: var(--element); top: -100px; z-index: 100; padding: var(--text-m) var(--text-l); background: var(--ink); color: var(--cream); font: 600 14px/1.3 var(--font-ui); }
+	.skip:focus { top: var(--text-m); }
+	.notice { text-align: center; padding-block: 12px; }
+	.notice :global(p) { margin: 0; }
+	.notice :global(a) { font-weight: 600; margin-left: 0.35em; }
+	.site-header { position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: 1px solid var(--rule); }
+	.bar { display: flex; align-items: center; justify-content: space-between; gap: var(--element); height: var(--header); }
+	.logo { display: block; flex: none; }
+	.logo img { width: 214px; height: auto; }
+	.nav ul { display: flex; align-items: center; gap: var(--group); list-style: none; }
+	.nav-link { display: block; padding-block: 12px; font: 500 14px/1.2 var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; box-shadow: inset 0 -2px transparent; transition: box-shadow var(--ease); }
+	.nav-link:hover { box-shadow: inset 0 -2px var(--soft); }
+	.nav-link[aria-current="page"], .nav-link:active { box-shadow: inset 0 -2px var(--ink); }
+	.btn-small { min-height: 44px; padding-inline: 24px; font-weight: 500; }
+	.menu-toggle { display: none; align-items: center; gap: var(--text-s); min-height: 44px; text-transform: none; }
+	.menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 18px; height: 2px; background: var(--ink); transition: transform var(--ease); }
+	.menu-icon { position: relative; }
+	.menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
+	.menu-icon::before { top: -6px; }
+	.menu-icon::after { top: 6px; }
+	[aria-expanded="true"] .menu-icon { background: transparent; }
+	[aria-expanded="true"] .menu-icon::before { transform: translateY(6px) rotate(45deg); }
+	[aria-expanded="true"] .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
+	.menu { position: fixed; inset: var(--header) 0 0; overflow-y: auto; overscroll-behavior: contain; }
+	.menu-inner { display: grid; grid-template-rows: auto auto 1fr; gap: var(--group); min-height: 100%; padding-top: var(--block); padding-bottom: var(--block); }
+	.menu-notes { display: grid; gap: var(--element); list-style: none; padding-top: var(--text-s); }
+	.menu-notes li:nth-child(3n + 2) { padding-left: 48px; }
+	.menu-notes li:nth-child(3n + 3) { padding-left: 16px; }
+	.menu-notes a { display: inline-grid; gap: var(--text-xs); padding: 14px 24px 18px 20px; color: var(--ink); text-decoration: none; background: var(--white); box-shadow: var(--shadow-paper-dark); transform: rotate(-3deg); --focus-ring: var(--mustard); }
+	.menu-notes li:nth-child(3n + 2) a { background: var(--tint-lake); transform: rotate(2deg); }
+	.menu-notes li:nth-child(3n + 3) a { background: var(--tint-sage); transform: rotate(-2deg); }
+	.menu-notes a[aria-current="page"] .t-d2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+	.menu-extras { display: grid; gap: var(--text-s); list-style: none; border-top: 1px solid var(--rule); padding-top: var(--group); }
+	.menu-cta { align-self: center; }
+	.menu-cta .btn { width: 100%; }
+	:global(html.menu-open) { overflow: hidden; }
+	@media (max-width: 1023px) {
+		.nav-desktop { display: none; }
+		.menu-toggle { display: inline-flex; }
+		:global(html.menu-open) .nav-enroll { display: none; }
+	}
+	@media (max-width: 639px) {
+		.bar { height: var(--header); }
+		.logo img { width: 171px; }
+		.nav { display: none; }
+		.menu-notes .t-d2 { font: 500 var(--d3) var(--font-display); }
+	}
+</style>

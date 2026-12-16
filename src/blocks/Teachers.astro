@@ -1,0 +1,51 @@
+---
+import type { ImageValue } from "emdash";
+import { Image } from "emdash/ui";
+import Rich from "../components/Rich.astro";
+import { band, solid } from "../lib/surface";
+
+interface Props {
+	value: {
+		heading?: string;
+		body?: unknown[];
+		drop_cap?: boolean;
+		teachers?: { title: string; detail?: string; photo?: ImageValue; color?: string }[];
+		note?: unknown[];
+		background?: string;
+		anchor_id?: string;
+	};
+}
+const v = Astro.props.value;
+---
+
+<section class:list={["blk", band(v.background)]} id={v.anchor_id || undefined}>
+	<div class="wrap">
+		<div class="grid cols-narrow intro">
+			{v.heading && <h2 class="t-d2">{v.heading}</h2>}
+			<Rich value={v.body} class:list={["rt-lead", { drop: v.drop_cap }]} />
+		</div>
+		{v.teachers?.length ? (
+			<ul class="tiles">
+				{v.teachers.map((t) => (
+					<li>
+						{t.photo ? <Image image={t.photo} sizes="(max-width: 639px) 50vw, 208px" /> : <span class="swatch" style={`background: ${solid[t.color ?? "Paper"]}`} />}
+						<h3 class="t-subhead">{t.title}</h3>
+						{t.detail && <p class="t-body soft">{t.detail}</p>}
+					</li>
+				))}
+			</ul>
+		) : null}
+		<Rich value={v.note} class="rt-small note" />
+	</div>
+</section>
+
+<style>
+	.intro { margin-bottom: var(--block); }
+	.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--block) var(--element); list-style: none; }
+	li img, .swatch { display: block; width: 100%; aspect-ratio: 208 / 264; object-fit: cover; margin-bottom: var(--text-l); }
+	.tiles h3 { margin-bottom: var(--text-xs); }
+	.tiles p { text-wrap: wrap; }
+	.tiles + :global(.note) { margin-top: var(--block); }
+	@media (max-width: 1023px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+	@media (max-width: 639px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+</style>

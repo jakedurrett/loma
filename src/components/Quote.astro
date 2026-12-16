@@ -1,0 +1,19 @@
+---
+interface Props {
+	quote: string;
+	name?: string;
+	detail?: string;
+	stacked?: boolean;
+	size?: "m" | "l";
+}
+const { quote, name, detail, stacked, size = "m" } = Astro.props;
+---
+
+<figure class="quote">
+	<blockquote class={`t-quote-${size}`}><p>{quote}</p></blockquote>
+	{name && (
+		<figcaption>
+			<cite><b>{name}</b>{detail && (stacked ? <><br />{detail}</> : `, ${detail}`)}</cite>
+		</figcaption>
+	)}
+</figure>

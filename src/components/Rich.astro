@@ -1,0 +1,11 @@
+---
+import { PortableText } from "emdash/ui";
+
+interface Props {
+	value?: unknown[] | null;
+	class?: string;
+}
+const { value, class: className } = Astro.props;
+---
+
+{value?.length ? <div class:list={["rt", className]}><PortableText value={value as never} /></div> : null}

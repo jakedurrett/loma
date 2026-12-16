@@ -1,0 +1,21 @@
+---
+import { ui } from "../ui";
+
+interface Props {
+	url?: string;
+	name?: string;
+}
+const { url, name } = Astro.props;
+const safe = url && /^https:\/\/([a-z0-9-]+\.)*jotform\.com\//i.test(url) ? url : undefined;
+---
+
+{safe ? (
+	<iframe class="jotform" src={safe} title={name} loading="lazy" allow="payment" />
+) : import.meta.env.DEV && name ? (
+	<p class="jotform pending t-label">{ui.formPending}: {name}</p>
+) : null}
+
+<style>
+	.jotform { width: 100%; min-height: 560px; border: 0; background: transparent; }
+	.pending { display: grid; place-items: center; min-height: 160px; border: 1px dashed var(--line); color: var(--fg-soft); }
+</style>

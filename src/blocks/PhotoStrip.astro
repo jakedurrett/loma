@@ -1,0 +1,85 @@
+---
+import type { ImageValue } from "emdash";
+import { Image } from "emdash/ui";
+import { ui } from "../ui";
+
+interface Props {
+	value: { heading?: string; intro?: string; photos?: { image: ImageValue; caption?: string }[] };
+	blockKey: string;
+}
+const { heading, intro, photos = [] } = Astro.props.value;
+const id = `strip-${Astro.props.blockKey}`;
+---
+
+{photos.length > 0 && (
+	<section class="blk photos" aria-labelledby={heading ? `${id}-h` : undefined} data-strip>
+		<div class="wrap head">
+			<div class="text">
+				{heading && <h2 class="t-d2" id={`${id}-h`}>{heading}</h2>}
+				{intro && <p class="t-lead soft">{intro}</p>}
+			</div>
+			<div class="controls" hidden>
+				<button type="button" class="scroll" aria-label={ui.previous} aria-controls={id} data-dir="-1">‹</button>
+				<button type="button" class="scroll" aria-label={ui.next} aria-controls={id} data-dir="1">›</button>
+			</div>
+		</div>
+		<ul class="track" id={id} tabindex="0" aria-label={heading}>
+			{photos.map((p) => (
+				<li>
+					<figure class="fig">
+						<Image image={p.image} sizes="(max-width: 639px) 70vw, 296px" />
+						{p.caption && <figcaption>{p.caption}</figcaption>}
+					</figure>
+				</li>
+			))}
+		</ul>
+	</section>
+)}
+
+<script>
+	for (const strip of document.querySelectorAll<HTMLElement>("[data-strip]")) {
+		const track = strip.querySelector<HTMLElement>(".track")!;
+		const controls = strip.querySelector<HTMLElement>(".controls")!;
+		const [prev, next] = controls.querySelectorAll("button");
+		const update = () => {
+			prev.disabled = track.scrollLeft <= 1;
+			next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+		};
+		for (const button of [prev, next]) {
+			button.addEventListener("click", () => {
+				const step = track.querySelector("li")!.getBoundingClientRect().width + 16;
+				const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+				track.scrollBy({ left: Number(button.dataset.dir) * step * 2, behavior: reduce ? "auto" : "smooth" });
+			});
+		}
+		track.addEventListener("scroll", update, { passive: true });
+		controls.hidden = false;
+		update();
+	}
+</script>
+
+<style>
+	.photos { container-type: inline-size; }
+	.head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--element); margin-bottom: var(--block); }
+	.text { display: grid; gap: var(--element); }
+	.controls { display: flex; gap: var(--text-s); }
+	.controls[hidden] { display: none; }
+	.scroll { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: var(--radius); font: 400 22px/1 var(--font-ui); transition: background var(--ease); }
+	.scroll:hover:not(:disabled) { background: var(--paper); }
+	.scroll:active:not(:disabled) { background: var(--rule); }
+	.scroll:disabled { border-color: var(--rule); color: var(--rule); cursor: default; }
+	.track {
+		--edge: max(var(--margin), (100cqw - var(--content)) / 2);
+		display: flex; gap: var(--text-l); list-style: none; overflow-x: auto; overscroll-behavior-x: contain;
+		padding-inline: var(--edge); scroll-padding-inline: var(--edge); scroll-snap-type: x mandatory; scrollbar-width: none;
+	}
+	.track::-webkit-scrollbar { display: none; }
+	.track:focus-visible { outline-offset: -2px; }
+	li { flex: none; width: 272px; scroll-snap-align: start; }
+	.fig img { aspect-ratio: 272 / 336; }
+	@media (max-width: 1023px) {
+		.controls { display: none; }
+		li { width: 296px; }
+	}
+	@media (max-width: 639px) { li { width: 70%; } }
+</style>

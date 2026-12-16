@@ -1,9 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
+import { ui } from "../ui";
+
+Astro.response.status = 404;
 ---
 
-<Base title="Not Found">
-	<h1>Page not found</h1>
-	<p>The page you're looking for doesn't exist.</p>
-	<a href="/">Go home</a>
+<Base title={ui.notFound.title}>
+	<header class="blk">
+		<div class="wrap measure">
+			<h1 class="t-d1">{ui.notFound.title}</h1>
+			<p class="t-lead">{ui.notFound.body}</p>
+			<p><a class="btn" href="/">{ui.notFound.home}</a></p>
+		</div>
+	</header>
 </Base>
+
+<style>
+	.measure { display: grid; gap: var(--group); justify-items: start; }
+</style>

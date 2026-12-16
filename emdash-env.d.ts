@@ -5,28 +5,336 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
+export interface PageLayoutPageHeroV1Block {
+  _type: "page_hero";
+  _version: 1;
+  _key: string;
+  "headline": string;
+  "intro"?: PortableTextBlock[] | null;
+  "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_caption"?: string | null;
+  "image_shape"?: "Original" | "Panorama 7:3" | "Video 16:9" | "Wide 2:1" | "Classic 3:2" | "Landscape 4:3" | "Portrait 4:5" | "Tall 2:3" | null;
+}
+
+export type PageLayoutPageHeroBlock = PageLayoutPageHeroV1Block;
+
+export interface PageLayoutHomeHeroV1Block {
+  _type: "home_hero";
+  _version: 1;
+  _key: string;
+  "left_heading": string;
+  "left_subhead"?: string | null;
+  "card_label"?: string | null;
+  "card_tag"?: string | null;
+  "schedule"?: { "time"?: string | null; "item"?: string | null }[] | null;
+  "card_note"?: string | null;
+  "left_footer"?: string | null;
+  "right_heading": string;
+  "right_subhead"?: string | null;
+  "notes"?: { "time"?: string | null; "text"?: string | null; "color"?: "White" | "Mustard" | "Lake" | "Sage" | null }[] | null;
+}
+
+export type PageLayoutHomeHeroBlock = PageLayoutHomeHeroV1Block;
+
+export interface PageLayoutSectionV1Block {
+  _type: "section";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "body"?: PortableTextBlock[] | null;
+  "text_size"?: "Lead" | "Body" | "Lead, then body" | null;
+  "columns"?: "Narrow left" | "Halves" | "Wide left" | "Single column" | null;
+  "text_column"?: "Right of heading" | "Under heading" | "Right, under heading" | null;
+  "drop_cap"?: boolean | null;
+  "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_caption"?: string | null;
+  "image_shape"?: "Original" | "Panorama 7:3" | "Video 16:9" | "Wide 2:1" | "Classic 3:2" | "Landscape 4:3" | "Portrait 4:5" | "Tall 2:3" | null;
+  "image_column"?: "Left column" | "Right column" | null;
+  "facts"?: { "label"?: string | null; "value"?: string | null }[] | null;
+  "quote"?: string | null;
+  "quote_cite"?: string | null;
+  "rows"?: { "label"?: string | null; "title"?: string | null; "description"?: string | null }[] | null;
+  "callout_title"?: string | null;
+  "callout_body"?: string | null;
+  "callout_color"?: "Mustard" | "Green" | null;
+  "button_label"?: string | null;
+  "button_url"?: string | null;
+  "link_label"?: string | null;
+  "link_url"?: string | null;
+  "sticky_left"?: boolean | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+  "anchor_id"?: string | null;
+  "space_below"?: "Section" | "Block large" | "Block" | "Group" | "Element" | null;
+}
+
+export type PageLayoutSectionBlock = PageLayoutSectionV1Block;
+
+export interface PageLayoutFeatureStripV1Block {
+  _type: "feature_strip";
+  _version: 1;
+  _key: string;
+  "items"?: { "text": string }[] | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+}
+
+export type PageLayoutFeatureStripBlock = PageLayoutFeatureStripV1Block;
+
+export interface PageLayoutPhotoStripV1Block {
+  _type: "photo_strip";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "intro"?: string | null;
+  "photos"?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } }; "caption"?: string | null }[] | null;
+}
+
+export type PageLayoutPhotoStripBlock = PageLayoutPhotoStripV1Block;
+
+export interface PageLayoutTeachersV1Block {
+  _type: "teachers";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "body"?: PortableTextBlock[] | null;
+  "drop_cap"?: boolean | null;
+  "teachers"?: { "title": string; "detail"?: string | null; "photo"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null; "color"?: "Green" | "Sage" | "Lake" | "Mustard" | "Paper" | null }[] | null;
+  "note"?: PortableTextBlock[] | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+  "anchor_id"?: string | null;
+}
+
+export type PageLayoutTeachersBlock = PageLayoutTeachersV1Block;
+
+export interface PageLayoutCardGridV1Block {
+  _type: "card_grid";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "intro"?: PortableTextBlock[] | null;
+  "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_caption"?: string | null;
+  "image_shape"?: "Original" | "Panorama 7:3" | "Video 16:9" | "Wide 2:1" | "Classic 3:2" | "Landscape 4:3" | "Portrait 4:5" | "Tall 2:3" | null;
+  "heading_layout"?: "Above" | "Left column" | null;
+  "columns"?: "2" | "3" | "4" | null;
+  "style"?: "Facts" | "Notes" | "Steps" | "List" | null;
+  "items"?: { "title"?: string | null; "body"?: string | null; "color"?: "Mustard" | "Sage" | "Lake" | "Paper" | null }[] | null;
+  "sticky_left"?: boolean | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+  "anchor_id"?: string | null;
+}
+
+export type PageLayoutCardGridBlock = PageLayoutCardGridV1Block;
+
+export interface PageLayoutWeekPlansV1Block {
+  _type: "week_plans";
+  _version: 1;
+  _key: string;
+  "plans"?: { "name": string; "days"?: string | null; "last_day"?: string | null; "badge"?: string | null; "highlight"?: boolean | null; "description"?: string | null }[] | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+}
+
+export type PageLayoutWeekPlansBlock = PageLayoutWeekPlansV1Block;
+
+export interface PageLayoutScheduleV1Block {
+  _type: "schedule";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "body"?: PortableTextBlock[] | null;
+  "zones"?: { "label": string; "offset"?: number | null }[] | null;
+  "rows"?: { "table"?: string | null; "time"?: string | null; "title"?: string | null; "description"?: string | null; "is_break"?: boolean | null }[] | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+}
+
+export type PageLayoutScheduleBlock = PageLayoutScheduleV1Block;
+
+export interface PageLayoutLetterV1Block {
+  _type: "letter";
+  _version: 1;
+  _key: string;
+  "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "heading"?: string | null;
+  "body"?: PortableTextBlock[] | null;
+  "signature"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "signature_name"?: string | null;
+  "quote"?: string | null;
+  "quote_name"?: string | null;
+  "quote_detail"?: string | null;
+  "link_label"?: string | null;
+  "link_url"?: string | null;
+  "card_color"?: "Paper" | "Cream" | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+}
+
+export type PageLayoutLetterBlock = PageLayoutLetterV1Block;
+
+export interface PageLayoutQuotesV1Block {
+  _type: "quotes";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "columns"?: "1" | "2" | null;
+  "items"?: { "quote": string; "name": string; "detail"?: string | null }[] | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+}
+
+export type PageLayoutQuotesBlock = PageLayoutQuotesV1Block;
+
+export interface PageLayoutCtaBandV1Block {
+  _type: "cta_band";
+  _version: 1;
+  _key: string;
+  "heading": string;
+  "body"?: string | null;
+  "button_label"?: string | null;
+  "button_url"?: string | null;
+  "link_label"?: string | null;
+  "link_url"?: string | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+}
+
+export type PageLayoutCtaBandBlock = PageLayoutCtaBandV1Block;
+
+export interface PageLayoutPricingV1Block {
+  _type: "pricing";
+  _version: 1;
+  _key: string;
+  "tiers"?: { "name": string; "price"?: string | null; "period"?: string | null; "description"?: string | null; "payments"?: string | null; "button_label"?: string | null; "button_url"?: string | null; "color"?: "Green" | "Mustard" | null }[] | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+  "space_below"?: "Section" | "Block large" | "Block" | "Group" | "Element" | null;
+}
+
+export type PageLayoutPricingBlock = PageLayoutPricingV1Block;
+
+export interface PageLayoutCalloutV1Block {
+  _type: "callout";
+  _version: 1;
+  _key: string;
+  "title"?: string | null;
+  "body"?: string | null;
+  "color"?: "Mustard" | "Green" | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+  "space_below"?: "Section" | "Block large" | "Block" | "Group" | "Element" | null;
+}
+
+export type PageLayoutCalloutBlock = PageLayoutCalloutV1Block;
+
+export interface PageLayoutFaqV1Block {
+  _type: "faq";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "items"?: { "group"?: string | null; "question": string; "answer": string }[] | null;
+  "aside_heading"?: string | null;
+  "aside_body"?: PortableTextBlock[] | null;
+  "aside_form_name"?: string | null;
+  "aside_form_url"?: string | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+  "anchor_id"?: string | null;
+}
+
+export type PageLayoutFaqBlock = PageLayoutFaqV1Block;
+
+export interface PageLayoutFormV1Block {
+  _type: "form";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "body"?: PortableTextBlock[] | null;
+  "quotes"?: { "quote": string; "name": string; "detail"?: string | null }[] | null;
+  "footnote"?: PortableTextBlock[] | null;
+  "form_title"?: string | null;
+  "form_intro"?: string | null;
+  "form_name"?: string | null;
+  "form_url"?: string | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+  "anchor_id"?: string | null;
+}
+
+export type PageLayoutFormBlock = PageLayoutFormV1Block;
+
+export interface PageLayoutProseV1Block {
+  _type: "prose";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "body"?: PortableTextBlock[] | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+  "anchor_id"?: string | null;
+}
+
+export type PageLayoutProseBlock = PageLayoutProseV1Block;
+
+export interface PageLayoutVideoV1Block {
+  _type: "video";
+  _version: 1;
+  _key: string;
+  "title"?: string | null;
+  "video_url"?: string | null;
+  "poster"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+}
+
+export type PageLayoutVideoBlock = PageLayoutVideoV1Block;
+
+export interface PageLayoutGradeV1Block {
+  _type: "grade";
+  _version: 1;
+  _key: string;
+  "tab_label": string;
+  "overview"?: PortableTextBlock[] | null;
+  "pdf"?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> } | null;
+  "pdf_label"?: string | null;
+  "novels_heading"?: string | null;
+  "novels_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "novels_caption"?: string | null;
+}
+
+export type PageLayoutGradeBlock = PageLayoutGradeV1Block;
+
+export interface PageLayoutDividerV1Block {
+  _type: "divider";
+  _version: 1;
+  _key: string;
+}
+
+export type PageLayoutDividerBlock = PageLayoutDividerV1Block;
+
+export interface PageLayoutJumpLinksV1Block {
+  _type: "jump_links";
+  _version: 1;
+  _key: string;
+  "label"?: string | null;
+  "links"?: { "label": string; "url": string }[] | null;
+}
+
+export type PageLayoutJumpLinksBlock = PageLayoutJumpLinksV1Block;
+
+export interface PageLayoutOpenRolesV1Block {
+  _type: "open_roles";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "roles"?: { "title": string; "detail"?: string | null }[] | null;
+  "note"?: string | null;
+  "aside_heading"?: string | null;
+  "aside_body"?: string | null;
+  "button_label"?: string | null;
+  "button_url"?: string | null;
+  "link_label"?: string | null;
+  "link_url"?: string | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+}
+
+export type PageLayoutOpenRolesBlock = PageLayoutOpenRolesV1Block;
+
+export type PageLayoutBlock = PageLayoutPageHeroBlock | PageLayoutHomeHeroBlock | PageLayoutSectionBlock | PageLayoutFeatureStripBlock | PageLayoutPhotoStripBlock | PageLayoutTeachersBlock | PageLayoutCardGridBlock | PageLayoutWeekPlansBlock | PageLayoutScheduleBlock | PageLayoutLetterBlock | PageLayoutQuotesBlock | PageLayoutCtaBandBlock | PageLayoutPricingBlock | PageLayoutCalloutBlock | PageLayoutFaqBlock | PageLayoutFormBlock | PageLayoutProseBlock | PageLayoutVideoBlock | PageLayoutGradeBlock | PageLayoutDividerBlock | PageLayoutJumpLinksBlock | PageLayoutOpenRolesBlock;
+
 export interface Page {
   id: string;
   slug: string | null;
   status: string;
   title: string;
-  content?: PortableTextBlock[];
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface Post {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  featured_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  content?: PortableTextBlock[];
-  excerpt?: string;
+  layout?: PageLayoutBlock[];
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -38,6 +346,5 @@ export interface Post {
 declare module "emdash" {
   interface EmDashCollections {
     pages: Page;
-    posts: Post;
   }
 }

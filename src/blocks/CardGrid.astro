@@ -1,0 +1,84 @@
+---
+import type { ImageValue } from "emdash";
+import Figure from "../components/Figure.astro";
+import Rich from "../components/Rich.astro";
+import { inline } from "../lib/inline";
+import { band, tint } from "../lib/surface";
+
+interface Props {
+	value: {
+		heading?: string;
+		intro?: unknown[];
+		image?: ImageValue;
+		image_caption?: string;
+		image_shape?: string;
+		heading_layout?: string;
+		columns?: string;
+		style?: string;
+		items?: { title?: string; body?: string; color?: string }[];
+		sticky_left?: boolean;
+		background?: string;
+		anchor_id?: string;
+	};
+}
+const v = Astro.props.value;
+const side = v.heading_layout === "Left column";
+const style = (v.style ?? "Facts").toLowerCase();
+const Tag = style === "steps" ? "ol" : "ul";
+---
+
+<section class:list={["blk", band(v.background)]} id={v.anchor_id || undefined}>
+	<div class:list={["wrap", side ? "grid cols-narrow" : "stack"]}>
+		{(v.heading || v.intro?.length || v.image) && (
+			<div class:list={["col", "head", { sticky: side && v.sticky_left }]}>
+				{v.heading && <h2 class="t-d2">{v.heading}</h2>}
+				<Rich value={v.intro} class="rt-mixed" />
+				<Figure image={v.image} caption={v.image_caption} shape={v.image_shape} sizes="(max-width: 1023px) 100vw, 384px" />
+			</div>
+		)}
+		{v.items?.length ? (
+			<Tag class:list={["cards", style]} style={`--cols: ${v.columns ?? 3}`}>
+				{v.items.map((item, i) => (
+					<li style={style === "notes" ? `--note: ${tint[item.color ?? "Paper"]}` : undefined}>
+						{style === "steps" && <span class="t-num" aria-hidden="true">{i + 1}</span>}
+						{item.title && (style === "list" ? <p class="t-body">{item.title}</p> : <h3 class:list={[style === "notes" ? "t-label sb" : "t-subhead"]}>{item.title}</h3>)}
+						{item.body && <div class:list={["body", "t-small"]} set:html={inline(item.body)} />}
+					</li>
+				))}
+			</Tag>
+		) : null}
+	</div>
+</section>
+
+<style>
+	.stack { display: grid; gap: var(--group); }
+	.head :global(.fig) { margin-top: var(--text-l); }
+	.cards { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 0 var(--group); list-style: none; }
+	.cards li { display: grid; gap: var(--text-s); align-content: start; min-width: 0; }
+	.body { color: var(--fg-soft); }
+	.body :global(a) { color: var(--fg); }
+	/* Facts: ruled, title over text */
+	.facts li, .list li { border-top: 1px solid var(--line); padding-block: var(--element); }
+	/* List: plain ruled lines */
+	.list li { padding-block: var(--text-l); }
+	/* Steps: ink bar, numeral, title, text */
+	.steps { row-gap: var(--block); }
+	.steps li { border-top: 2px solid var(--fg); padding-top: var(--element); }
+	.steps .t-num { color: var(--lake); margin-bottom: var(--text-s); }
+	.on-green .steps .t-num { color: var(--mustard); }
+	/* Notes: colored sticky notes, slightly turned */
+	.notes { gap: var(--element) var(--group); }
+	.notes li { padding: var(--element) var(--group); gap: var(--text-m); background: var(--note); color: var(--ink); box-shadow: var(--shadow-paper); transform: rotate(-1deg); --focus-ring: var(--ink); }
+	.notes li:nth-child(even) { transform: rotate(1deg); }
+	.on-green .notes li { box-shadow: var(--shadow-paper-dark); }
+	.notes .body { color: var(--ink); }
+	.sb { font-weight: 600; }
+	@media (max-width: 1023px) {
+		.cards { --cols: 2 !important; }
+		/* Never leave a 2 + 1 orphan: odd counts go single file. */
+		.cards:not(.list):has(> li:last-child:nth-child(odd)) { --cols: 1 !important; }
+	}
+	@media (max-width: 639px) {
+		.cards { --cols: 1 !important; }
+	}
+</style>
