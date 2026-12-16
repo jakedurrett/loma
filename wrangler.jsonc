@@ -16,6 +16,9 @@
 			"bucket_name": "loma-media","preview_bucket_name": "loma-media",
 		},
 	],
+	// Astro sessions (EmDash admin logins). Name the namespace that the first
+	// production deploy created, or preview deploys fail with error 10021.
+	"kv_namespaces": [{ "binding": "SESSION", "id": "8c5abd0554074e299044470032cef25f" }],
 	// Co-editing rooms, one Durable Object per entry being edited
 	"durable_objects": {
 		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
