@@ -10,8 +10,10 @@
  * supported). Until it adds `motion-ready`, global.css keeps those blocks hidden, so nothing
  * flashes, and a CSS fallback shows them anyway if this script never runs.
  */
-const UNITS = "h2, h3, p, li, figure, img, iframe, hr, caption, tr, details, dl > div, .rt > *, .cta, .callout, .tabs, .zones, .bar, .link";
-const MEDIA = "figure:not(.quote), img, iframe";
+const UNITS = "h2, h3, p, li, figure, img, hr, caption, tr, details, dl > div, .rt > *, .cta, .callout, .tabs, .zones, .bar, .link";
+const MEDIA = "figure:not(.quote), img";
+// Embedded frames (JotForm, video) are left out: third-party scripts manage them, and a hidden
+// frame must never wait on us to show.
 const STEP = 90; // ms between units that arrive together
 const MAX_STEPS = 8; // a long batch never waits more than STEP * MAX_STEPS
 const AFTER_INTRO = 500; // units already on screen at load wait for the intro to open
