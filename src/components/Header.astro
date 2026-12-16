@@ -97,12 +97,15 @@ const rel = (target?: string) => (target === "_blank" ? "noopener noreferrer" : 
 <style>
 	.skip { position: absolute; left: var(--element); top: -100px; z-index: 100; padding: var(--text-m) var(--text-l); background: var(--ink); color: var(--cream); font: 600 14px/1.3 var(--font-ui); }
 	.skip:focus { top: var(--text-m); }
-	.notice { text-align: center; padding-block: 12px; }
+	.notice { position: relative; text-align: center; padding-block: 12px; transition: background var(--ease); }
 	.notice :global(p) { margin: 0; }
 	.notice :global(a) { font-weight: 600; margin-left: 0.35em; }
+	/* The whole bar is the notice's first link: one link, one name, a bar-sized target. */
+	.notice :global(a:first-of-type)::after { content: ""; position: absolute; inset: 0; }
+	.notice:has(:global(a:hover)) { background: var(--tint-mustard); }
 	/* First page of a visit: the nav drops down from under the notice. The notice itself stays
 	   put, so it can still count as the page's first large paint. */
-	:global(.intro) .notice { position: relative; animation: over 0.9s; }
+	:global(.intro) .notice { animation: over 0.9s; }
 	:global(.intro) .site-header { animation: drop 0.9s var(--story) both; }
 	@keyframes over { from, to { z-index: 51; } }
 	@keyframes drop { from { translate: 0 -100%; } }
