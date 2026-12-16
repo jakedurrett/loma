@@ -1,20 +1,13 @@
 ---
+import { getEmDashEntry } from "emdash";
 import Base from "../layouts/Base.astro";
-import { ui } from "../ui";
+import Page from "../components/Page.astro";
 
+// The not-found page is the Pages entry with the slug "404". Astro serves this route
+// for every missing URL, so that entry is never reachable at /404 with a 200.
 Astro.response.status = 404;
+const { entry, cacheHint } = await getEmDashEntry("pages", "404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<Base title={ui.notFound.title}>
-	<header class="blk">
-		<div class="wrap measure">
-			<h1 class="t-d1">{ui.notFound.title}</h1>
-			<p class="t-lead">{ui.notFound.body}</p>
-			<p><a class="btn" href="/">{ui.notFound.home}</a></p>
-		</div>
-	</header>
-</Base>
-
-<style>
-	.measure { display: grid; gap: var(--group); justify-items: start; }
-</style>
+{entry ? <Page entry={entry} /> : <Base title="404" />}

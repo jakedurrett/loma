@@ -9212,6 +9212,58 @@
 						}
 					]
 				}
+			},
+			{
+				"id": "404",
+				"slug": "404",
+				"status": "published",
+				"data": {
+					"title": "Page not found",
+					"layout": [
+						{
+							"_type": "page_hero",
+							"_version": 1,
+							"_key": "pag796",
+							"headline": "Page not found.",
+							"intro": [
+								{
+									"_type": "block",
+									"_key": "b791",
+									"style": "normal",
+									"markDefs": [
+										{
+											"_key": "l793",
+											"_type": "link",
+											"href": "/"
+										}
+									],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s792",
+											"text": "The page you’re looking for doesn’t exist. ",
+											"marks": []
+										},
+										{
+											"_type": "span",
+											"_key": "s794",
+											"text": "Go to the home page",
+											"marks": [
+												"l793"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "s795",
+											"text": ".",
+											"marks": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
 			}
 		]
 	}

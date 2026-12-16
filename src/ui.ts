@@ -13,5 +13,4 @@ export const ui = {
 	timeZone: "Time zone",
 	grades: "Grades",
 	formPending: "JotForm embed",
-	notFound: { title: "Page not found", body: "The page you’re looking for doesn’t exist.", home: "Go home" },
 };
