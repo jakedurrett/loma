@@ -36,6 +36,8 @@ const id = src && jotformId(src);
 </script>
 
 <style>
-	.jotform { display: block; width: 100%; border: 0; background: transparent; }
+	/* The forms carry a 6px gutter inside so focus rings aren't clipped; bleed by the same amount
+	   so their fields stay flush with the grid. */
+	.jotform { display: block; width: calc(100% + 12px); max-width: none; margin: -6px; border: 0; background: transparent; }
 	.pending { display: grid; place-items: center; min-height: 160px; border: 1px dashed var(--line); color: var(--fg-soft); }
 </style>
