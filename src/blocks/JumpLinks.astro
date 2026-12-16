@@ -18,4 +18,5 @@ const { label, links = [] } = Astro.props.value;
 	.bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--text-l) var(--element); padding-block: var(--element); border-block: 1px solid var(--line); }
 	ul { display: flex; flex-wrap: wrap; gap: var(--text-s) var(--element); list-style: none; }
 	.link { text-decoration-color: var(--mustard); text-decoration-thickness: 2px; }
+	.link:hover { text-decoration-color: var(--link-hover); }
 </style>

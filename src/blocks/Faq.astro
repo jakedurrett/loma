@@ -63,6 +63,6 @@ const aside = Boolean(v.aside_heading || v.aside_body?.length || v.aside_form_na
 	summary::-webkit-details-marker { display: none; }
 	summary::before { content: ""; position: absolute; left: 2px; top: calc(var(--element) + 0.55em); border: 5px solid transparent; border-left: 8px solid currentColor; border-right: 0; transition: transform var(--ease); transform-origin: 3px 5px; }
 	details[open] summary::before { transform: rotate(90deg); }
-	summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+	summary:hover { text-decoration: underline 2px var(--link-hover); text-underline-offset: 0.2em; }
 	.answer { padding: 0 0 var(--element) 28px; margin-top: calc(var(--text-m) - var(--element)); }
 </style>
