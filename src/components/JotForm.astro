@@ -1,21 +1,41 @@
 ---
+import { jotformId, jotformUrl } from "../lib/jotform";
 import { ui } from "../ui";
 
 interface Props {
 	url?: string;
 	name?: string;
+	/** Starting height until JotForm reports the form's real height. */
+	height?: number;
 }
-const { url, name } = Astro.props;
-const safe = url && /^https:\/\/([a-z0-9-]+\.)*jotform\.com\//i.test(url) ? url : undefined;
+const { url, name, height = 600 } = Astro.props;
+const src = jotformUrl(url);
+const id = src && jotformId(src);
 ---
 
-{safe ? (
-	<iframe class="jotform" src={safe} title={name} loading="lazy" allow="payment" />
+{src ? (
+	<iframe class="jotform" id={id && `JotFormIFrame-${id}`} src={src} title={name} height={height} scrolling="no" loading="lazy" allow="payment" data-jotform />
 ) : import.meta.env.DEV && name ? (
 	<p class="jotform pending t-label">{ui.formPending}: {name}</p>
 ) : null}
 
+<script>
+	// JotForm's own handler sizes each form to its content (and follows it through conditional
+	// fields and errors). Fetched only on pages that have a form.
+	const forms = document.querySelectorAll<HTMLIFrameElement>("iframe[data-jotform][id]");
+	if (forms.length) {
+		const handler = document.createElement("script");
+		handler.src = "https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js";
+		handler.async = true;
+		handler.onload = () => {
+			const embed = (window as unknown as { jotformEmbedHandler?: (selector: string, base: string) => void }).jotformEmbedHandler;
+			for (const form of forms) embed?.(`iframe[id='${form.id}']`, "https://form.jotform.com/");
+		};
+		document.head.appendChild(handler);
+	}
+</script>
+
 <style>
-	.jotform { width: 100%; min-height: 560px; border: 0; background: transparent; }
+	.jotform { display: block; width: 100%; border: 0; background: transparent; }
 	.pending { display: grid; place-items: center; min-height: 160px; border: 1px dashed var(--line); color: var(--fg-soft); }
 </style>

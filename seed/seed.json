@@ -1938,7 +1938,7 @@
 		{
 			"name": "footer-brand",
 			"label": "Footer, left",
-			"description": "Logo, tagline and the Loma Letter sign-up. A widget's title shows as a small heading.",
+			"description": "Logo, tagline and the Loma Letter sign-up. A widget's title shows as a small heading. A JotForm link on a line of its own shows as the form.",
 			"widgets": [
 				{
 					"type": "content",
@@ -1989,6 +1989,28 @@
 									"marks": []
 								}
 							]
+						},
+						{
+							"_type": "block",
+							"_key": "b10",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_key": "l11",
+									"_type": "link",
+									"href": "https://form.jotform.com/263494882173064"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s12",
+									"text": "Loma Letter sign-up",
+									"marks": [
+										"l11"
+									]
+								}
+							]
 						}
 					]
 				}
@@ -2010,13 +2032,13 @@
 					"content": [
 						{
 							"_type": "block",
-							"_key": "b10",
+							"_key": "b13",
 							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "s11",
+									"_key": "s14",
 									"text": "Loma Academy, LLC\n33717 Woodward Ave #526\nBirmingham, MI 48009",
 									"marks": []
 								}
@@ -2035,13 +2057,13 @@
 					"content": [
 						{
 							"_type": "block",
-							"_key": "b12",
+							"_key": "b15",
 							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "s13",
+									"_key": "s16",
 									"text": "Loma Academy is a secular academic program for homeschool families, not an accredited school. Every class is taught live by a real teacher. © 2027 Loma Academy, LLC.",
 									"marks": []
 								}
@@ -2064,7 +2086,7 @@
 						{
 							"_type": "home_hero",
 							"_version": 1,
-							"_key": "hom14",
+							"_key": "hom17",
 							"left_heading": "School,\nhandled.",
 							"left_subhead": "Structure for them.",
 							"card_label": "Monday to Thursday",
@@ -2155,7 +2177,7 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec17",
+							"_key": "sec20",
 							"heading": "It's still\nhomeschool.",
 							"columns": "Halves",
 							"text_column": "Right of heading",
@@ -2171,13 +2193,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b15",
+									"_key": "b18",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s16",
+											"_key": "s19",
 											"text": "Loma Academy is a live online program for homeschool kids. We open with grades 3 to 6 in 2027–28 and will grow with our students through eighth grade. Great teachers teach the core subjects live in small classes, and the rest of the day goes back to your family. Everyone joins on one shared schedule.",
 											"marks": []
 										}
@@ -2210,7 +2232,7 @@
 						{
 							"_type": "feature_strip",
 							"_version": 1,
-							"_key": "fea18",
+							"_key": "fea21",
 							"items": [
 								{
 									"text": "No more than ten kids in a class"
@@ -2230,20 +2252,20 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec27",
+							"_key": "sec30",
 							"heading": "Somewhere around third grade, homeschool gets heavy.",
 							"columns": "Narrow left",
 							"drop_cap": true,
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b19",
+									"_key": "b22",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s20",
+											"_key": "s23",
 											"text": "Third grade brings fractions, essays, the Roman Empire and maybe Spanish. Teaching all of it well takes hours, and your own work keeps getting pushed to early mornings and after bedtime. And with more than one kid, school can start to take all day.",
 											"marks": []
 										}
@@ -2251,13 +2273,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b21",
+									"_key": "b24",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s22",
+											"_key": "s25",
 											"text": "Maybe you've switched math programs twice and still aren't sure. Maybe some weeks just didn't happen. Maybe you're trying to teach long division while a four-year-old climbs into your lap, and nobody's getting the attention they need. And maybe your kid digs in when you're the one teaching, and would do better with a teacher who isn't you and friends who see them all week.",
 											"marks": []
 										}
@@ -2265,19 +2287,19 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b23",
+									"_key": "b26",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s24",
+											"_key": "s27",
 											"text": "You love the life homeschool gives you. You just want ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s25",
+											"_key": "s28",
 											"text": "someone to handle the core of school well,",
 											"marks": [
 												"strong"
@@ -2285,7 +2307,7 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s26",
+											"_key": "s29",
 											"text": " so your kids get real teachers and classmates and you get your days back.",
 											"marks": []
 										}
@@ -2296,7 +2318,7 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec36",
+							"_key": "sec39",
 							"heading": "Their school day is your time, too.",
 							"columns": "Halves",
 							"sticky_left": true,
@@ -2313,13 +2335,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b28",
+									"_key": "b31",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s29",
+											"_key": "s32",
 											"text": "Kids have three classes a day, with a short break and a long one in between. In every one, your kid is with a teacher who knows them and a handful of classmates who would notice if they weren't there.",
 											"marks": []
 										}
@@ -2327,19 +2349,19 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b30",
+									"_key": "b33",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s31",
+											"_key": "s34",
 											"text": "Pick the week that works for your family. Four-Day classes meet Monday to Thursday, so Fridays are free for co-op, friends or a long weekend. Five-Day adds Spanish and Friday Seminar on Friday morning or afternoon. Either way, ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s32",
+											"_key": "s35",
 											"text": "at least ten hours of teaching a week come off your plate.",
 											"marks": [
 												"strong"
@@ -2347,7 +2369,7 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s33",
+											"_key": "s36",
 											"text": " When the kids beg to make oobleck after class on a Thursday, you'll have the energy to say yes.",
 											"marks": []
 										}
@@ -2355,13 +2377,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b34",
+									"_key": "b37",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s35",
+											"_key": "s38",
 											"text": "You get those hours for your own work, whether that's a remote job, your own business or running the house. Take the client call, get to the gym, or drink your coffee while it's hot. If there's a little one at home, they get you all to themselves for a while. When class ends, school is done for the day.",
 											"marks": []
 										}
@@ -2372,7 +2394,7 @@
 						{
 							"_type": "photo_strip",
 							"_version": 1,
-							"_key": "pho37",
+							"_key": "pho40",
 							"heading": "After class",
 							"intro": "These aren't part of Loma. Once school is done for the day, the rest is up to your family.",
 							"photos": [
@@ -2491,12 +2513,12 @@
 						{
 							"_type": "divider",
 							"_version": 1,
-							"_key": "div38"
+							"_key": "div41"
 						},
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec41",
+							"_key": "sec44",
 							"heading": "A curriculum that builds, year after year.",
 							"columns": "Halves",
 							"text_column": "Under heading",
@@ -2504,13 +2526,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b39",
+									"_key": "b42",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s40",
+											"_key": "s43",
 											"text": "Every book and program was chosen together, so third grade sets up fourth and fourth sets up fifth. Kids study history in order, starting with the ancient world in third grade and reaching the modern world in sixth.",
 											"marks": []
 										}
@@ -2533,20 +2555,20 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec48",
+							"_key": "sec51",
 							"heading": "Homeschool rules, not school rules.",
 							"columns": "Narrow left",
 							"background": "Green",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b42",
+									"_key": "b45",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s43",
+											"_key": "s46",
 											"text": "No hall passes, no absence slips, no truancy letters. Heading out of town for a week in October? Go.",
 											"marks": []
 										}
@@ -2554,13 +2576,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b44",
+									"_key": "b47",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s45",
+											"_key": "s48",
 											"text": "Every Friday, your child's teacher sends a note home with what we covered that week, so you can catch up on anything your child missed. For math, you'll also have the instructor guide at home.",
 											"marks": []
 										}
@@ -2568,13 +2590,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b46",
+									"_key": "b49",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s47",
+											"_key": "s50",
 											"text": "Most kids don't want to miss, though, because their friends are in that class.",
 											"marks": []
 										}
@@ -2585,18 +2607,18 @@
 						{
 							"_type": "teachers",
 							"_version": 1,
-							"_key": "tea58",
+							"_key": "tea61",
 							"heading": "The teachers",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b49",
+									"_key": "b52",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s50",
+											"_key": "s53",
 											"text": "Your kid keeps the same teachers all year. Every Loma teacher lives near Melissa in metro Detroit, so she can hire, train and check in with each one in person. Your family can join from anywhere.",
 											"marks": []
 										}
@@ -2604,13 +2626,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b51",
+									"_key": "b54",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s52",
+											"_key": "s55",
 											"text": "Melissa has spent more than a decade recruiting, hiring, training and coaching teachers, and she knows what a great one looks like. She trains every Loma teacher herself, and every teacher follows Loma's curriculum, so your child gets a great class whichever teacher they have.",
 											"marks": []
 										}
@@ -2647,11 +2669,11 @@
 							"note": [
 								{
 									"_type": "block",
-									"_key": "b53",
+									"_key": "b56",
 									"style": "normal",
 									"markDefs": [
 										{
-											"_key": "l55",
+											"_key": "l58",
 											"_type": "link",
 											"href": "mailto:hiring@thelomaacademy.com"
 										}
@@ -2659,21 +2681,21 @@
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s54",
+											"_key": "s57",
 											"text": "We're hiring now, and you'll meet every teacher here in April. Know a great teacher in metro Detroit? Send them to ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s56",
+											"_key": "s59",
 											"text": "hiring@thelomaacademy.com",
 											"marks": [
-												"l55"
+												"l58"
 											]
 										},
 										{
 											"_type": "span",
-											"_key": "s57",
+											"_key": "s60",
 											"text": ".",
 											"marks": []
 										}
@@ -2684,7 +2706,7 @@
 						{
 							"_type": "card_grid",
 							"_version": 1,
-							"_key": "car63",
+							"_key": "car66",
 							"heading": "You still get the best parts.",
 							"heading_layout": "Left column",
 							"columns": "2",
@@ -2694,13 +2716,13 @@
 							"intro": [
 								{
 									"_type": "block",
-									"_key": "b59",
+									"_key": "b62",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s60",
+											"_key": "s63",
 											"text": "Our teachers handle the lessons, and you keep the parts of homeschool you love most.",
 											"marks": []
 										}
@@ -2708,13 +2730,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b61",
+									"_key": "b64",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s62",
+											"_key": "s65",
 											"text": "Take what works for your family and skip the rest.",
 											"marks": []
 										}
@@ -2751,7 +2773,7 @@
 						{
 							"_type": "letter",
 							"_version": 1,
-							"_key": "let68",
+							"_key": "let71",
 							"image": {
 								"$media": {
 									"file": "media/melissa.jpg",
@@ -2763,13 +2785,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b64",
+									"_key": "b67",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s65",
+											"_key": "s68",
 											"text": "I earned my degree in middle and high school English education and have spent fifteen years in education since, first in classrooms and then more than a decade in online education, hiring and training teachers and eventually running the whole operation.",
 											"marks": []
 										}
@@ -2777,13 +2799,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b66",
+									"_key": "b69",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s67",
+											"_key": "s70",
 											"text": "I'm also a homeschool mom of two girls. I wanted my older daughter to have great teachers, a class of friends, and a curriculum I didn't have to piece together, without giving up the life we've built around homeschooling. I couldn't find it, so I built it. She'll be in Loma's first class.",
 											"marks": []
 										}
@@ -2808,7 +2830,7 @@
 						{
 							"_type": "card_grid",
 							"_version": 1,
-							"_key": "car69",
+							"_key": "car72",
 							"heading": "Getting started",
 							"columns": "3",
 							"style": "Steps",
@@ -2831,7 +2853,7 @@
 						{
 							"_type": "quotes",
 							"_version": 1,
-							"_key": "quo70",
+							"_key": "quo73",
 							"columns": "1",
 							"items": [
 								{
@@ -2845,7 +2867,7 @@
 						{
 							"_type": "cta_band",
 							"_version": 1,
-							"_key": "cta71",
+							"_key": "cta74",
 							"heading": "Ten kids per grade.",
 							"body": "Once a grade is full, it's full for the year. Classes start Monday, August 16, 2027.",
 							"background": "Green",
@@ -2867,18 +2889,18 @@
 						{
 							"_type": "page_hero",
 							"_version": 1,
-							"_key": "pag74",
+							"_key": "pag77",
 							"headline": "Homeschool, without\nteaching every lesson.",
 							"intro": [
 								{
 									"_type": "block",
-									"_key": "b72",
+									"_key": "b75",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s73",
+											"_key": "s76",
 											"text": "Loma started with our own family. We both work from home, and we love the homeschool life. We wanted great teachers, a great curriculum and classmates for our kids, and time for our own work too.",
 											"marks": []
 										}
@@ -2897,19 +2919,19 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec84",
+							"_key": "sec87",
 							"columns": "Single column",
 							"drop_cap": true,
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b75",
+									"_key": "b78",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s76",
+											"_key": "s79",
 											"text": "We wanted our kids to learn math, reading, writing, science and history from teachers who know them by name, with books worth reading and lessons that build from one year to the next. We wanted them on grade level, with the records to show it. Academics matter dearly to us, but we weren’t trying to push them ahead at all costs. There’s so much more to grow in a child, and a lot to be said for letting them just be kids.",
 											"marks": []
 										}
@@ -2917,13 +2939,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b77",
+									"_key": "b80",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s78",
+											"_key": "s81",
 											"text": "We wanted time for everything else, too: piano and gymnastics, the museum on a Tuesday, a friend over after class and a week at the lake in October without missing school. What we didn't want was a week with no breathing room: long days, every single day, then an activity every evening, a packed weekend and an early Monday that starts it all over again.",
 											"marks": []
 										}
@@ -2931,7 +2953,7 @@
 								},
 								{
 									"_type": "image",
-									"_key": "i79",
+									"_key": "i82",
 									"asset": {
 										"$media": {
 											"file": "media/story-girls.jpg",
@@ -2945,13 +2967,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b80",
+									"_key": "b83",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s81",
+											"_key": "s84",
 											"text": "We believe in structure and rhythm, with some looseness too. We want our kids to have time to be bored, to make things and to enjoy being kids. To us, an afternoon with nothing on the calendar is a luxury. We think the future will ask them to be creative, to solve problems and to understand people, and free time is where a lot of that starts.",
 											"marks": []
 										}
@@ -2959,13 +2981,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b82",
+									"_key": "b85",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s83",
+											"_key": "s86",
 											"text": "We looked at every option. School is a good choice for lots of families. For ours, right now, it would have meant early wake-ups, kids out of the house for six or more hours a day, and a scramble to fit everything else into the evenings. Homeschooling on our own gave us the time, but it also gave us every lesson plan. Most online programs had no live teacher, and piecing together classes from different places never added up to a school for us. And call us old-fashioned, but we wanted our kids learning from a real person, not from software.",
 											"marks": []
 										}
@@ -2977,7 +2999,7 @@
 						{
 							"_type": "card_grid",
 							"_version": 1,
-							"_key": "car85",
+							"_key": "car88",
 							"heading": "What we believe",
 							"columns": "2",
 							"style": "Notes",
@@ -3008,7 +3030,7 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec106",
+							"_key": "sec109",
 							"heading": "Who Loma is for",
 							"columns": "Wide left",
 							"text_column": "Under heading",
@@ -3025,19 +3047,19 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b86",
+									"_key": "b89",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s87",
+											"_key": "s90",
 											"text": "Loma is for you if you want ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s88",
+											"_key": "s91",
 											"text": "strong academics, thoughtful teachers and a community for your kids,",
 											"marks": [
 												"strong"
@@ -3045,7 +3067,7 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s89",
+											"_key": "s92",
 											"text": " all in a few hours a day. Maybe you both work, and at least one of you works from home. Maybe one of you is home full time and wants part of the day back for younger siblings, your own projects or a little quiet.",
 											"marks": []
 										}
@@ -3053,19 +3075,19 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b90",
+									"_key": "b93",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s91",
+											"_key": "s94",
 											"text": "You may have homeschooled long enough to know that school doesn't get done on its own, and ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s92",
+											"_key": "s95",
 											"text": "you want it done well.",
 											"marks": [
 												"strong"
@@ -3073,7 +3095,7 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s93",
+											"_key": "s96",
 											"text": " You may travel, or split the year between home and somewhere else, and need classes your kids can join from anywhere.",
 											"marks": []
 										}
@@ -3081,19 +3103,19 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b94",
+									"_key": "b97",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s95",
+											"_key": "s98",
 											"text": "It's for kids who are ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s96",
+											"_key": "s99",
 											"text": "learning right around grade level",
 											"marks": [
 												"strong"
@@ -3101,7 +3123,7 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s97",
+											"_key": "s100",
 											"text": " and are ready for a small class with a live teacher. Some will be a little ahead and some a little behind.",
 											"marks": []
 										}
@@ -3109,19 +3131,19 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b98",
+									"_key": "b101",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s99",
+											"_key": "s102",
 											"text": "Loma isn't a gifted program, and it ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s100",
+											"_key": "s103",
 											"text": "isn't a traditional school.",
 											"marks": [
 												"strong"
@@ -3129,7 +3151,7 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s101",
+											"_key": "s104",
 											"text": " There's no required homework, no letter grades and no attendance policy. You stay your child's home educator, and we teach math, reading and writing, science and history, plus Spanish and Friday Seminar on the Five-Day plan.",
 											"marks": []
 										}
@@ -3137,19 +3159,19 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b102",
+									"_key": "b105",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s103",
+											"_key": "s106",
 											"text": "And it's for you if you're ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s104",
+											"_key": "s107",
 											"text": "glad to hand off the curriculum decisions.",
 											"marks": [
 												"strong"
@@ -3157,7 +3179,7 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s105",
+											"_key": "s108",
 											"text": " We choose the books, the pacing and the schedule, and they're the same for every family. If you'd like to shape your child's curriculum yourself, another program will suit you better.",
 											"marks": []
 										}
@@ -3168,7 +3190,7 @@
 						{
 							"_type": "letter",
 							"_version": 1,
-							"_key": "let124",
+							"_key": "let127",
 							"image": {
 								"$media": {
 									"file": "media/melissa.jpg",
@@ -3182,13 +3204,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b107",
+									"_key": "b110",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s108",
+											"_key": "s111",
 											"text": "In college, I spent my summers as a camp counselor in Maine, and that's where I first got to know kids outside a classroom. Since then, I've spent fifteen years in education. I trained as a middle and high school English teacher and taught in public and charter school classrooms from Kalamazoo to Sacramento to San Francisco. In the summers between, I worked as an instructional coach for aspiring teachers. Then I spent more than a decade in online education, first hiring, training and coaching teachers and later running the whole operation.",
 											"marks": []
 										}
@@ -3196,13 +3218,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b109",
+									"_key": "b112",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s110",
+											"_key": "s113",
 											"text": "Over those years, I learned that a good program comes down to a few things. The academics have to be serious, the teachers have to be great, the classes have to be small enough for kids to know each other, and the whole thing has to run smoothly every day.",
 											"marks": []
 										}
@@ -3210,13 +3232,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b111",
+									"_key": "b114",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s112",
+											"_key": "s115",
 											"text": "I'm also a homeschooling mom of two girls. I grew up in Michigan, and my husband and I spent ten years in California. Out there, my older daughter went to a small school with a shorter than average school day. She had friends and great teaching, and her afternoons were still hers. After our second daughter was born, we moved home to Michigan, and I couldn't find anything like it, so we started homeschooling. As a former teacher, I figured it would be no sweat. But my husband and I both have our own work, and while I knew how to homeschool, I needed someone to teach it and make sure it got done every day. My older daughter can be stubborn with me at the kitchen table, and with her other teachers, in classrooms and online, she's a completely different kid. I built Loma around that.",
 											"marks": []
 										}
@@ -3224,13 +3246,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b113",
+									"_key": "b116",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s114",
+											"_key": "s117",
 											"text": "I also knew we'd need community, so in 2022 I started a secular homeschool group for local families. It's grown, we're still close, and time with them is always one of the best parts of my week. My kids need their friends, and I need mine. My older daughter will be in Loma's first class, and I want her, and every Loma kid, to have classmates who know them and a community around them.",
 											"marks": []
 										}
@@ -3238,13 +3260,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b115",
+									"_key": "b118",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s116",
+											"_key": "s119",
 											"text": "We guard our time as a family, and whenever we can, we love to spend it traveling. Our biggest field trip so far was Japan.",
 											"marks": []
 										}
@@ -3252,7 +3274,7 @@
 								},
 								{
 									"_type": "image",
-									"_key": "i117",
+									"_key": "i120",
 									"asset": {
 										"$media": {
 											"file": "media/japan-hakone.jpg",
@@ -3265,13 +3287,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b118",
+									"_key": "b121",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s119",
+											"_key": "s122",
 											"text": "My husband, Jake, runs a branding studio, and the two of us will pack every Day One Box ourselves.",
 											"marks": []
 										}
@@ -3279,13 +3301,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b120",
+									"_key": "b123",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s121",
+											"_key": "s124",
 											"text": "Loma means \"gentle hill\" in Spanish, and I picture school here as a steady climb, one grade at a time.",
 											"marks": []
 										}
@@ -3293,13 +3315,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b122",
+									"_key": "b125",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s123",
+											"_key": "s126",
 											"text": "Loma is what I wanted for my own girls. I hope it's what you've been looking for, too.",
 											"marks": []
 										}
@@ -3318,7 +3340,7 @@
 						{
 							"_type": "quotes",
 							"_version": 1,
-							"_key": "quo125",
+							"_key": "quo128",
 							"heading": "What people say about Melissa",
 							"columns": "2",
 							"items": [
@@ -3357,18 +3379,18 @@
 						{
 							"_type": "page_hero",
 							"_version": 1,
-							"_key": "pag128",
+							"_key": "pag131",
 							"headline": "How a Loma day works.",
 							"intro": [
 								{
 									"_type": "block",
-									"_key": "b126",
+									"_key": "b129",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s127",
+											"_key": "s130",
 											"text": "Grades 3 to 6 for 2027–28, and we'll grow with our students through eighth grade. Each grade is its own small class of no more than ten, with the same teachers and classmates all year.",
 											"marks": []
 										}
@@ -3379,18 +3401,18 @@
 						{
 							"_type": "schedule",
 							"_version": 1,
-							"_key": "sch131",
+							"_key": "sch134",
 							"heading": "The day",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b129",
+									"_key": "b132",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s130",
+											"_key": "s133",
 											"text": "Every subject is its own class. Math and reading and writing come first, and science and history trade off in the afternoon block.",
 											"marks": []
 										}
@@ -3494,7 +3516,7 @@
 						{
 							"_type": "week_plans",
 							"_version": 1,
-							"_key": "wee132",
+							"_key": "wee135",
 							"background": "Green",
 							"plans": [
 								{
@@ -3518,26 +3540,26 @@
 						{
 							"_type": "teachers",
 							"_version": 1,
-							"_key": "tea144",
+							"_key": "tea147",
 							"heading": "The teachers",
 							"drop_cap": true,
 							"anchor_id": "teachers",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b133",
+									"_key": "b136",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s134",
+											"_key": "s137",
 											"text": "Every Loma teacher lives near Melissa in metro Detroit, so she can hire, train and check in with each one in person. ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s135",
+											"_key": "s138",
 											"text": "Your family can join from anywhere.",
 											"marks": [
 												"strong"
@@ -3545,7 +3567,7 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s136",
+											"_key": "s139",
 											"text": " Your kid keeps the same teachers all year, so by October they know exactly how your child thinks.",
 											"marks": []
 										}
@@ -3553,13 +3575,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b137",
+									"_key": "b140",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s138",
+											"_key": "s141",
 											"text": "Melissa takes hiring very seriously. She has spent more than a decade recruiting, hiring, training and coaching teachers, and she hires every Loma teacher herself, after a video interview, an in-person interview, three references and a background check. She looks for people who know their subject deeply, love this age and can hold a small class's attention on a screen, and every teacher trains with her before the year starts.",
 											"marks": []
 										}
@@ -3596,11 +3618,11 @@
 							"note": [
 								{
 									"_type": "block",
-									"_key": "b139",
+									"_key": "b142",
 									"style": "normal",
 									"markDefs": [
 										{
-											"_key": "l141",
+											"_key": "l144",
 											"_type": "link",
 											"href": "mailto:hiring@thelomaacademy.com"
 										}
@@ -3608,21 +3630,21 @@
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s140",
+											"_key": "s143",
 											"text": "We're hiring now, and you'll meet every teacher here in April. Know a great teacher in metro Detroit? Send them to ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s142",
+											"_key": "s145",
 											"text": "hiring@thelomaacademy.com",
 											"marks": [
-												"l141"
+												"l144"
 											]
 										},
 										{
 											"_type": "span",
-											"_key": "s143",
+											"_key": "s146",
 											"text": ".",
 											"marks": []
 										}
@@ -3633,7 +3655,7 @@
 						{
 							"_type": "card_grid",
 							"_version": 1,
-							"_key": "car151",
+							"_key": "car154",
 							"heading": "Your part",
 							"heading_layout": "Left column",
 							"columns": "2",
@@ -3642,13 +3664,13 @@
 							"intro": [
 								{
 									"_type": "block",
-									"_key": "b145",
+									"_key": "b148",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s146",
+											"_key": "s149",
 											"text": "Class is complete on its own, and you already know how this homeschool thing works. Here are a few ideas for home. Use what works for your family and skip the rest.",
 											"marks": []
 										}
@@ -3656,13 +3678,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b147",
+									"_key": "b150",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s148",
+											"_key": "s151",
 											"text": "Every Friday, the teacher's note delivered to your inbox tells you what we covered, with a few ideas for home if you want them.",
 											"marks": []
 										}
@@ -3670,13 +3692,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b149",
+									"_key": "b152",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s150",
+											"_key": "s153",
 											"text": "Every Loma kid takes a MAP test in math and reading each fall and spring, so you and your child's teachers can see how they're doing.",
 											"marks": [
 												"strong"
@@ -3736,7 +3758,7 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec175",
+							"_key": "sec178",
 							"heading": "The Day One Box",
 							"columns": "Halves",
 							"text_column": "Right, under heading",
@@ -3753,13 +3775,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b152",
+									"_key": "b155",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s153",
+											"_key": "s156",
 											"text": "In August, a box arrives with nearly everything your kid needs for fall classes, packed by hand. A Spring Box follows in January. Both are covered by the $825 Curriculum and Materials fee.",
 											"marks": []
 										}
@@ -3767,13 +3789,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b154",
+									"_key": "b157",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s155",
+											"_key": "s158",
 											"text": "Every novel and anthology for the fall",
 											"marks": []
 										}
@@ -3783,13 +3805,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b156",
+									"_key": "b159",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s157",
+											"_key": "s160",
 											"text": "Math, writing and grammar workbooks, the history book, and Loma's own booklets of poems, science labs, and history sources and maps",
 											"marks": []
 										}
@@ -3799,13 +3821,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b158",
+									"_key": "b161",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s159",
+											"_key": "s162",
 											"text": "For Five-Day families, the Spanish book and the Seminar passport",
 											"marks": []
 										}
@@ -3815,13 +3837,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b160",
+									"_key": "b163",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s161",
+											"_key": "s164",
 											"text": "The math instructor guide, so you can catch up on a missed math lesson",
 											"marks": []
 										}
@@ -3831,13 +3853,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b162",
+									"_key": "b165",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s163",
+											"_key": "s166",
 											"text": "Supplies for all eighteen fall science labs, in a labeled bag for each unit, plus science tools, a science notebook, a desk map and a Loma journal",
 											"marks": []
 										}
@@ -3847,13 +3869,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b164",
+									"_key": "b167",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s165",
+											"_key": "s168",
 											"text": "A Loma tote, pencils and pouch",
 											"marks": []
 										}
@@ -3863,13 +3885,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b166",
+									"_key": "b169",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s167",
+											"_key": "s170",
 											"text": "Loma stationery for pen pal letters",
 											"marks": []
 										}
@@ -3879,13 +3901,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b168",
+									"_key": "b171",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s169",
+											"_key": "s172",
 											"text": "A one-page guide to Zoom, so your kid knows how to raise a hand, unmute and share their work",
 											"marks": []
 										}
@@ -3895,13 +3917,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b170",
+									"_key": "b173",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s171",
+											"_key": "s174",
 											"text": "The family handbook and a set of notes for you: what each novel is about and what to ask your kid, movie night picks, science podcasts for the car, history ideas for home and the year's to-do list",
 											"marks": []
 										}
@@ -3911,13 +3933,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b172",
+									"_key": "b175",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s173",
+											"_key": "s176",
 											"text": "The Summer Box, optional, $150.",
 											"marks": [
 												"strong"
@@ -3925,7 +3947,7 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s174",
+											"_key": "s177",
 											"text": " It arrives in early June with two novels, the Loma Summer Field Guide (including a plan for running their own small summer business, from setting a price to counting the profit), a math card game, a hands-on science preview of next year, a summer explorer passport and a note from next year's teachers. It keeps skills warm and gives your kid a first look at next year, in about fifteen minutes a few mornings a week. There's nothing to grade.",
 											"marks": []
 										}
@@ -3936,7 +3958,7 @@
 						{
 							"_type": "card_grid",
 							"_version": 1,
-							"_key": "car176",
+							"_key": "car179",
 							"heading": "Placement, records and the year",
 							"columns": "3",
 							"style": "Facts",
@@ -3959,19 +3981,19 @@
 						{
 							"_type": "form",
 							"_version": 1,
-							"_key": "for183",
+							"_key": "for186",
 							"anchor_id": "readiness",
 							"background": "Green",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b177",
+									"_key": "b180",
 									"style": "h4",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s178",
+											"_key": "s181",
 											"text": "Is your child ready for their grade?",
 											"marks": []
 										}
@@ -3979,19 +4001,19 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b179",
+									"_key": "b182",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s180",
+											"_key": "s183",
 											"text": "Each grade builds on the one before, so each has its own short Readiness Check. Each check asks for what most children can do by the middle of the grade before. For third grade, that means reading a short passage from ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s181",
+											"_key": "s184",
 											"text": "Winnie-the-Pooh",
 											"marks": [
 												"em"
@@ -3999,7 +4021,7 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s182",
+											"_key": "s185",
 											"text": " aloud and telling you what happened, writing two or three sentences about it, adding and subtracting two-digit numbers, knowing some facts to 20 and understanding place value to 100. The placement call confirms the grade.",
 											"marks": []
 										}
@@ -4008,7 +4030,8 @@
 							],
 							"form_title": "Get the Readiness Check for your child's grade",
 							"form_intro": "It's a fifteen-minute look at reading, writing and math you can do at the kitchen table, with ideas for the summer if they're not quite there yet. We'll also send you the Loma Letter, one note a month from Melissa.",
-							"form_name": "Readiness Check"
+							"form_name": "Readiness Check",
+							"form_url": "https://form.jotform.com/263494754505061"
 						}
 					]
 				}
@@ -4023,18 +4046,18 @@
 						{
 							"_type": "page_hero",
 							"_version": 1,
-							"_key": "pag186",
+							"_key": "pag189",
 							"headline": "No more guessing which curriculum is right.",
 							"intro": [
 								{
 									"_type": "block",
-									"_key": "b184",
+									"_key": "b187",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s185",
+											"_key": "s188",
 											"text": "Here's exactly what your child will learn, grade by grade, so you can see the whole year before it starts. Each subject also has a few ideas for home. There's no homework, so they're all optional.",
 											"marks": []
 										}
@@ -4054,18 +4077,18 @@
 						{
 							"_type": "grade",
 							"_version": 1,
-							"_key": "gra215",
+							"_key": "gra218",
 							"tab_label": "Third grade",
 							"overview": [
 								{
 									"_type": "block",
-									"_key": "b187",
+									"_key": "b190",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s188",
+											"_key": "s191",
 											"text": "Reading and writing",
 											"marks": []
 										}
@@ -4073,13 +4096,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b189",
+									"_key": "b192",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s190",
+											"_key": "s193",
 											"text": "Four novels read together in class, a Loma story anthology, a new poem each week and a ReadWorks nonfiction article. For writing, spelling and grammar: IEW Adventures in Writing, Megawords 1 word study and Fix-It! Grammar: The Nose Tree.",
 											"marks": []
 										}
@@ -4087,13 +4110,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b191",
+									"_key": "b194",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s192",
+											"_key": "s195",
 											"text": "Math",
 											"marks": []
 										}
@@ -4101,13 +4124,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b193",
+									"_key": "b196",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s194",
+											"_key": "s197",
 											"text": "Math with Confidence, Grade 3. The teacher introduces each new idea with hands-on activities and games, then kids practice on their whiteboards and in their workbooks. You'll have the instructor guide at home in case your child misses a lesson.",
 											"marks": []
 										}
@@ -4115,13 +4138,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b195",
+									"_key": "b198",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s196",
+											"_key": "s199",
 											"text": "Science",
 											"marks": []
 										}
@@ -4129,13 +4152,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b197",
+									"_key": "b200",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s198",
+											"_key": "s201",
 											"text": "Loma's own hands-on science sequence, with eighteen labs every semester. Nearly every material comes in the Day One Box, along with a Loma lab booklet for the semester and an optional kids' science podcast episode for each unit to listen to at home.",
 											"marks": []
 										}
@@ -4143,13 +4166,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b199",
+									"_key": "b202",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s200",
+											"_key": "s203",
 											"text": "History and geography",
 											"marks": []
 										}
@@ -4157,13 +4180,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b201",
+									"_key": "b204",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s202",
+											"_key": "s205",
 											"text": "Curiosity Chronicles: Ancient for the story, plus primary sources and maps in the style of Stanford's Reading Like a Historian, and new entries in their Book of Eras.",
 											"marks": []
 										}
@@ -4171,13 +4194,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b203",
+									"_key": "b206",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s204",
+											"_key": "s207",
 											"text": "Spanish (Five-Day)",
 											"marks": []
 										}
@@ -4185,13 +4208,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b205",
+									"_key": "b208",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s206",
+											"_key": "s209",
 											"text": "Spanish for Children, Primer A, taught mostly through conversation and games, with a few minutes of practice at home.",
 											"marks": []
 										}
@@ -4199,13 +4222,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b207",
+									"_key": "b210",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s208",
+											"_key": "s211",
 											"text": "Friday Seminar (Five-Day)",
 											"marks": []
 										}
@@ -4213,13 +4236,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b209",
+									"_key": "b212",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s210",
+											"_key": "s213",
 											"text": "Forty-five minutes of discussion every Friday, about a big question, a painting, a short poem or fable, or a puzzle from science. Kids collect a stamp after every Seminar in their Seminar passport, and there's nothing to prepare at home.",
 											"marks": []
 										}
@@ -4227,13 +4250,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b211",
+									"_key": "b214",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s212",
+											"_key": "s215",
 											"text": "Scope and sequence",
 											"marks": []
 										}
@@ -4241,13 +4264,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b213",
+									"_key": "b216",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s214",
+											"_key": "s217",
 											"text": "See what your child will learn in each subject, fall and spring.",
 											"marks": []
 										}
@@ -4275,18 +4298,18 @@
 						{
 							"_type": "grade",
 							"_version": 1,
-							"_key": "gra244",
+							"_key": "gra247",
 							"tab_label": "Fourth grade",
 							"overview": [
 								{
 									"_type": "block",
-									"_key": "b216",
+									"_key": "b219",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s217",
+											"_key": "s220",
 											"text": "Reading and writing",
 											"marks": []
 										}
@@ -4294,13 +4317,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b218",
+									"_key": "b221",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s219",
+											"_key": "s222",
 											"text": "Four novels read together in class, a Loma story anthology, a new poem each week and a ReadWorks nonfiction article. For writing, spelling and grammar: IEW Discoveries in Writing, Megawords 2 word study and Fix-It! Grammar: Town Mouse and Country Mouse.",
 											"marks": []
 										}
@@ -4308,13 +4331,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b220",
+									"_key": "b223",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s221",
+											"_key": "s224",
 											"text": "Math",
 											"marks": []
 										}
@@ -4322,13 +4345,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b222",
+									"_key": "b225",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s223",
+											"_key": "s226",
 											"text": "Math with Confidence, Grade 4. The teacher introduces each new idea with hands-on activities and games, then kids practice on their whiteboards and in their workbooks. You'll have the instructor guide at home in case your child misses a lesson.",
 											"marks": []
 										}
@@ -4336,13 +4359,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b224",
+									"_key": "b227",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s225",
+											"_key": "s228",
 											"text": "Science",
 											"marks": []
 										}
@@ -4350,13 +4373,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b226",
+									"_key": "b229",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s227",
+											"_key": "s230",
 											"text": "Loma's own hands-on science sequence, with eighteen labs every semester. Nearly every material comes in the Day One Box, along with a Loma lab booklet for the semester and an optional kids' science podcast episode for each unit to listen to at home.",
 											"marks": []
 										}
@@ -4364,13 +4387,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b228",
+									"_key": "b231",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s229",
+											"_key": "s232",
 											"text": "History and geography",
 											"marks": []
 										}
@@ -4378,13 +4401,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b230",
+									"_key": "b233",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s231",
+											"_key": "s234",
 											"text": "Curiosity Chronicles: Medieval for the story, plus primary sources and maps in the style of Stanford's Reading Like a Historian, and new entries in their Book of Eras.",
 											"marks": []
 										}
@@ -4392,13 +4415,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b232",
+									"_key": "b235",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s233",
+											"_key": "s236",
 											"text": "Spanish (Five-Day)",
 											"marks": []
 										}
@@ -4406,13 +4429,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b234",
+									"_key": "b237",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s235",
+											"_key": "s238",
 											"text": "Spanish for Children, Primer A, taught mostly through conversation and games, with a few minutes of practice at home.",
 											"marks": []
 										}
@@ -4420,13 +4443,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b236",
+									"_key": "b239",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s237",
+											"_key": "s240",
 											"text": "Friday Seminar (Five-Day)",
 											"marks": []
 										}
@@ -4434,13 +4457,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b238",
+									"_key": "b241",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s239",
+											"_key": "s242",
 											"text": "Forty-five minutes of discussion every Friday, about a big question, a painting, a short poem or fable, or a puzzle from science. Kids collect a stamp after every Seminar in their Seminar passport, and there's nothing to prepare at home.",
 											"marks": []
 										}
@@ -4448,13 +4471,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b240",
+									"_key": "b243",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s241",
+											"_key": "s244",
 											"text": "Scope and sequence",
 											"marks": []
 										}
@@ -4462,13 +4485,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b242",
+									"_key": "b245",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s243",
+											"_key": "s246",
 											"text": "See what your child will learn in each subject, fall and spring.",
 											"marks": []
 										}
@@ -4496,18 +4519,18 @@
 						{
 							"_type": "grade",
 							"_version": 1,
-							"_key": "gra273",
+							"_key": "gra276",
 							"tab_label": "Fifth grade",
 							"overview": [
 								{
 									"_type": "block",
-									"_key": "b245",
+									"_key": "b248",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s246",
+											"_key": "s249",
 											"text": "Reading and writing",
 											"marks": []
 										}
@@ -4515,13 +4538,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b247",
+									"_key": "b250",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s248",
+											"_key": "s251",
 											"text": "Four novels read together in class, a Loma story anthology, a new poem each week and a ReadWorks nonfiction article. For writing, spelling and grammar: IEW Frontiers in Writing, Vocabulary from Classical Roots 5 and Fix-It! Grammar: Robin Hood.",
 											"marks": []
 										}
@@ -4529,13 +4552,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b249",
+									"_key": "b252",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s250",
+											"_key": "s253",
 											"text": "Math",
 											"marks": []
 										}
@@ -4543,13 +4566,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b251",
+									"_key": "b254",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s252",
+											"_key": "s255",
 											"text": "Math with Confidence, Grade 5. The teacher introduces each new idea with hands-on activities and games, then kids practice on their whiteboards and in their workbooks. You'll have the instructor guide at home in case your child misses a lesson.",
 											"marks": []
 										}
@@ -4557,13 +4580,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b253",
+									"_key": "b256",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s254",
+											"_key": "s257",
 											"text": "Science",
 											"marks": []
 										}
@@ -4571,13 +4594,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b255",
+									"_key": "b258",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s256",
+											"_key": "s259",
 											"text": "Loma's own hands-on science sequence, with eighteen labs every semester. Nearly every material comes in the Day One Box, along with a Loma lab booklet for the semester and an optional kids' science podcast episode for each unit to listen to at home.",
 											"marks": []
 										}
@@ -4585,13 +4608,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b257",
+									"_key": "b260",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s258",
+											"_key": "s261",
 											"text": "History and geography",
 											"marks": []
 										}
@@ -4599,13 +4622,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b259",
+									"_key": "b262",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s260",
+											"_key": "s263",
 											"text": "Curiosity Chronicles: Early Modern, both volumes for the story, plus primary sources and maps in the style of Stanford's Reading Like a Historian, and new entries in their Book of Eras.",
 											"marks": []
 										}
@@ -4613,13 +4636,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b261",
+									"_key": "b264",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s262",
+											"_key": "s265",
 											"text": "Spanish (Five-Day)",
 											"marks": []
 										}
@@ -4627,13 +4650,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b263",
+									"_key": "b266",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s264",
+											"_key": "s267",
 											"text": "Spanish for Children, Primer A, taught mostly through conversation and games, with a few minutes of practice at home.",
 											"marks": []
 										}
@@ -4641,13 +4664,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b265",
+									"_key": "b268",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s266",
+											"_key": "s269",
 											"text": "Friday Seminar (Five-Day)",
 											"marks": []
 										}
@@ -4655,13 +4678,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b267",
+									"_key": "b270",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s268",
+											"_key": "s271",
 											"text": "Forty-five minutes of discussion every Friday, about a big question, a painting, a short poem or fable, or a puzzle from science. Kids collect a stamp after every Seminar in their Seminar passport, and there's nothing to prepare at home.",
 											"marks": []
 										}
@@ -4669,13 +4692,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b269",
+									"_key": "b272",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s270",
+											"_key": "s273",
 											"text": "Scope and sequence",
 											"marks": []
 										}
@@ -4683,13 +4706,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b271",
+									"_key": "b274",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s272",
+											"_key": "s275",
 											"text": "See what your child will learn in each subject, fall and spring.",
 											"marks": []
 										}
@@ -4717,18 +4740,18 @@
 						{
 							"_type": "grade",
 							"_version": 1,
-							"_key": "gra302",
+							"_key": "gra305",
 							"tab_label": "Sixth grade",
 							"overview": [
 								{
 									"_type": "block",
-									"_key": "b274",
+									"_key": "b277",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s275",
+											"_key": "s278",
 											"text": "Reading and writing",
 											"marks": []
 										}
@@ -4736,13 +4759,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b276",
+									"_key": "b279",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s277",
+											"_key": "s280",
 											"text": "Four novels read together in class, a Loma story anthology, a new poem each week and a ReadWorks nonfiction article. For writing, spelling and grammar: IEW Modern World History-Based Writing Lessons, Vocabulary from Classical Roots 6 and Fix-It! Grammar: Mowgli and Shere Khan.",
 											"marks": []
 										}
@@ -4750,13 +4773,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b278",
+									"_key": "b281",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s279",
+											"_key": "s282",
 											"text": "Math",
 											"marks": []
 										}
@@ -4764,13 +4787,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b280",
+									"_key": "b283",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s281",
+											"_key": "s284",
 											"text": "Math with Confidence, Grade 6. The teacher introduces each new idea with hands-on activities and games, then kids practice on their whiteboards and in their workbooks. You'll have the instructor guide at home in case your child misses a lesson.",
 											"marks": []
 										}
@@ -4778,13 +4801,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b282",
+									"_key": "b285",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s283",
+											"_key": "s286",
 											"text": "Science",
 											"marks": []
 										}
@@ -4792,13 +4815,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b284",
+									"_key": "b287",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s285",
+											"_key": "s288",
 											"text": "Loma's own hands-on science sequence, with eighteen labs every semester. Nearly every material comes in the Day One Box, along with a Loma lab booklet for the semester and an optional kids' science podcast episode for each unit to listen to at home.",
 											"marks": []
 										}
@@ -4806,13 +4829,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b286",
+									"_key": "b289",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s287",
+											"_key": "s290",
 											"text": "History and geography",
 											"marks": []
 										}
@@ -4820,13 +4843,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b288",
+									"_key": "b291",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s289",
+											"_key": "s292",
 											"text": "Curiosity Chronicles: Modern, Volume 1 for the story, plus primary sources and maps in the style of Stanford's Reading Like a Historian, and new entries in their Book of Eras.",
 											"marks": []
 										}
@@ -4834,13 +4857,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b290",
+									"_key": "b293",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s291",
+											"_key": "s294",
 											"text": "Spanish (Five-Day)",
 											"marks": []
 										}
@@ -4848,13 +4871,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b292",
+									"_key": "b295",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s293",
+											"_key": "s296",
 											"text": "Spanish for Children, Primer A, taught mostly through conversation and games, with a few minutes of practice at home.",
 											"marks": []
 										}
@@ -4862,13 +4885,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b294",
+									"_key": "b297",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s295",
+											"_key": "s298",
 											"text": "Friday Seminar (Five-Day)",
 											"marks": []
 										}
@@ -4876,13 +4899,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b296",
+									"_key": "b299",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s297",
+											"_key": "s300",
 											"text": "Forty-five minutes of discussion every Friday, about a big question, a painting, a short poem or fable, or a puzzle from science. Kids collect a stamp after every Seminar in their Seminar passport, and there's nothing to prepare at home.",
 											"marks": []
 										}
@@ -4890,13 +4913,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b298",
+									"_key": "b301",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s299",
+											"_key": "s302",
 											"text": "Scope and sequence",
 											"marks": []
 										}
@@ -4904,13 +4927,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b300",
+									"_key": "b303",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s301",
+											"_key": "s304",
 											"text": "See what your child will learn in each subject, fall and spring.",
 											"marks": []
 										}
@@ -4938,7 +4961,7 @@
 						{
 							"_type": "jump_links",
 							"_version": 1,
-							"_key": "jum303",
+							"_key": "jum306",
 							"label": "Jump to",
 							"links": [
 								{
@@ -4970,7 +4993,7 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec312",
+							"_key": "sec315",
 							"anchor_id": "c-ela",
 							"heading": "Readers and writers.",
 							"columns": "Narrow left",
@@ -4979,13 +5002,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b304",
+									"_key": "b307",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s305",
+											"_key": "s308",
 											"text": "Kids read four whole novels a year together in class and write every week.",
 											"marks": []
 										}
@@ -4993,13 +5016,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b306",
+									"_key": "b309",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s307",
+											"_key": "s310",
 											"text": "Alongside the novels, they read an anthology of stories from many traditions, a short nonfiction article every week and a new poem every week.",
 											"marks": []
 										}
@@ -5007,13 +5030,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b308",
+									"_key": "b311",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s309",
+											"_key": "s312",
 											"text": "They write every week with IEW, a step-by-step method that takes them from a strong sentence to a full essay. Spelling and vocabulary are taught directly, with Megawords in third and fourth grade and Vocabulary from Classical Roots in fifth and sixth. Grammar comes a little at a time with Fix-It!, and they practice it in their own writing.",
 											"marks": []
 										}
@@ -5021,13 +5044,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b310",
+									"_key": "b313",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s311",
+											"_key": "s314",
 											"text": "Class discussions, book talks and poem recitations give every child regular practice speaking in front of the group.",
 											"marks": []
 										}
@@ -5072,7 +5095,7 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec319",
+							"_key": "sec322",
 							"anchor_id": "c-math",
 							"heading": "Math that makes sense.",
 							"columns": "Narrow left",
@@ -5081,13 +5104,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b313",
+									"_key": "b316",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s314",
+											"_key": "s317",
 											"text": "Math meets for 45 minutes, Monday through Thursday. We use Math with Confidence in every grade, so each year picks up where the last one ended.",
 											"marks": []
 										}
@@ -5095,13 +5118,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b315",
+									"_key": "b318",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s316",
+											"_key": "s319",
 											"text": "Each class starts with a quick review of facts and vocabulary. Then the teacher introduces the new idea with hands-on activities and games. Kids try it on their whiteboards, then finish with a practice page and a review page in their workbooks.",
 											"marks": []
 										}
@@ -5109,13 +5132,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b317",
+									"_key": "b320",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s318",
+											"_key": "s321",
 											"text": "The instructor guide comes home too, so you can see how a lesson was taught or catch up on one your child missed.",
 											"marks": []
 										}
@@ -5160,7 +5183,7 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec330",
+							"_key": "sec333",
 							"anchor_id": "c-science",
 							"heading": "Hands-on science.",
 							"columns": "Narrow left",
@@ -5169,13 +5192,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b320",
+									"_key": "b323",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s321",
+											"_key": "s324",
 											"text": "Eighteen hands-on labs every semester, thirty-six a year, and we send almost everything they need.",
 											"marks": []
 										}
@@ -5183,13 +5206,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b322",
+									"_key": "b325",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s323",
+											"_key": "s326",
 											"text": "Each unit starts with a question to figure out, like why a cold can gets wet on the outside. Kids share their guesses before they learn the answer. One science class every week is a lab. Kids do it at home with their teacher on screen, and the supplies come in a labeled bag for each unit. Families add a few things from the kitchen, like vinegar or ice.",
 											"marks": []
 										}
@@ -5197,13 +5220,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b324",
+									"_key": "b327",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s325",
+											"_key": "s328",
 											"text": "After each one, kids write what they think is true and the evidence for it in their Loma lab booklet.",
 											"marks": []
 										}
@@ -5211,13 +5234,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b326",
+									"_key": "b329",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s327",
+											"_key": "s330",
 											"text": "Science and history share the afternoon block, and they talk to each other. Most science units open with a story from the history era kids are studying. In fifth grade, kids learn how sailors rigged Spain's treasure ships, then rig a pulley that lifts a heavy load. In the spring, they read about Galileo turning his telescope to the sky, then build their own telescope to present in May.",
 											"marks": []
 										}
@@ -5225,13 +5248,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b328",
+									"_key": "b331",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s329",
+											"_key": "s332",
 											"text": "We teach each unit at the time of year kids can see it outside, like bugs in early fall and stars in winter. In May, each child builds one bigger project, like a weather station or an electromagnet crane, and presents it to the class.",
 											"marks": []
 										}
@@ -5276,7 +5299,7 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec337",
+							"_key": "sec340",
 							"anchor_id": "c-history",
 							"heading": "History, from the pyramids to the modern world.",
 							"columns": "Narrow left",
@@ -5285,13 +5308,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b331",
+									"_key": "b334",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s332",
+											"_key": "s335",
 											"text": "Kids learn the story of each era and look closely at what people left behind, like letters, laws, tools and art.",
 											"marks": []
 										}
@@ -5299,13 +5322,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b333",
+									"_key": "b336",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s334",
+											"_key": "s337",
 											"text": "Each unit starts with a photo of an object from the time, and kids guess what it is, who made it and what it was for. Each week, they hear the story of an era on one day. On the other, they study one piece of evidence and use it to answer a question about the era. Our approach is adapted from Reading Like a Historian, by Stanford historian Sam Wineburg.",
 											"marks": []
 										}
@@ -5313,13 +5336,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b335",
+									"_key": "b338",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s336",
+											"_key": "s339",
 											"text": "Every child adds to the same Book of Eras from third grade through sixth.",
 											"marks": []
 										}
@@ -5364,7 +5387,7 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec342",
+							"_key": "sec345",
 							"anchor_id": "c-spanish",
 							"heading": "Spanish on Fridays.",
 							"columns": "Narrow left",
@@ -5373,13 +5396,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b338",
+									"_key": "b341",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s339",
+											"_key": "s342",
 											"text": "Five-Day families spend Friday on Spanish and Friday Seminar. Spanish class is mostly spoken, with games and short conversations.",
 											"marks": []
 										}
@@ -5387,13 +5410,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b340",
+									"_key": "b343",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s341",
+											"_key": "s344",
 											"text": "Think of it as a head start for a high school Spanish class. Kids learn everyday words and basic grammar, work on their accent, get comfortable speaking up and pick up a little about Spanish-speaking countries.",
 											"marks": []
 										}
@@ -5438,7 +5461,7 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec347",
+							"_key": "sec350",
 							"anchor_id": "c-seminar",
 							"heading": "Friday Seminar, the treat of the week.",
 							"columns": "Narrow left",
@@ -5447,13 +5470,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b343",
+									"_key": "b346",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s344",
+											"_key": "s347",
 											"text": "Five-Day kids end the week with forty-five minutes of big, fun questions. Is a hot dog a sandwich? Should people live on Mars? They practice making a point, backing it up with a reason and answering a classmate who disagrees.",
 											"marks": []
 										}
@@ -5461,13 +5484,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b345",
+									"_key": "b348",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s346",
+											"_key": "s349",
 											"text": "There's nothing to prepare at home. Everything happens together, in class.",
 											"marks": []
 										}
@@ -5525,18 +5548,18 @@
 						{
 							"_type": "page_hero",
 							"_version": 1,
-							"_key": "pag352",
+							"_key": "pag355",
 							"headline": "Ten seats in each grade for fall 2027.",
 							"intro": [
 								{
 									"_type": "block",
-									"_key": "b348",
+									"_key": "b351",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s349",
+											"_key": "s352",
 											"text": "Enrollment closes August 1, 2027, or sooner for any grade that fills.",
 											"marks": []
 										}
@@ -5544,13 +5567,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b350",
+									"_key": "b353",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s351",
+											"_key": "s354",
 											"text": "Once a grade is full, it's full for the year.",
 											"marks": [
 												"strong"
@@ -5563,7 +5586,7 @@
 						{
 							"_type": "pricing",
 							"_version": 1,
-							"_key": "pri353",
+							"_key": "pri356",
 							"space_below": "Block",
 							"tiers": [
 								{
@@ -5591,25 +5614,25 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec360",
+							"_key": "sec363",
 							"columns": "Single column",
 							"space_below": "Group",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b354",
+									"_key": "b357",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s355",
+											"_key": "s358",
 											"text": "Homeschool families are always looking for an all-in-one curriculum. Loma is ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s356",
+											"_key": "s359",
 											"text": "the all-in-one that includes the teaching,",
 											"marks": [
 												"strong"
@@ -5617,7 +5640,7 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s357",
+											"_key": "s360",
 											"text": " built and run by an educator with fifteen years of experience. You get ten hours of live classes a week, or eleven and a half with Fridays, every book and material for the year, and a records package every quarter. Compare it with what you spend now on curriculum, tutors and outside classes, and with the hours of your own work you give up to teach.",
 											"marks": []
 										}
@@ -5625,13 +5648,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b358",
+									"_key": "b361",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s359",
+											"_key": "s362",
 											"text": "If we decide together on the placement call that Loma isn't right for your family, we refund the $825 in full.",
 											"marks": []
 										}
@@ -5642,7 +5665,7 @@
 						{
 							"_type": "section",
 							"_version": 1,
-							"_key": "sec363",
+							"_key": "sec366",
 							"columns": "Halves",
 							"text_size": "Body",
 							"space_below": "Block",
@@ -5658,13 +5681,13 @@
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b361",
+									"_key": "b364",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s362",
+											"_key": "s365",
 											"text": "Both add an $825 Curriculum and Materials fee, paid when you enroll. It holds your child's seat and covers the Day One Box and the Spring Box. Tuition is paid by autopay, by bank transfer or by card (cards add 3%).",
 											"marks": []
 										}
@@ -5675,7 +5698,7 @@
 						{
 							"_type": "callout",
 							"_version": 1,
-							"_key": "cal364",
+							"_key": "cal367",
 							"space_below": "Element",
 							"title": "Siblings save 10%",
 							"body": "Each brother or sister after the first gets 10% off tuition, every year they're at Loma together.",
@@ -5684,7 +5707,7 @@
 						{
 							"_type": "callout",
 							"_version": 1,
-							"_key": "cal365",
+							"_key": "cal368",
 							"title": "Founding Families",
 							"body": "The first 12 families to enroll keep their 2027–28 tuition for as long as their child stays at Loma. Younger siblings who join later get the same rate.",
 							"color": "Green"
@@ -5692,7 +5715,7 @@
 						{
 							"_type": "card_grid",
 							"_version": 1,
-							"_key": "car366",
+							"_key": "car369",
 							"heading": "How it works",
 							"columns": "4",
 							"style": "Steps",
@@ -5719,7 +5742,7 @@
 						{
 							"_type": "faq",
 							"_version": 1,
-							"_key": "faq382",
+							"_key": "faq385",
 							"heading": "Questions",
 							"anchor_id": "info-session",
 							"items": [
@@ -5871,14 +5894,15 @@
 							],
 							"aside_heading": "Come to an info session",
 							"aside_form_name": "Info session",
+							"aside_form_url": "https://form.jotform.com/263495207524056",
 							"aside_body": [
 								{
 									"_type": "block",
-									"_key": "b367",
+									"_key": "b370",
 									"style": "normal",
 									"markDefs": [
 										{
-											"_key": "l369",
+											"_key": "l372",
 											"_type": "link",
 											"href": "/info-session"
 										}
@@ -5886,21 +5910,21 @@
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s368",
+											"_key": "s371",
 											"text": "Each session is live on Zoom and runs about 45 minutes. There's one each month, on a Thursday evening, from February through June. Can't make it live? ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s370",
+											"_key": "s373",
 											"text": "Watch the recorded session",
 											"marks": [
-												"l369"
+												"l372"
 											]
 										},
 										{
 											"_type": "span",
-											"_key": "s371",
+											"_key": "s374",
 											"text": " anytime.",
 											"marks": []
 										}
@@ -5908,13 +5932,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b372",
+									"_key": "b375",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s373",
+											"_key": "s376",
 											"text": "Thursday, February 11, 8:00 PM Eastern",
 											"marks": []
 										}
@@ -5924,13 +5948,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b374",
+									"_key": "b377",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s375",
+											"_key": "s378",
 											"text": "Thursday, March 11, 8:00 PM Eastern",
 											"marks": []
 										}
@@ -5940,13 +5964,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b376",
+									"_key": "b379",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s377",
+											"_key": "s380",
 											"text": "Thursday, April 15, 8:00 PM Eastern",
 											"marks": []
 										}
@@ -5956,13 +5980,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b378",
+									"_key": "b381",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s379",
+											"_key": "s382",
 											"text": "Thursday, May 13, 8:00 PM Eastern",
 											"marks": []
 										}
@@ -5972,13 +5996,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b380",
+									"_key": "b383",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s381",
+											"_key": "s384",
 											"text": "Thursday, June 10, 8:00 PM Eastern",
 											"marks": []
 										}
@@ -5991,21 +6015,22 @@
 						{
 							"_type": "form",
 							"_version": 1,
-							"_key": "for398",
+							"_key": "for401",
 							"anchor_id": "reserve",
 							"heading": "Reserve a seat",
 							"background": "Paper",
 							"form_name": "Reserve a seat",
+							"form_url": "https://form.jotform.com/263494989189079",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b383",
+									"_key": "b386",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s384",
+											"_key": "s387",
 											"text": "This takes about five minutes. You'll pay the $825 Curriculum and Materials fee for each child today, and save a card or bank account for the four tuition payments. Nothing else is charged until August 1.",
 											"marks": []
 										}
@@ -6013,13 +6038,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b385",
+									"_key": "b388",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s386",
+											"_key": "s389",
 											"text": "After you reserve, you'll get an email with a link to book your placement call with Melissa.",
 											"marks": []
 										}
@@ -6041,16 +6066,16 @@
 							"footnote": [
 								{
 									"_type": "block",
-									"_key": "b387",
+									"_key": "b390",
 									"style": "normal",
 									"markDefs": [
 										{
-											"_key": "l389",
+											"_key": "l392",
 											"_type": "link",
 											"href": "#info-session"
 										},
 										{
-											"_key": "l392",
+											"_key": "l395",
 											"_type": "link",
 											"href": "mailto:hello@thelomaacademy.com"
 										}
@@ -6058,28 +6083,14 @@
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s388",
+											"_key": "s391",
 											"text": "Still deciding? Come to an ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s390",
-											"text": "info session",
-											"marks": [
-												"l389"
-											]
-										},
-										{
-											"_type": "span",
-											"_key": "s391",
-											"text": " or email me at ",
-											"marks": []
-										},
-										{
-											"_type": "span",
 											"_key": "s393",
-											"text": "hello@thelomaacademy.com",
+											"text": "info session",
 											"marks": [
 												"l392"
 											]
@@ -6087,6 +6098,20 @@
 										{
 											"_type": "span",
 											"_key": "s394",
+											"text": " or email me at ",
+											"marks": []
+										},
+										{
+											"_type": "span",
+											"_key": "s396",
+											"text": "hello@thelomaacademy.com",
+											"marks": [
+												"l395"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "s397",
 											"text": ".",
 											"marks": []
 										}
@@ -6094,7 +6119,7 @@
 								},
 								{
 									"_type": "image",
-									"_key": "i395",
+									"_key": "i398",
 									"asset": {
 										"$media": {
 											"file": "media/melissa-signature-green.png",
@@ -6107,13 +6132,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b396",
+									"_key": "b399",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s397",
+											"_key": "s400",
 											"text": "Melissa Nichols, Founder and Director",
 											"marks": []
 										}
@@ -6134,18 +6159,18 @@
 						{
 							"_type": "page_hero",
 							"_version": 1,
-							"_key": "pag403",
+							"_key": "pag406",
 							"headline": "Teach with Loma.",
 							"intro": [
 								{
 									"_type": "block",
-									"_key": "b399",
+									"_key": "b402",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s400",
+											"_key": "s403",
 											"text": "This job is for teachers who love teaching kids and are happy to let someone else do the planning. Loma provides the curriculum and every lesson plan, and there's no grading.",
 											"marks": []
 										}
@@ -6153,13 +6178,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b401",
+									"_key": "b404",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s402",
+											"_key": "s405",
 											"text": "This is a part-time job, about 10 teaching hours a week, and classes end by 2:00 Eastern.",
 											"marks": []
 										}
@@ -6170,7 +6195,7 @@
 						{
 							"_type": "callout",
 							"_version": 1,
-							"_key": "cal404",
+							"_key": "cal407",
 							"space_below": "Block large",
 							"title": "Please read this first",
 							"color": "Mustard",
@@ -6179,7 +6204,7 @@
 						{
 							"_type": "card_grid",
 							"_version": 1,
-							"_key": "car405",
+							"_key": "car408",
 							"columns": "3",
 							"style": "Facts",
 							"items": [
@@ -6224,7 +6249,7 @@
 						{
 							"_type": "open_roles",
 							"_version": 1,
-							"_key": "ope406",
+							"_key": "ope409",
 							"heading": "Open roles for 2027–28",
 							"background": "Paper",
 							"roles": [
@@ -6260,7 +6285,7 @@
 						{
 							"_type": "quotes",
 							"_version": 1,
-							"_key": "quo407",
+							"_key": "quo410",
 							"heading": "From teachers Melissa has coached",
 							"columns": "2",
 							"items": [
@@ -6279,20 +6304,20 @@
 						{
 							"_type": "prose",
 							"_version": 1,
-							"_key": "pro622",
+							"_key": "pro625",
 							"anchor_id": "posting",
 							"heading": "Loma Academy is hiring teachers",
 							"background": "Paper",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b408",
+									"_key": "b411",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s409",
+											"_key": "s412",
 											"text": "Part-time, W-2. Live online classes, grades 3 to 6. Michigan residents. Starts August 2027.",
 											"marks": [
 												"strong"
@@ -6302,13 +6327,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b410",
+									"_key": "b413",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s411",
+											"_key": "s414",
 											"text": "Role",
 											"marks": []
 										}
@@ -6316,13 +6341,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b412",
+									"_key": "b415",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s413",
+											"_key": "s416",
 											"text": "Loma Academy is a live online academic program for homeschool families. We open with grades 3 to 6 in 2027–28 and will grow with our students through eighth grade. Kids take Math, Reading and Writing, History, Science, Spanish and Friday Seminar in small classes of no more than ten kids, with the same teachers all year. Our students join from all over the country. Class runs late morning to early afternoon, Eastern time, and the rest of the day belongs to the family.",
 											"marks": []
 										}
@@ -6330,13 +6355,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b414",
+									"_key": "b417",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s415",
+											"_key": "s418",
 											"text": "I'm Melissa Nichols, Loma's founder and director. I've spent fifteen years in education. I taught in classrooms from Kalamazoo to San Francisco, then spent more than a decade in online education, first hiring and training teachers and later running the whole operation. All along, I've coached teachers both in physical classrooms and online. I started Loma because I wanted it for my own kids. I'm looking for teachers who love teaching kids and are happy to let someone else do the planning. I provide all the curriculum and every lesson plan, and there's no grading. You get to focus on teaching and still have time for your own life.",
 											"marks": []
 										}
@@ -6344,13 +6369,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b416",
+									"_key": "b419",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s417",
+											"_key": "s420",
 											"text": "This is a part-time job, and each role below lists its weekly hours. Your afternoons stay free.",
 											"marks": []
 										}
@@ -6358,41 +6383,17 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b418",
+									"_key": "b421",
 									"style": "h4",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s419",
+											"_key": "s422",
 											"text": "What it's like to teach here",
 											"marks": []
 										}
 									]
-								},
-								{
-									"_type": "block",
-									"_key": "b420",
-									"style": "normal",
-									"markDefs": [],
-									"children": [
-										{
-											"_type": "span",
-											"_key": "s421",
-											"text": "Small classes.",
-											"marks": [
-												"strong"
-											]
-										},
-										{
-											"_type": "span",
-											"_key": "s422",
-											"text": " Each class has ten kids at most, and you teach the same kids all year.",
-											"marks": []
-										}
-									],
-									"listItem": "bullet",
-									"level": 1
 								},
 								{
 									"_type": "block",
@@ -6403,7 +6404,7 @@
 										{
 											"_type": "span",
 											"_key": "s424",
-											"text": "The lesson plans are written for you.",
+											"text": "Small classes.",
 											"marks": [
 												"strong"
 											]
@@ -6411,7 +6412,7 @@
 										{
 											"_type": "span",
 											"_key": "s425",
-											"text": " I write every plan, and you make it yours. You'll never spend a Sunday night writing curriculum.",
+											"text": " Each class has ten kids at most, and you teach the same kids all year.",
 											"marks": []
 										}
 									],
@@ -6427,7 +6428,7 @@
 										{
 											"_type": "span",
 											"_key": "s427",
-											"text": "No grading pile.",
+											"text": "The lesson plans are written for you.",
 											"marks": [
 												"strong"
 											]
@@ -6435,7 +6436,7 @@
 										{
 											"_type": "span",
 											"_key": "s428",
-											"text": " Loma never depends on homework. You write a two-line note on each child once a week, and each quarter you flag a few pieces of work for their portfolio. There's no other paperwork.",
+											"text": " I write every plan, and you make it yours. You'll never spend a Sunday night writing curriculum.",
 											"marks": []
 										}
 									],
@@ -6451,7 +6452,7 @@
 										{
 											"_type": "span",
 											"_key": "s430",
-											"text": "A real team.",
+											"text": "No grading pile.",
 											"marks": [
 												"strong"
 											]
@@ -6459,7 +6460,7 @@
 										{
 											"_type": "span",
 											"_key": "s431",
-											"text": " We train together in person in Oakland County, Michigan. Every teacher gets a Loma Teacher Kit with the light, camera, monitor and backdrop you need to look and sound clear on camera. We meet on a paid team call once a month, kick off with a pool party in the summer, and sit down together for a holiday dinner in December and a celebration dinner at the end of the year. The parties and dinners are just for fun and always optional.",
+											"text": " Loma never depends on homework. You write a two-line note on each child once a week, and each quarter you flag a few pieces of work for their portfolio. There's no other paperwork.",
 											"marks": []
 										}
 									],
@@ -6475,7 +6476,7 @@
 										{
 											"_type": "span",
 											"_key": "s433",
-											"text": "Done by 2.",
+											"text": "A real team.",
 											"marks": [
 												"strong"
 											]
@@ -6483,7 +6484,7 @@
 										{
 											"_type": "span",
 											"_key": "s434",
-											"text": " Classes end at 2 p.m. Eastern, Monday to Thursday. If you've kept your teaching certificate but stepped back to raise your kids, this job could work well for you. You teach while they're at school, and you're done before pickup.",
+											"text": " We train together in person in Oakland County, Michigan. Every teacher gets a Loma Teacher Kit with the light, camera, monitor and backdrop you need to look and sound clear on camera. We meet on a paid team call once a month, kick off with a pool party in the summer, and sit down together for a holiday dinner in December and a celebration dinner at the end of the year. The parties and dinners are just for fun and always optional.",
 											"marks": []
 										}
 									],
@@ -6493,12 +6494,36 @@
 								{
 									"_type": "block",
 									"_key": "b435",
-									"style": "h4",
+									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
 											"_key": "s436",
+											"text": "Done by 2.",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "s437",
+											"text": " Classes end at 2 p.m. Eastern, Monday to Thursday. If you've kept your teaching certificate but stepped back to raise your kids, this job could work well for you. You teach while they're at school, and you're done before pickup.",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "b438",
+									"style": "h4",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s439",
 											"text": "The five roles",
 											"marks": []
 										}
@@ -6506,13 +6531,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b437",
+									"_key": "b440",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s438",
+											"_key": "s441",
 											"text": "Math and Science, Grades 3 and 4",
 											"marks": [
 												"strong"
@@ -6522,13 +6547,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b439",
+									"_key": "b442",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s440",
+											"_key": "s443",
 											"text": "You'll teach math to both grades every day, Monday to Thursday, and science every afternoon: third grade on Mondays and Wednesdays, fourth grade on Tuesdays and Thursdays. We use Math with Confidence and Loma's own hands-on science sequence, where kids dissect a bean seed, study leaves and bugs with their own pocket microscope and build an electromagnet crane to present in May. About 10 teaching hours a week.",
 											"marks": []
 										}
@@ -6536,13 +6561,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b441",
+									"_key": "b444",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s442",
+											"_key": "s445",
 											"text": "Reading and Writing plus History, Grades 3 and 4",
 											"marks": [
 												"strong"
@@ -6552,13 +6577,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b443",
+									"_key": "b446",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s444",
+											"_key": "s447",
 											"text": "You'll teach reading and writing to both grades every day and history every afternoon: fourth grade on Mondays and Wednesdays, third grade on Tuesdays and Thursdays. That means great novels, IEW writing, Megawords for spelling and word study, and history told in order through stories, maps and primary sources: the ancient world in third grade and the medieval world in fourth. You'll also lead Friday Seminar, a discussion class, for Five-Day students. About 10 teaching hours a week, plus about 1.5 hours on Fridays.",
 											"marks": []
 										}
@@ -6566,13 +6591,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b445",
+									"_key": "b448",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s446",
+											"_key": "s449",
 											"text": "Math and Science, Grades 5 and 6",
 											"marks": [
 												"strong"
@@ -6582,13 +6607,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b447",
+									"_key": "b450",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s448",
+											"_key": "s451",
 											"text": "You'll teach math to both grades every day, Monday to Thursday, and science every afternoon: fifth grade on Mondays and Wednesdays, sixth grade on Tuesdays and Thursdays. We use Math with Confidence, where fifth graders work with fractions and decimals and sixth graders take on ratios, negative numbers and simple equations. In science, every unit starts with a question for kids to figure out. Fifth graders rig a pulley system that lifts a heavy load and build a simple refractor telescope, and sixth graders learn why earthquakes and volcanoes happen and design a cup that keeps a drink cold the longest. About 10 teaching hours a week.",
 											"marks": []
 										}
@@ -6596,13 +6621,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b449",
+									"_key": "b452",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s450",
+											"_key": "s453",
 											"text": "Reading and Writing plus History, Grades 5 and 6",
 											"marks": [
 												"strong"
@@ -6612,19 +6637,19 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b451",
+									"_key": "b454",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s452",
+											"_key": "s455",
 											"text": "Novels like ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s453",
+											"_key": "s456",
 											"text": "Hatchet",
 											"marks": [
 												"em"
@@ -6632,13 +6657,13 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s454",
+											"_key": "s457",
 											"text": " and ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s455",
+											"_key": "s458",
 											"text": "The Giver",
 											"marks": [
 												"em"
@@ -6646,7 +6671,7 @@
 										},
 										{
 											"_type": "span",
-											"_key": "s456",
+											"_key": "s459",
 											"text": ", IEW writing from multi-paragraph reports to essays that argue a thesis, Greek and Latin roots with Vocabulary from Classical Roots, and history in order through stories, maps and primary sources: the early modern world in fifth grade and the modern world up to World War I in sixth. You'll teach history every afternoon, sixth grade on Mondays and Wednesdays and fifth grade on Tuesdays and Thursdays. You'll also lead Friday Seminar for grades 5 and 6. About 10 teaching hours a week, plus about 1.5 hours on Fridays.",
 											"marks": []
 										}
@@ -6654,13 +6679,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b457",
+									"_key": "b460",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s458",
+											"_key": "s461",
 											"text": "Spanish, Fridays, all grades",
 											"marks": [
 												"strong"
@@ -6670,13 +6695,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b459",
+									"_key": "b462",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s460",
+											"_key": "s463",
 											"text": "Class is mostly spoken, with games and short conversations, and a little about Spanish-speaking countries. You'll teach one class per grade on Fridays, using Spanish for Children, Primer A, in every grade our first year. About 3 teaching hours a week. You'll also be our first call when another teacher is out Monday to Thursday, using that day's written lesson plan and paid at the same rate. It's ideal for someone who wants a small, steady teaching role with room to pick up more hours.",
 											"marks": []
 										}
@@ -6684,13 +6709,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b461",
+									"_key": "b464",
 									"style": "h4",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s462",
+											"_key": "s465",
 											"text": "Schedule",
 											"marks": []
 										}
@@ -6698,13 +6723,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b463",
+									"_key": "b466",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s464",
+											"_key": "s467",
 											"text": "Monday to Thursday, 10:30 a.m. to 2 p.m. Eastern, with a 15-minute break between the two morning classes and a 45-minute lunch.",
 											"marks": []
 										}
@@ -6714,13 +6739,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b465",
+									"_key": "b468",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s466",
+											"_key": "s469",
 											"text": "Fridays for the Spanish role and Friday Seminar: classes between 10:30 a.m. and 2:30 p.m. Eastern, depending on grade.",
 											"marks": []
 										}
@@ -6730,38 +6755,14 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b467",
+									"_key": "b470",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
-										{
-											"_type": "span",
-											"_key": "s468",
-											"text": "The 2027–28 year runs August 16, 2027, to May 26, 2028, with breaks at Thanksgiving, over the winter holidays, in February and in April.",
-											"marks": []
-										}
-									],
-									"listItem": "bullet",
-									"level": 1
-								},
-								{
-									"_type": "block",
-									"_key": "b469",
-									"style": "normal",
-									"markDefs": [],
-									"children": [
-										{
-											"_type": "span",
-											"_key": "s470",
-											"text": "Dates to keep free.",
-											"marks": [
-												"strong"
-											]
-										},
 										{
 											"_type": "span",
 											"_key": "s471",
-											"text": " Please plan your summer around these.",
+											"text": "The 2027–28 year runs August 16, 2027, to May 26, 2028, with breaks at Thanksgiving, over the winter holidays, in February and in April.",
 											"marks": []
 										}
 									],
@@ -6777,6 +6778,30 @@
 										{
 											"_type": "span",
 											"_key": "s473",
+											"text": "Dates to keep free.",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "s474",
+											"text": " Please plan your summer around these.",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "b475",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s476",
 											"text": "Saturday, April 17, 2027: an optional professional headshot session, on us, and you keep the photos. Every teacher needs a headshot for our website, so if you can't make it, please send a clear, professional photo of your own by Friday, April 30.",
 											"marks": []
 										}
@@ -6786,13 +6811,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b474",
+									"_key": "b477",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s475",
+											"_key": "s478",
 											"text": "Monday to Wednesday, August 2 to 4, 2027: three paid training days, 11 a.m. to 4 p.m. each day. Monday is in person in Oakland County, with lunch and plenty of time to get to know your fellow teachers. Tuesday and Wednesday are on Zoom.",
 											"marks": []
 										}
@@ -6802,13 +6827,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b476",
+									"_key": "b479",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s477",
+											"_key": "s480",
 											"text": "Tuesday, August 10, 2027: a one-hour tech setup check. I'll come to your home and make sure everything looks and sounds right. Paid.",
 											"marks": []
 										}
@@ -6818,13 +6843,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b478",
+									"_key": "b481",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s479",
+											"_key": "s482",
 											"text": "Thursday, August 12, 2027: a one-hour rehearsal online. Each teacher teaches for five to ten minutes while the rest of us watch. Paid.",
 											"marks": []
 										}
@@ -6834,43 +6859,19 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b480",
+									"_key": "b483",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s481",
+											"_key": "s484",
 											"text": "Monday, August 16, 2027: the first day of class.",
 											"marks": []
 										}
 									],
 									"listItem": "bullet",
 									"level": 2
-								},
-								{
-									"_type": "block",
-									"_key": "b482",
-									"style": "normal",
-									"markDefs": [],
-									"children": [
-										{
-											"_type": "span",
-											"_key": "s483",
-											"text": "Make-up week.",
-											"marks": [
-												"strong"
-											]
-										},
-										{
-											"_type": "span",
-											"_key": "s484",
-											"text": " Please keep Tuesday, May 30, to Friday, June 2, 2028, open. We only use it if we need to make up classes, and any class you teach that week is paid at $60 an hour on top of your regular pay.",
-											"marks": []
-										}
-									],
-									"listItem": "bullet",
-									"level": 1
 								},
 								{
 									"_type": "block",
@@ -6881,7 +6882,7 @@
 										{
 											"_type": "span",
 											"_key": "s486",
-											"text": "Team dinners.",
+											"text": "Make-up week.",
 											"marks": [
 												"strong"
 											]
@@ -6889,7 +6890,7 @@
 										{
 											"_type": "span",
 											"_key": "s487",
-											"text": " Friday, December 17, 2027, to celebrate a great fall, and Friday, June 2, 2028, to celebrate the year. They're optional, and we'd love for you to join us.",
+											"text": " Please keep Tuesday, May 30, to Friday, June 2, 2028, open. We only use it if we need to make up classes, and any class you teach that week is paid at $60 an hour on top of your regular pay.",
 											"marks": []
 										}
 									],
@@ -6905,7 +6906,7 @@
 										{
 											"_type": "span",
 											"_key": "s489",
-											"text": "Team calls.",
+											"text": "Team dinners.",
 											"marks": [
 												"strong"
 											]
@@ -6913,7 +6914,7 @@
 										{
 											"_type": "span",
 											"_key": "s490",
-											"text": " Paid, on Zoom, from 2:15 to 3:00 p.m. Eastern on the first Tuesday of each month, September to May.",
+											"text": " Friday, December 17, 2027, to celebrate a great fall, and Friday, June 2, 2028, to celebrate the year. They're optional, and we'd love for you to join us.",
 											"marks": []
 										}
 									],
@@ -6923,40 +6924,40 @@
 								{
 									"_type": "block",
 									"_key": "b491",
-									"style": "h4",
-									"markDefs": [],
-									"children": [
-										{
-											"_type": "span",
-											"_key": "s492",
-											"text": "Pay",
-											"marks": []
-										}
-									]
-								},
-								{
-									"_type": "block",
-									"_key": "b493",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s494",
-											"text": "$60 per teaching hour, with prep included.",
+											"_key": "s492",
+											"text": "Team calls.",
 											"marks": [
 												"strong"
 											]
 										},
 										{
 											"_type": "span",
-											"_key": "s495",
-											"text": " Your planning time is built into that rate, so there's no separate prep pay. Because the lesson plans are written for you, prep stays light.",
+											"_key": "s493",
+											"text": " Paid, on Zoom, from 2:15 to 3:00 p.m. Eastern on the first Tuesday of each month, September to May.",
 											"marks": []
 										}
 									],
 									"listItem": "bullet",
 									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "b494",
+									"style": "h4",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s495",
+											"text": "Pay",
+											"marks": []
+										}
+									]
 								},
 								{
 									"_type": "block",
@@ -6967,7 +6968,7 @@
 										{
 											"_type": "span",
 											"_key": "s497",
-											"text": "Your year, before taxes:",
+											"text": "$60 per teaching hour, with prep included.",
 											"marks": [
 												"strong"
 											]
@@ -6975,7 +6976,7 @@
 										{
 											"_type": "span",
 											"_key": "s498",
-											"text": " about $23,000 for the Math and Science roles, about $26,000 for the Reading and Writing plus History roles (with Friday Seminar) and about $8,000 for Spanish. Training and team calls are paid.",
+											"text": " Your planning time is built into that rate, so there's no separate prep pay. Because the lesson plans are written for you, prep stays light.",
 											"marks": []
 										}
 									],
@@ -6991,7 +6992,7 @@
 										{
 											"_type": "span",
 											"_key": "s500",
-											"text": "Paid in 22 equal checks,",
+											"text": "Your year, before taxes:",
 											"marks": [
 												"strong"
 											]
@@ -6999,7 +7000,7 @@
 										{
 											"_type": "span",
 											"_key": "s501",
-											"text": " every other Friday from August to June.",
+											"text": " about $23,000 for the Math and Science roles, about $26,000 for the Reading and Writing plus History roles (with Friday Seminar) and about $8,000 for Spanish. Training and team calls are paid.",
 											"marks": []
 										}
 									],
@@ -7015,7 +7016,7 @@
 										{
 											"_type": "span",
 											"_key": "s503",
-											"text": "Five paid sick days a year,",
+											"text": "Paid in 22 equal checks,",
 											"marks": [
 												"strong"
 											]
@@ -7023,7 +7024,7 @@
 										{
 											"_type": "span",
 											"_key": "s504",
-											"text": " under Michigan law.",
+											"text": " every other Friday from August to June.",
 											"marks": []
 										}
 									],
@@ -7039,7 +7040,7 @@
 										{
 											"_type": "span",
 											"_key": "s506",
-											"text": "Your own children can join Loma at half tuition",
+											"text": "Five paid sick days a year,",
 											"marks": [
 												"strong"
 											]
@@ -7047,7 +7048,7 @@
 										{
 											"_type": "span",
 											"_key": "s507",
-											"text": " while you teach here.",
+											"text": " under Michigan law.",
 											"marks": []
 										}
 									],
@@ -7063,7 +7064,7 @@
 										{
 											"_type": "span",
 											"_key": "s509",
-											"text": "The full 2027–28 school year.",
+											"text": "Your own children can join Loma at half tuition",
 											"marks": [
 												"strong"
 											]
@@ -7071,7 +7072,7 @@
 										{
 											"_type": "span",
 											"_key": "s510",
-											"text": " You commit to the whole year, and your offer letter spells out your expected weekly hours. Invitations for the following year go out each April.",
+											"text": " while you teach here.",
 											"marks": []
 										}
 									],
@@ -7081,40 +7082,40 @@
 								{
 									"_type": "block",
 									"_key": "b511",
-									"style": "h3",
-									"markDefs": [],
-									"children": [
-										{
-											"_type": "span",
-											"_key": "s512",
-											"text": "Responsibilities",
-											"marks": []
-										}
-									]
-								},
-								{
-									"_type": "block",
-									"_key": "b513",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s514",
-											"text": "Teach every class live.",
+											"_key": "s512",
+											"text": "The full 2027–28 school year.",
 											"marks": [
 												"strong"
 											]
 										},
 										{
 											"_type": "span",
-											"_key": "s515",
-											"text": " Teach your classes live from the Loma lesson plans, as written. You bring your own warmth and good questions to each class.",
+											"_key": "s513",
+											"text": " You commit to the whole year, and your offer letter spells out your expected weekly hours. Invitations for the following year go out each April.",
 											"marks": []
 										}
 									],
 									"listItem": "bullet",
 									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "b514",
+									"style": "h3",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s515",
+											"text": "Responsibilities",
+											"marks": []
+										}
+									]
 								},
 								{
 									"_type": "block",
@@ -7125,7 +7126,7 @@
 										{
 											"_type": "span",
 											"_key": "s517",
-											"text": "Be ready early.",
+											"text": "Teach every class live.",
 											"marks": [
 												"strong"
 											]
@@ -7133,7 +7134,7 @@
 										{
 											"_type": "span",
 											"_key": "s518",
-											"text": " Log in ten minutes before every class, so the tech is sorted before the kids arrive.",
+											"text": " Teach your classes live from the Loma lesson plans, as written. You bring your own warmth and good questions to each class.",
 											"marks": []
 										}
 									],
@@ -7149,7 +7150,7 @@
 										{
 											"_type": "span",
 											"_key": "s520",
-											"text": "Dress for class.",
+											"text": "Be ready early.",
 											"marks": [
 												"strong"
 											]
@@ -7157,7 +7158,7 @@
 										{
 											"_type": "span",
 											"_key": "s521",
-											"text": " Wear business casual on camera, like a collared shirt, a blouse or a nice sweater, or the Loma gear we give you. No hoodies or T-shirts. Kids and parents notice when you look prepared and like you care.",
+											"text": " Log in ten minutes before every class, so the tech is sorted before the kids arrive.",
 											"marks": []
 										}
 									],
@@ -7173,7 +7174,7 @@
 										{
 											"_type": "span",
 											"_key": "s523",
-											"text": "Never record class.",
+											"text": "Dress for class.",
 											"marks": [
 												"strong"
 											]
@@ -7181,7 +7182,7 @@
 										{
 											"_type": "span",
 											"_key": "s524",
-											"text": " Loma classes aren't recorded by anyone, including Loma, teachers, families and kids. Don't record any part of a class, and if you notice anyone recording, let me know the same day.",
+											"text": " Wear business casual on camera, like a collared shirt, a blouse or a nice sweater, or the Loma gear we give you. No hoodies or T-shirts. Kids and parents notice when you look prepared and like you care.",
 											"marks": []
 										}
 									],
@@ -7197,7 +7198,7 @@
 										{
 											"_type": "span",
 											"_key": "s526",
-											"text": "Write the weekly note.",
+											"text": "Never record class.",
 											"marks": [
 												"strong"
 											]
@@ -7205,7 +7206,7 @@
 										{
 											"_type": "span",
 											"_key": "s527",
-											"text": " Write two lines on each child every week. Those notes are how families hear about their child, and they're where each quarterly report begins.",
+											"text": " Loma classes aren't recorded by anyone, including Loma, teachers, families and kids. Don't record any part of a class, and if you notice anyone recording, let me know the same day.",
 											"marks": []
 										}
 									],
@@ -7221,7 +7222,7 @@
 										{
 											"_type": "span",
 											"_key": "s529",
-											"text": "Help build each child's portfolio.",
+											"text": "Write the weekly note.",
 											"marks": [
 												"strong"
 											]
@@ -7229,7 +7230,7 @@
 										{
 											"_type": "span",
 											"_key": "s530",
-											"text": " Four times a year, choose two or three pieces of work per subject for each child, then read and approve the narrative I draft from your weekly notes. Both are due on the Wednesdays right after each quarter ends.",
+											"text": " Write two lines on each child every week. Those notes are how families hear about their child, and they're where each quarterly report begins.",
 											"marks": []
 										}
 									],
@@ -7245,7 +7246,7 @@
 										{
 											"_type": "span",
 											"_key": "s532",
-											"text": "Help every child present.",
+											"text": "Help build each child's portfolio.",
 											"marks": [
 												"strong"
 											]
@@ -7253,7 +7254,7 @@
 										{
 											"_type": "span",
 											"_key": "s533",
-											"text": " Each child presents to their class once a quarter. You help them prepare and run the presentations in class.",
+											"text": " Four times a year, choose two or three pieces of work per subject for each child, then read and approve the narrative I draft from your weekly notes. Both are due on the Wednesdays right after each quarter ends.",
 											"marks": []
 										}
 									],
@@ -7269,7 +7270,7 @@
 										{
 											"_type": "span",
 											"_key": "s535",
-											"text": "Lead Friday Seminar (Reading and Writing plus History roles).",
+											"text": "Help every child present.",
 											"marks": [
 												"strong"
 											]
@@ -7277,7 +7278,7 @@
 										{
 											"_type": "span",
 											"_key": "s536",
-											"text": " Run the Friday discussion class for your grade pair.",
+											"text": " Each child presents to their class once a quarter. You help them prepare and run the presentations in class.",
 											"marks": []
 										}
 									],
@@ -7293,7 +7294,7 @@
 										{
 											"_type": "span",
 											"_key": "s538",
-											"text": "Cover when a teacher is out (Spanish role).",
+											"text": "Lead Friday Seminar (Reading and Writing plus History roles).",
 											"marks": [
 												"strong"
 											]
@@ -7301,7 +7302,7 @@
 										{
 											"_type": "span",
 											"_key": "s539",
-											"text": " Be our first call Monday to Thursday, teaching from that day's written plan.",
+											"text": " Run the Friday discussion class for your grade pair.",
 											"marks": []
 										}
 									],
@@ -7317,7 +7318,7 @@
 										{
 											"_type": "span",
 											"_key": "s541",
-											"text": "Grow with the team.",
+											"text": "Cover when a teacher is out (Spanish role).",
 											"marks": [
 												"strong"
 											]
@@ -7325,7 +7326,7 @@
 										{
 											"_type": "span",
 											"_key": "s542",
-											"text": " Join the three training days in August and the monthly team call, and welcome my class visits and feedback.",
+											"text": " Be our first call Monday to Thursday, teaching from that day's written plan.",
 											"marks": []
 										}
 									],
@@ -7335,12 +7336,36 @@
 								{
 									"_type": "block",
 									"_key": "b543",
-									"style": "h3",
+									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
 											"_key": "s544",
+											"text": "Grow with the team.",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "s545",
+											"text": " Join the three training days in August and the monthly team call, and welcome my class visits and feedback.",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "b546",
+									"style": "h3",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s547",
 											"text": "Requirements",
 											"marks": []
 										}
@@ -7348,13 +7373,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b545",
+									"_key": "b548",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s546",
+											"_key": "s549",
 											"text": "You live in metro Detroit, within about an hour of Oakland County, so you can join us in person for training (and, we hope, team dinners).",
 											"marks": []
 										}
@@ -7364,13 +7389,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b547",
+									"_key": "b550",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s548",
+											"_key": "s551",
 											"text": "You hold an active teaching certificate (strongly preferred), or a bachelor's degree in the subject you'd teach.",
 											"marks": []
 										}
@@ -7380,13 +7405,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b549",
+									"_key": "b552",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s550",
+											"_key": "s553",
 											"text": "You've taught kids in grades 3 to 6, in a classroom, online or one-on-one. You respect homeschooling and the families who choose it.",
 											"marks": []
 										}
@@ -7396,13 +7421,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b551",
+									"_key": "b554",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s552",
+											"_key": "s555",
 											"text": "You're warm and organized, and your classes are calm and lively. You're professional and reliable. You come prepared, you stay for the whole year and you're on time.",
 											"marks": []
 										}
@@ -7412,13 +7437,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b553",
+									"_key": "b556",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s554",
+											"_key": "s557",
 											"text": "You provide your own laptop or desktop, less than five years old, that runs Zoom smoothly with video and screen sharing on, plus home internet with at least 10 Mbps upload. We'll check your setup together in August.",
 											"marks": []
 										}
@@ -7428,13 +7453,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b555",
+									"_key": "b558",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s556",
+											"_key": "s559",
 											"text": "You'll complete a background check and a short child-safety training before you start.",
 											"marks": []
 										}
@@ -7444,13 +7469,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b557",
+									"_key": "b560",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s558",
+											"_key": "s561",
 											"text": "You're comfortable having your photo and first name on our website, so families can put a name to a face.",
 											"marks": []
 										}
@@ -7460,13 +7485,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b559",
+									"_key": "b562",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s560",
+											"_key": "s563",
 											"text": "For Spanish: you're fluent and comfortable teaching kids by speaking with them.",
 											"marks": []
 										}
@@ -7476,13 +7501,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b561",
+									"_key": "b564",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s562",
+											"_key": "s565",
 											"text": "You want to teach the Loma way. Our lesson plans are clear and complete, and we teach them as written, so every class follows the same lessons. If you love designing your own curriculum, another job will suit you better.",
 											"marks": []
 										}
@@ -7492,13 +7517,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b563",
+									"_key": "b566",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s564",
+											"_key": "s567",
 											"text": "You're coachable. I'll visit classes and share feedback, and you'll take it as part of getting better.",
 											"marks": []
 										}
@@ -7508,13 +7533,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b565",
+									"_key": "b568",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s566",
+											"_key": "s569",
 											"text": "You'll be there. The full calendar is in your hands before you accept an offer, and you plan your trips and appointments around it, the way any classroom teacher does.",
 											"marks": []
 										}
@@ -7524,13 +7549,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b567",
+									"_key": "b570",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s568",
+											"_key": "s571",
 											"text": "You teach from a quiet, private space at home: door closed, no one walking through, no pets or little ones in the frame. (If you have a dog or a cat, though, they're welcome to make one appearance for show and tell in the first week!)",
 											"marks": []
 										}
@@ -7540,13 +7565,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b569",
+									"_key": "b572",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s570",
+											"_key": "s573",
 											"text": "Results",
 											"marks": []
 										}
@@ -7554,41 +7579,17 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b571",
+									"_key": "b574",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s572",
+											"_key": "s575",
 											"text": "These are the results we look for. Each April, I invite teachers back for the next year. Those invitations depend on two things: how many families enroll, and the results below.",
 											"marks": []
 										}
 									]
-								},
-								{
-									"_type": "block",
-									"_key": "b573",
-									"style": "normal",
-									"markDefs": [],
-									"children": [
-										{
-											"_type": "span",
-											"_key": "s574",
-											"text": "Kids grow.",
-											"marks": [
-												"strong"
-											]
-										},
-										{
-											"_type": "span",
-											"_key": "s575",
-											"text": " Every child makes real progress over the year, and we see it in their work, their quarterly reports and their fall and spring progress checks. Kids who start on grade level stay there, kids who start behind close the gap, and kids who start ahead find chances to stretch.",
-											"marks": []
-										}
-									],
-									"listItem": "bullet",
-									"level": 1
 								},
 								{
 									"_type": "block",
@@ -7599,7 +7600,7 @@
 										{
 											"_type": "span",
 											"_key": "s577",
-											"text": "Kids want to be there.",
+											"text": "Kids grow.",
 											"marks": [
 												"strong"
 											]
@@ -7607,7 +7608,7 @@
 										{
 											"_type": "span",
 											"_key": "s578",
-											"text": " They log on glad to see you, talk freely, and miss class when they're away.",
+											"text": " Every child makes real progress over the year, and we see it in their work, their quarterly reports and their fall and spring progress checks. Kids who start on grade level stay there, kids who start behind close the gap, and kids who start ahead find chances to stretch.",
 											"marks": []
 										}
 									],
@@ -7623,7 +7624,7 @@
 										{
 											"_type": "span",
 											"_key": "s580",
-											"text": "You're there, and class runs without a hitch.",
+											"text": "Kids want to be there.",
 											"marks": [
 												"strong"
 											]
@@ -7631,7 +7632,7 @@
 										{
 											"_type": "span",
 											"_key": "s581",
-											"text": " You teach every class you're scheduled for, fully present. Classes start on time, cover the day's plan and end on time. In every class, kids are writing, working problems and using the books and materials from their box.",
+											"text": " They log on glad to see you, talk freely, and miss class when they're away.",
 											"marks": []
 										}
 									],
@@ -7647,7 +7648,7 @@
 										{
 											"_type": "span",
 											"_key": "s583",
-											"text": "The little admin there is gets done on time, every time.",
+											"text": "You're there, and class runs without a hitch.",
 											"marks": [
 												"strong"
 											]
@@ -7655,7 +7656,7 @@
 										{
 											"_type": "span",
 											"_key": "s584",
-											"text": " Your weekly notes come in every week, and your quarterly picks and approvals land on their due dates, so every family's portfolio goes out on schedule.",
+											"text": " You teach every class you're scheduled for, fully present. Classes start on time, cover the day's plan and end on time. In every class, kids are writing, working problems and using the books and materials from their box.",
 											"marks": []
 										}
 									],
@@ -7671,7 +7672,7 @@
 										{
 											"_type": "span",
 											"_key": "s586",
-											"text": "Families feel it's handled.",
+											"text": "The little admin there is gets done on time, every time.",
 											"marks": [
 												"strong"
 											]
@@ -7679,7 +7680,7 @@
 										{
 											"_type": "span",
 											"_key": "s587",
-											"text": " Parents know what happened in class without having to ask.",
+											"text": " Your weekly notes come in every week, and your quarterly picks and approvals land on their due dates, so every family's portfolio goes out on schedule.",
 											"marks": []
 										}
 									],
@@ -7695,7 +7696,7 @@
 										{
 											"_type": "span",
 											"_key": "s589",
-											"text": "Every child presents with confidence.",
+											"text": "Families feel it's handled.",
 											"marks": [
 												"strong"
 											]
@@ -7703,7 +7704,7 @@
 										{
 											"_type": "span",
 											"_key": "s590",
-											"text": " By spring, even your quietest student presents comfortably.",
+											"text": " Parents know what happened in class without having to ask.",
 											"marks": []
 										}
 									],
@@ -7719,7 +7720,7 @@
 										{
 											"_type": "span",
 											"_key": "s592",
-											"text": "You want to come back.",
+											"text": "Every child presents with confidence.",
 											"marks": [
 												"strong"
 											]
@@ -7727,7 +7728,7 @@
 										{
 											"_type": "span",
 											"_key": "s593",
-											"text": " Loma has high expectations, and we work hard to make sure you have everything you need to meet them: complete lesson plans, a team behind you and regular coaching. When next year's invitations go out in April, you feel confident in your teaching and you're glad to say yes again.",
+											"text": " By spring, even your quietest student presents comfortably.",
 											"marks": []
 										}
 									],
@@ -7737,12 +7738,36 @@
 								{
 									"_type": "block",
 									"_key": "b594",
-									"style": "h3",
+									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
 											"_key": "s595",
+											"text": "You want to come back.",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "s596",
+											"text": " Loma has high expectations, and we work hard to make sure you have everything you need to meet them: complete lesson plans, a team behind you and regular coaching. When next year's invitations go out in April, you feel confident in your teaching and you're glad to say yes again.",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "b597",
+									"style": "h3",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s598",
 											"text": "How to apply",
 											"marks": []
 										}
@@ -7750,11 +7775,11 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b596",
+									"_key": "b599",
 									"style": "normal",
 									"markDefs": [
 										{
-											"_key": "l598",
+											"_key": "l601",
 											"_type": "link",
 											"href": "mailto:hiring@thelomaacademy.com?subject=Teaching%20at%20Loma"
 										}
@@ -7762,49 +7787,25 @@
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s597",
+											"_key": "s600",
 											"text": "To apply, email ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s599",
+											"_key": "s602",
 											"text": "hiring@thelomaacademy.com",
 											"marks": [
-												"l598"
-											]
-										},
-										{
-											"_type": "span",
-											"_key": "s600",
-											"text": " with two things:",
-											"marks": []
-										}
-									]
-								},
-								{
-									"_type": "block",
-									"_key": "b601",
-									"style": "normal",
-									"markDefs": [],
-									"children": [
-										{
-											"_type": "span",
-											"_key": "s602",
-											"text": "A short note introducing yourself.",
-											"marks": [
-												"strong"
+												"l601"
 											]
 										},
 										{
 											"_type": "span",
 											"_key": "s603",
-											"text": " Tell me why you teach, what specifically interests you about teaching at Loma, which role you're applying for, and how this job would work with your life.",
+											"text": " with two things:",
 											"marks": []
 										}
-									],
-									"listItem": "number",
-									"level": 1
+									]
 								},
 								{
 									"_type": "block",
@@ -7815,7 +7816,7 @@
 										{
 											"_type": "span",
 											"_key": "s605",
-											"text": "Your résumé,",
+											"text": "A short note introducing yourself.",
 											"marks": [
 												"strong"
 											]
@@ -7823,7 +7824,7 @@
 										{
 											"_type": "span",
 											"_key": "s606",
-											"text": " with your degree and your teaching certificate (if you have an active one) clearly listed.",
+											"text": " Tell me why you teach, what specifically interests you about teaching at Loma, which role you're applying for, and how this job would work with your life.",
 											"marks": []
 										}
 									],
@@ -7839,6 +7840,30 @@
 										{
 											"_type": "span",
 											"_key": "s608",
+											"text": "Your résumé,",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "s609",
+											"text": " with your degree and your teaching certificate (if you have an active one) clearly listed.",
+											"marks": []
+										}
+									],
+									"listItem": "number",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "b610",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s611",
 											"text": "If you use AI to help write your note, make sure you can stand behind every word. It should describe you accurately and sound like you.",
 											"marks": []
 										}
@@ -7846,13 +7871,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b609",
+									"_key": "b612",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s610",
+											"_key": "s613",
 											"text": "Here's how hiring works:",
 											"marks": []
 										}
@@ -7860,13 +7885,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b611",
+									"_key": "b614",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s612",
+											"_key": "s615",
 											"text": "A first interview on Zoom.",
 											"marks": []
 										}
@@ -7876,13 +7901,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b613",
+									"_key": "b616",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s614",
+											"_key": "s617",
 											"text": "An in-person interview in March 2027, where you'll teach a short sample lesson from a Loma lesson plan we send you a few days ahead.",
 											"marks": []
 										}
@@ -7892,13 +7917,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b615",
+									"_key": "b618",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s616",
+											"_key": "s619",
 											"text": "Three professional references.",
 											"marks": []
 										}
@@ -7908,13 +7933,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b617",
+									"_key": "b620",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s618",
+											"_key": "s621",
 											"text": "Offers go out in April. Each offer depends on a clear background check.",
 											"marks": []
 										}
@@ -7924,7 +7949,7 @@
 								},
 								{
 									"_type": "image",
-									"_key": "i619",
+									"_key": "i622",
 									"asset": {
 										"$media": {
 											"file": "media/melissa-signature-green.png",
@@ -7937,13 +7962,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b620",
+									"_key": "b623",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s621",
+											"_key": "s624",
 											"text": "Melissa Nichols, Founder and Director, Loma Academy",
 											"marks": []
 										}
@@ -7954,20 +7979,20 @@
 						{
 							"_type": "prose",
 							"_version": 1,
-							"_key": "pro691",
+							"_key": "pro694",
 							"anchor_id": "posting-backup",
 							"heading": "Backup teachers",
 							"background": "Paper",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b623",
+									"_key": "b626",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s624",
+											"_key": "s627",
 											"text": "On call, W-2. Live online classes, grades 3 to 6. Michigan residents. Starts August 2027.",
 											"marks": [
 												"strong"
@@ -7977,13 +8002,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b625",
+									"_key": "b628",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s626",
+											"_key": "s629",
 											"text": "Role",
 											"marks": []
 										}
@@ -7991,13 +8016,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b627",
+									"_key": "b630",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s628",
+											"_key": "s631",
 											"text": "Loma Academy is a live online academic program for homeschool families, with small classes and the same teachers all year. We open with grades 3 to 6 in 2027–28 and will grow with our students through eighth grade, and our students join from all over the country. When one of our teachers is out, you step in so the class still has a normal day.",
 											"marks": []
 										}
@@ -8005,13 +8030,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b629",
+									"_key": "b632",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s630",
+											"_key": "s633",
 											"text": "This is an on-call role. You cover classes when a Loma teacher is out, and you choose which days you're available.",
 											"marks": []
 										}
@@ -8019,13 +8044,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b631",
+									"_key": "b634",
 									"style": "h4",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s632",
+											"_key": "s635",
 											"text": "Pay",
 											"marks": []
 										}
@@ -8033,13 +8058,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b633",
+									"_key": "b636",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s634",
+											"_key": "s637",
 											"text": "$60 per teaching hour, the same rate as our regular teachers, and paid sick time under Michigan law. In your on-call weeks, which rotate among the backup team, you also get $50 for keeping 10:30 to 2:00 open Monday to Thursday and 10:30 to 2:30 on Friday.",
 											"marks": []
 										}
@@ -8049,13 +8074,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b635",
+									"_key": "b638",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s636",
+											"_key": "s639",
 											"text": "Paid training in August, plus a Loma backdrop so your classroom looks like everyone else's.",
 											"marks": []
 										}
@@ -8065,13 +8090,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b637",
+									"_key": "b640",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s638",
+											"_key": "s641",
 											"text": "Responsibilities",
 											"marks": []
 										}
@@ -8079,13 +8104,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b639",
+									"_key": "b642",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s640",
+											"_key": "s643",
 											"text": "Teach a class when a Loma teacher is out, using the lesson plan that's already written for that day. Every Loma lesson is planned so a substitute can teach it.",
 											"marks": []
 										}
@@ -8095,13 +8120,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b641",
+									"_key": "b644",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s642",
+											"_key": "s645",
 											"text": "Classes run Monday to Thursday, 10:30 a.m. to 2 p.m. Eastern, with some Fridays. You'd cover a single class, a morning or a full day, depending on what's needed.",
 											"marks": []
 										}
@@ -8111,13 +8136,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b643",
+									"_key": "b646",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s644",
+											"_key": "s647",
 											"text": "Share your availability at the start of each semester. You can say no to any day.",
 											"marks": []
 										}
@@ -8127,13 +8152,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b645",
+									"_key": "b648",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s646",
+											"_key": "s649",
 											"text": "In your on-call weeks, keep 10:30 to 2:00 open Monday to Thursday and 10:30 to 2:30 on Friday, and be ready to log in when we call.",
 											"marks": []
 										}
@@ -8143,13 +8168,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b647",
+									"_key": "b650",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s648",
+											"_key": "s651",
 											"text": "Leave the regular teacher a short note on what you covered.",
 											"marks": []
 										}
@@ -8159,13 +8184,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b649",
+									"_key": "b652",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s650",
+											"_key": "s653",
 											"text": "Never record class. Loma classes aren't recorded by anyone, including Loma, teachers, families and kids.",
 											"marks": []
 										}
@@ -8175,13 +8200,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b651",
+									"_key": "b654",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s652",
+											"_key": "s655",
 											"text": "Join our paid training in August.",
 											"marks": []
 										}
@@ -8191,13 +8216,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b653",
+									"_key": "b656",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s654",
+											"_key": "s657",
 											"text": "Requirements",
 											"marks": []
 										}
@@ -8205,13 +8230,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b655",
+									"_key": "b658",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s656",
+											"_key": "s659",
 											"text": "You live in metro Detroit, within about an hour of Oakland County.",
 											"marks": []
 										}
@@ -8221,13 +8246,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b657",
+									"_key": "b660",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s658",
+											"_key": "s661",
 											"text": "You hold an active teaching certificate (strongly preferred), or a bachelor's degree in a subject we teach.",
 											"marks": []
 										}
@@ -8237,13 +8262,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b659",
+									"_key": "b662",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s660",
+											"_key": "s663",
 											"text": "You've taught kids in grades 3 to 6.",
 											"marks": []
 										}
@@ -8253,13 +8278,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b661",
+									"_key": "b664",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s662",
+											"_key": "s665",
 											"text": "You can take over a class you don't know and settle it within five minutes.",
 											"marks": []
 										}
@@ -8269,13 +8294,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b663",
+									"_key": "b666",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s664",
+											"_key": "s667",
 											"text": "You have a reliable computer and home internet, and you'll complete a background check and a short child-safety training.",
 											"marks": []
 										}
@@ -8285,13 +8310,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b665",
+									"_key": "b668",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s666",
+											"_key": "s669",
 											"text": "Retired teachers, teachers home with young kids, and former classroom teachers who miss it are all welcome to apply.",
 											"marks": []
 										}
@@ -8299,41 +8324,17 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b667",
+									"_key": "b670",
 									"style": "h3",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s668",
+											"_key": "s671",
 											"text": "Results",
 											"marks": []
 										}
 									]
-								},
-								{
-									"_type": "block",
-									"_key": "b669",
-									"style": "normal",
-									"markDefs": [],
-									"children": [
-										{
-											"_type": "span",
-											"_key": "s670",
-											"text": "The class feels like a normal day.",
-											"marks": [
-												"strong"
-											]
-										},
-										{
-											"_type": "span",
-											"_key": "s671",
-											"text": " Kids settle in quickly and get the full lesson.",
-											"marks": []
-										}
-									],
-									"listItem": "bullet",
-									"level": 1
 								},
 								{
 									"_type": "block",
@@ -8344,7 +8345,7 @@
 										{
 											"_type": "span",
 											"_key": "s673",
-											"text": "The class stays on pace.",
+											"text": "The class feels like a normal day.",
 											"marks": [
 												"strong"
 											]
@@ -8352,7 +8353,7 @@
 										{
 											"_type": "span",
 											"_key": "s674",
-											"text": " The regular teacher comes back to a class that's right where it should be, with your note waiting.",
+											"text": " Kids settle in quickly and get the full lesson.",
 											"marks": []
 										}
 									],
@@ -8368,7 +8369,7 @@
 										{
 											"_type": "span",
 											"_key": "s676",
-											"text": "You're there when we call.",
+											"text": "The class stays on pace.",
 											"marks": [
 												"strong"
 											]
@@ -8376,7 +8377,7 @@
 										{
 											"_type": "span",
 											"_key": "s677",
-											"text": " In your on-call weeks, you pick up and you're ready to teach.",
+											"text": " The regular teacher comes back to a class that's right where it should be, with your note waiting.",
 											"marks": []
 										}
 									],
@@ -8392,7 +8393,7 @@
 										{
 											"_type": "span",
 											"_key": "s679",
-											"text": "Families barely notice.",
+											"text": "You're there when we call.",
 											"marks": [
 												"strong"
 											]
@@ -8400,7 +8401,7 @@
 										{
 											"_type": "span",
 											"_key": "s680",
-											"text": " Kids and parents have an ordinary day of class.",
+											"text": " In your on-call weeks, you pick up and you're ready to teach.",
 											"marks": []
 										}
 									],
@@ -8410,12 +8411,36 @@
 								{
 									"_type": "block",
 									"_key": "b681",
-									"style": "h3",
+									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
 											"_key": "s682",
+											"text": "Families barely notice.",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "s683",
+											"text": " Kids and parents have an ordinary day of class.",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "b684",
+									"style": "h3",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s685",
 											"text": "How to apply",
 											"marks": []
 										}
@@ -8423,11 +8448,11 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b683",
+									"_key": "b686",
 									"style": "normal",
 									"markDefs": [
 										{
-											"_key": "l685",
+											"_key": "l688",
 											"_type": "link",
 											"href": "mailto:hiring@thelomaacademy.com?subject=Backup%20teaching%20at%20Loma"
 										}
@@ -8435,21 +8460,21 @@
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s684",
+											"_key": "s687",
 											"text": "Send a short note and your résumé to ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s686",
+											"_key": "s689",
 											"text": "hiring@thelomaacademy.com",
 											"marks": [
-												"l685"
+												"l688"
 											]
 										},
 										{
 											"_type": "span",
-											"_key": "s687",
+											"_key": "s690",
 											"text": ".",
 											"marks": []
 										}
@@ -8457,7 +8482,7 @@
 								},
 								{
 									"_type": "image",
-									"_key": "i688",
+									"_key": "i691",
 									"asset": {
 										"$media": {
 											"file": "media/melissa-signature-green.png",
@@ -8470,13 +8495,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b689",
+									"_key": "b692",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s690",
+											"_key": "s693",
 											"text": "Melissa Nichols, Founder and Director, Loma Academy",
 											"marks": []
 										}
@@ -8497,18 +8522,18 @@
 						{
 							"_type": "page_hero",
 							"_version": 1,
-							"_key": "pag694",
+							"_key": "pag697",
 							"headline": "Watch the recorded session.",
 							"intro": [
 								{
 									"_type": "block",
-									"_key": "b692",
+									"_key": "b695",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s693",
+											"_key": "s696",
 											"text": "[One or two sentences from Melissa on what the recording covers.]",
 											"marks": []
 										}
@@ -8519,7 +8544,7 @@
 						{
 							"_type": "video",
 							"_version": 1,
-							"_key": "vid695",
+							"_key": "vid698",
 							"title": "Recorded info session",
 							"poster": {
 								"$media": {
@@ -8532,7 +8557,7 @@
 						{
 							"_type": "cta_band",
 							"_version": 1,
-							"_key": "cta696",
+							"_key": "cta699",
 							"heading": "Ten kids per grade.",
 							"body": "Once a grade is full, it's full for the year. Classes start Monday, August 16, 2027.",
 							"background": "Green",
@@ -8552,18 +8577,18 @@
 						{
 							"_type": "page_hero",
 							"_version": 1,
-							"_key": "pag699",
+							"_key": "pag702",
 							"headline": "Terms of Use",
 							"intro": [
 								{
 									"_type": "block",
-									"_key": "b697",
+									"_key": "b700",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s698",
+											"_key": "s701",
 											"text": "These terms cover your use of this site and of Loma Academy's live online classes. Last updated [date].",
 											"marks": []
 										}
@@ -8574,17 +8599,17 @@
 						{
 							"_type": "prose",
 							"_version": 1,
-							"_key": "pro743",
+							"_key": "pro746",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b700",
+									"_key": "b703",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s701",
+											"_key": "s704",
 											"text": "About these terms",
 											"marks": []
 										}
@@ -8592,13 +8617,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b702",
+									"_key": "b705",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s703",
+											"_key": "s706",
 											"text": "Loma Academy is run by Loma Academy, LLC in Michigan. By using this site or enrolling a child, you agree to these terms. If you don't agree, please don't use the site.",
 											"marks": []
 										}
@@ -8606,13 +8631,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b704",
+									"_key": "b707",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s705",
+											"_key": "s708",
 											"text": "Who can use the site",
 											"marks": []
 										}
@@ -8620,13 +8645,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b706",
+									"_key": "b709",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s707",
+											"_key": "s710",
 											"text": "This site is for parents and guardians. Our classes are for children in grades 3 to 6, and a parent or guardian completes every form, payment and message for their child.",
 											"marks": []
 										}
@@ -8634,13 +8659,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b708",
+									"_key": "b711",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s709",
+											"_key": "s712",
 											"text": "Seats, payments and refunds",
 											"marks": []
 										}
@@ -8648,13 +8673,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b710",
+									"_key": "b713",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s711",
+											"_key": "s714",
 											"text": "You reserve a seat through our enrollment form, and Stripe processes every payment. Tuition is paid on the schedule shown on the Enroll page.",
 											"marks": []
 										}
@@ -8662,13 +8687,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b712",
+									"_key": "b715",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s713",
+											"_key": "s716",
 											"text": "[Refund and withdrawal terms.]",
 											"marks": []
 										}
@@ -8676,13 +8701,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b714",
+									"_key": "b717",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s715",
+											"_key": "s718",
 											"text": "Live online classes",
 											"marks": []
 										}
@@ -8690,13 +8715,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b716",
+									"_key": "b719",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s717",
+											"_key": "s720",
 											"text": "Classes meet live online. We ask kids to come ready to learn and to treat their classmates and teachers with kindness.",
 											"marks": []
 										}
@@ -8704,13 +8729,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b718",
+									"_key": "b721",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s719",
+											"_key": "s722",
 											"text": "[Conduct policy, including when a child may be removed from a class.] [Recording policy.]",
 											"marks": []
 										}
@@ -8718,13 +8743,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b720",
+									"_key": "b723",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s721",
+											"_key": "s724",
 											"text": "Our materials",
 											"marks": []
 										}
@@ -8732,13 +8757,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b722",
+									"_key": "b725",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s723",
+											"_key": "s726",
 											"text": "The lesson plans, letters and other materials we create belong to Loma Academy. You're welcome to use them at home with your own family. [Confirm sharing and resale limits.]",
 											"marks": []
 										}
@@ -8746,13 +8771,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b724",
+									"_key": "b727",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s725",
+											"_key": "s728",
 											"text": "Third-party services",
 											"marks": []
 										}
@@ -8760,13 +8785,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b726",
+									"_key": "b729",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s727",
+											"_key": "s730",
 											"text": "We use outside services to run Loma, including JotForm for forms, Stripe for payments and [video platform] for classes. Their own terms apply when you use them.",
 											"marks": []
 										}
@@ -8774,13 +8799,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b728",
+									"_key": "b731",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s729",
+											"_key": "s732",
 											"text": "Disclaimers and limits of liability",
 											"marks": []
 										}
@@ -8788,13 +8813,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b730",
+									"_key": "b733",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s731",
+											"_key": "s734",
 											"text": "[To be written with a lawyer.]",
 											"marks": []
 										}
@@ -8802,13 +8827,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b732",
+									"_key": "b735",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s733",
+											"_key": "s736",
 											"text": "Michigan law",
 											"marks": []
 										}
@@ -8816,13 +8841,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b734",
+									"_key": "b737",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s735",
+											"_key": "s738",
 											"text": "These terms are governed by the laws of the State of Michigan. [Venue: county and court, to be confirmed with a lawyer.]",
 											"marks": []
 										}
@@ -8830,13 +8855,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b736",
+									"_key": "b739",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s737",
+											"_key": "s740",
 											"text": "Changes and contact",
 											"marks": []
 										}
@@ -8844,11 +8869,11 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b738",
+									"_key": "b741",
 									"style": "normal",
 									"markDefs": [
 										{
-											"_key": "l740",
+											"_key": "l743",
 											"_type": "link",
 											"href": "mailto:hello@thelomaacademy.com"
 										}
@@ -8856,21 +8881,21 @@
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s739",
+											"_key": "s742",
 											"text": "We may update these terms and will post the new date at the top of this page. Questions? Email ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s741",
+											"_key": "s744",
 											"text": "hello@thelomaacademy.com",
 											"marks": [
-												"l740"
+												"l743"
 											]
 										},
 										{
 											"_type": "span",
-											"_key": "s742",
+											"_key": "s745",
 											"text": ".",
 											"marks": []
 										}
@@ -8891,18 +8916,18 @@
 						{
 							"_type": "page_hero",
 							"_version": 1,
-							"_key": "pag746",
+							"_key": "pag749",
 							"headline": "Privacy Policy",
 							"intro": [
 								{
 									"_type": "block",
-									"_key": "b744",
+									"_key": "b747",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s745",
+											"_key": "s748",
 											"text": "This policy explains what we collect when you use this site or enroll your child, and what we do with it. Last updated [date].",
 											"marks": []
 										}
@@ -8913,17 +8938,17 @@
 						{
 							"_type": "prose",
 							"_version": 1,
-							"_key": "pro791",
+							"_key": "pro794",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "b747",
+									"_key": "b750",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s748",
+											"_key": "s751",
 											"text": "What we collect",
 											"marks": []
 										}
@@ -8931,13 +8956,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b749",
+									"_key": "b752",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s750",
+											"_key": "s753",
 											"text": "When you fill out one of our forms, we collect what you enter, such as your name, your email address and your child's first name and grade. [Confirm the full list of fields.]",
 											"marks": []
 										}
@@ -8945,13 +8970,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b751",
+									"_key": "b754",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s752",
+											"_key": "s755",
 											"text": "Stripe handles your card details when you pay. [Confirm that Loma never receives full card numbers.]",
 											"marks": []
 										}
@@ -8959,13 +8984,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b753",
+									"_key": "b756",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s754",
+											"_key": "s757",
 											"text": "How we use it",
 											"marks": []
 										}
@@ -8973,13 +8998,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b755",
+									"_key": "b758",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s756",
+											"_key": "s759",
 											"text": "We use your information to hold your child's seat, run classes, send the Readiness Check and keep in touch about your child's class. [Confirm: we don't sell your information.]",
 											"marks": []
 										}
@@ -8987,13 +9012,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b757",
+									"_key": "b760",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s758",
+											"_key": "s761",
 											"text": "Children's privacy",
 											"marks": []
 										}
@@ -9001,13 +9026,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b759",
+									"_key": "b762",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s760",
+											"_key": "s763",
 											"text": "Our classes are for children, but we collect information from parents and guardians, not from children directly. [Review with a lawyer, including COPPA.]",
 											"marks": []
 										}
@@ -9015,13 +9040,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b761",
+									"_key": "b764",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s762",
+											"_key": "s765",
 											"text": "Who we share it with",
 											"marks": []
 										}
@@ -9029,13 +9054,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b763",
+									"_key": "b766",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s764",
+											"_key": "s767",
 											"text": "We share only what's needed with the services that run Loma: JotForm, Stripe, [email service] and [video platform]. [List any others.]",
 											"marks": []
 										}
@@ -9043,13 +9068,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b765",
+									"_key": "b768",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s766",
+											"_key": "s769",
 											"text": "The Loma Letter",
 											"marks": []
 										}
@@ -9057,13 +9082,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b767",
+									"_key": "b770",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s768",
+											"_key": "s771",
 											"text": "If you sign up for the Loma Letter, we'll send you one note a month from Melissa. [Confirm: every email includes an unsubscribe link.]",
 											"marks": []
 										}
@@ -9071,13 +9096,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b769",
+									"_key": "b772",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s770",
+											"_key": "s773",
 											"text": "Cookies and analytics",
 											"marks": []
 										}
@@ -9085,13 +9110,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b771",
+									"_key": "b774",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s772",
+											"_key": "s775",
 											"text": "[Describe any cookies or analytics tools the site uses, or state that it uses none.]",
 											"marks": []
 										}
@@ -9099,13 +9124,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b773",
+									"_key": "b776",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s774",
+											"_key": "s777",
 											"text": "Keeping and protecting it",
 											"marks": []
 										}
@@ -9113,13 +9138,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b775",
+									"_key": "b778",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s776",
+											"_key": "s779",
 											"text": "[How long we keep information, and how we protect it.]",
 											"marks": []
 										}
@@ -9127,13 +9152,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b777",
+									"_key": "b780",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s778",
+											"_key": "s781",
 											"text": "Your choices",
 											"marks": []
 										}
@@ -9141,11 +9166,11 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b779",
+									"_key": "b782",
 									"style": "normal",
 									"markDefs": [
 										{
-											"_key": "l781",
+											"_key": "l784",
 											"_type": "link",
 											"href": "mailto:hello@thelomaacademy.com"
 										}
@@ -9153,21 +9178,21 @@
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s780",
+											"_key": "s783",
 											"text": "You can ask to see, correct or delete the information we have about you or your child by emailing ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s782",
+											"_key": "s785",
 											"text": "hello@thelomaacademy.com",
 											"marks": [
-												"l781"
+												"l784"
 											]
 										},
 										{
 											"_type": "span",
-											"_key": "s783",
+											"_key": "s786",
 											"text": ".",
 											"marks": []
 										}
@@ -9175,13 +9200,13 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b784",
+									"_key": "b787",
 									"style": "h2",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s785",
+											"_key": "s788",
 											"text": "Changes and contact",
 											"marks": []
 										}
@@ -9189,11 +9214,11 @@
 								},
 								{
 									"_type": "block",
-									"_key": "b786",
+									"_key": "b789",
 									"style": "normal",
 									"markDefs": [
 										{
-											"_key": "l788",
+											"_key": "l791",
 											"_type": "link",
 											"href": "mailto:hello@thelomaacademy.com"
 										}
@@ -9201,21 +9226,21 @@
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s787",
+											"_key": "s790",
 											"text": "We'll post any changes here with a new date. Questions? Email ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s789",
+											"_key": "s792",
 											"text": "hello@thelomaacademy.com",
 											"marks": [
-												"l788"
+												"l791"
 											]
 										},
 										{
 											"_type": "span",
-											"_key": "s790",
+											"_key": "s793",
 											"text": ".",
 											"marks": []
 										}
@@ -9236,16 +9261,16 @@
 						{
 							"_type": "page_hero",
 							"_version": 1,
-							"_key": "pag797",
+							"_key": "pag800",
 							"headline": "Page not found.",
 							"intro": [
 								{
 									"_type": "block",
-									"_key": "b792",
+									"_key": "b795",
 									"style": "normal",
 									"markDefs": [
 										{
-											"_key": "l794",
+											"_key": "l797",
 											"_type": "link",
 											"href": "/"
 										}
@@ -9253,21 +9278,21 @@
 									"children": [
 										{
 											"_type": "span",
-											"_key": "s793",
+											"_key": "s796",
 											"text": "The page you’re looking for doesn’t exist. ",
 											"marks": []
 										},
 										{
 											"_type": "span",
-											"_key": "s795",
+											"_key": "s798",
 											"text": "Go to the home page",
 											"marks": [
-												"l794"
+												"l797"
 											]
 										},
 										{
 											"_type": "span",
-											"_key": "s796",
+											"_key": "s799",
 											"text": ".",
 											"marks": []
 										}

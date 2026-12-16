@@ -1,6 +1,22 @@
 ---
 import { getMenuWithCacheHint, getWidgetAreaWithCacheHint } from "emdash";
 import { PortableText } from "emdash/ui";
+import JotForm from "./JotForm.astro";
+import { formLink } from "../lib/jotform";
+
+type Part<T> = { blocks: T[] } | { form: { url: string; name: string } };
+/** Split a content widget so a JotForm link on a line of its own renders as the form. */
+function parts<T>(content: T[] = []): Part<T>[] {
+	const out: Part<T>[] = [];
+	for (const block of content) {
+		const form = formLink(block as Parameters<typeof formLink>[0]);
+		const last = out.at(-1);
+		if (form) out.push({ form });
+		else if (last && "blocks" in last) last.blocks.push(block);
+		else out.push({ blocks: [block] });
+	}
+	return out;
+}
 
 const areas = await Promise.all([getWidgetAreaWithCacheHint("footer-brand"), getWidgetAreaWithCacheHint("footer-info")]);
 const columns = await Promise.all(
@@ -25,7 +41,9 @@ const columns = await Promise.all(
 				{widgets.map(({ widget, items }) => (
 					<div class="widget">
 						{widget.title && <h2 class="t-small widget-title">{widget.title}</h2>}
-						{widget.type === "content" && <div class="rt rt-small"><PortableText value={widget.content} /></div>}
+						{widget.type === "content" && parts(widget.content).map((part) =>
+							"form" in part ? <JotForm url={part.form.url} name={part.form.name} height={160} /> : <div class="rt rt-small"><PortableText value={part.blocks} /></div>,
+						)}
 						{items.length > 0 && (
 							<ul class="t-small">
 								{items.map((item) => <li><a href={item.url} target={item.target}>{item.label}</a></li>)}
