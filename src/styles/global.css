@@ -1,7 +1,7 @@
 /* Loma design system. Tokens mirror the Figma variables (Loma, Spacing, Type, Surface). */
 :root {
-	--green: #1d4630;
-	--green-raised: #2a5c40;
+	--green: #0d4435;
+	--green-raised: #175d48;
 	--ink: #1a241d;
 	--soft: #55604f;
 	--cream: #f3ebda;
@@ -15,7 +15,7 @@
 	--tint-mustard: #f6dc8f;
 	--on-dark-body: #e9e2cf;
 	--on-dark-soft: #c7d3c3;
-	--on-dark-rule: #3d6b51;
+	--on-dark-rule: #296d58;
 
 	--text-xs: 4px;
 	--text-s: 8px;
