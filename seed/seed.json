@@ -5792,6 +5792,20 @@
 								},
 								{
 									"_type": "block",
+									"_key": "b413",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s414",
+											"text": "Talking it over at home? Download our two-page summary.",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
 									"_key": "b361",
 									"style": "normal",
 									"markDefs": [],
