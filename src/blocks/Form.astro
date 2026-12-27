@@ -22,7 +22,7 @@ const v = Astro.props.value;
 const boxed = Boolean(v.form_title || v.form_intro);
 ---
 
-<section class:list={["blk", band(v.background)]} id={v.anchor_id || undefined}>
+<section class:list={["blk", band(v.background)]} id={v.anchor_id || undefined} data-form>
 	<div class:list={["wrap", "grid", boxed ? "cols-halves" : "cols-narrow"]}>
 		<div class="col">
 			{v.heading && <h2 class:list={[boxed ? "t-subhead" : "t-d2"]}>{v.heading}</h2>}
@@ -37,6 +37,27 @@ const boxed = Boolean(v.form_title || v.form_intro);
 		</div>
 	</div>
 </section>
+
+<script>
+	import { prefill } from "../lib/jotform";
+
+	// Plan and grade buttons carry their answer (data-prefill-<field>) down to the page's form.
+	const answers: Record<string, string> = {};
+	document.addEventListener("click", (e) => {
+		const link = (e.target as Element).closest<HTMLElement>("a[href*='#']");
+		const picked = Object.entries(link?.dataset ?? {}).filter(([key]) => key.startsWith("prefill")) as [string, string][];
+		if (!picked.length) return;
+		for (const [key, answer] of picked) answers[key.slice("prefill".length).toLowerCase()] = answer;
+		for (const frame of document.querySelectorAll<HTMLIFrameElement>("[data-form] iframe[data-jotform]")) {
+			const src = prefill(frame.src, answers);
+			if (src === frame.src) continue;
+			// A new frame, not a new src: changing src would add a step to the Back button.
+			const next = frame.cloneNode() as HTMLIFrameElement;
+			next.src = src;
+			frame.replaceWith(next);
+		}
+	});
+</script>
 
 <style>
 	.box { gap: var(--text-m); padding: var(--element); border: 1px solid var(--line); }

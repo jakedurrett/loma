@@ -23,6 +23,8 @@ interface Props {
 		quote?: string;
 		quote_cite?: string;
 		rows?: { label?: string; title?: string; description?: string }[];
+		row_style?: string;
+		footnote?: unknown[];
 		callout_title?: string;
 		callout_body?: string;
 		callout_color?: string;
@@ -39,17 +41,18 @@ interface Props {
 const v = Astro.props.value;
 const layout = { "Narrow left": "cols-narrow", Halves: "cols-halves", "Wide left": "cols-wide" }[v.columns ?? ""];
 const placement = layout ? (v.text_column ?? "Right of heading") : "Single";
+const dates = v.row_style === "Dates";
 const imageRight = v.image_column === "Right column";
 const size = { Lead: "rt-lead", "Lead, then body": "rt-mixed" }[v.text_size ?? "Lead"];
 
-type Piece = "heading" | "body" | "image" | "facts" | "quote" | "rows" | "callout" | "cta";
-const rest: Piece[] = ["facts", "quote", "rows", "callout", "cta"];
+type Piece = "heading" | "body" | "image" | "facts" | "quote" | "rows" | "footnote" | "callout" | "cta";
+const rest: Piece[] = ["facts", "quote", "rows", "footnote", "callout", "cta"];
 const layouts: Record<string, Piece[][]> = {
 	Single: [["heading", "body", "image", ...rest]],
 	"Right of heading": [["heading", ...(imageRight ? [] : (["image"] as const))], ["body", ...rest, ...(imageRight ? (["image"] as const) : [])]],
 	"Under heading": imageRight
-		? [["heading", "body", "quote", "cta"], ["image", "facts", "rows", "callout"]]
-		: [["heading", "body", "quote", "cta", "image"], ["facts", "rows", "callout"]],
+		? [["heading", "body", "quote", "cta"], ["image", "facts", "rows", "footnote", "callout"]]
+		: [["heading", "body", "quote", "cta", "image"], ["facts", "rows", "footnote", "callout"]],
 	"Right, under heading": [["image"], ["heading", "body", ...rest]],
 };
 const columns = layouts[placement] ?? [];
@@ -68,7 +71,7 @@ const calloutClass = v.callout_color === "Green" ? "on-green" : "on-mustard";
 				{pieces.map((piece) => {
 					switch (piece) {
 						case "heading":
-							return v.heading && <h2 class="t-d2">{v.heading}</h2>;
+							return v.heading && <h2 class={dates ? "t-d3" : "t-d2"}>{v.heading}</h2>;
 						case "body":
 							return <Rich value={v.body} class:list={[size, { drop: v.drop_cap }]} />;
 						case "image":
@@ -83,18 +86,20 @@ const calloutClass = v.callout_color === "Green" ? "on-green" : "on-mustard";
 							return v.quote && <Quote quote={v.quote} name={v.quote_cite} size="l" />;
 						case "rows":
 							return v.rows?.length ? (
-								<ol class="rows">
+								<ol class:list={["rows", { dates }]}>
 									{v.rows.map((r) => (
 										<li>
-											<span class="label">{r.label}</span>
+											<span class:list={["label", { "t-time-m": dates }]}>{r.label}</span>
 											<div>
 												<h3 class="t-serif-m">{r.title}</h3>
-												{r.description && <p class="t-small soft" set:html={inline(r.description)} />}
+												{r.description && <p class:list={[dates ? "t-body" : "t-small", "soft"]} set:html={inline(r.description)} />}
 											</div>
 										</li>
 									))}
 								</ol>
 							) : null;
+						case "footnote":
+							return <Rich value={v.footnote} class="rt-compact footnote" />;
 						case "callout":
 							return (v.callout_title || v.callout_body) && (
 								<div class:list={["callout", calloutClass]}>
@@ -122,9 +127,13 @@ const calloutClass = v.callout_color === "Green" ? "on-green" : "on-mustard";
 	.on-green .facts dd { color: var(--tint-lake); }
 	.rows { list-style: none; border-top: 1px solid var(--line); }
 	.rows li { display: grid; grid-template-columns: 128px 1fr; gap: var(--element); align-items: first baseline; padding-block: var(--element); border-bottom: 1px solid var(--line); }
-	.rows .label { font: 400 14px/1.3 var(--font-ui); color: var(--lake); }
+	.rows .label { color: var(--lake); }
+	.rows:not(.dates) .label { font: 400 14px/1.3 var(--font-ui); }
 	.on-green .rows .label { color: var(--mustard); }
 	.rows div { display: grid; gap: var(--text-xs); }
+	.col :global(.footnote) { margin-top: var(--element); }
+	.col :global(.footnote > figure.emdash-image.emdash-image) { gap: var(--text-m); margin: 0; }
+	.col :global(.footnote.rt.rt > .emdash-image.emdash-image > figcaption) { font: 400 16px/1.6 var(--font-body); color: var(--fg-soft); }
 	.callout { margin-top: var(--text-l); }
 	@media (max-width: 639px) {
 		.rows li { grid-template-columns: 1fr; gap: var(--text-xs); }

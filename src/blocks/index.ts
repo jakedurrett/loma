@@ -18,6 +18,7 @@ import Pricing from "./Pricing.astro";
 import Prose from "./Prose.astro";
 import Quotes from "./Quotes.astro";
 import Schedule from "./Schedule.astro";
+import Seats from "./Seats.astro";
 import Section from "./Section.astro";
 import Teachers from "./Teachers.astro";
 import Video from "./Video.astro";
@@ -40,6 +41,7 @@ export const blocks = defineBlockComponents<BlockValue>({
 	pricing: Pricing,
 	callout: Callout,
 	faq: Faq,
+	seats: Seats,
 	form: Form,
 	prose: Prose,
 	video: Video,

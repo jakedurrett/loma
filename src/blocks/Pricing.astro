@@ -1,9 +1,10 @@
 ---
+import { inline } from "../lib/inline";
 import { band, solid, space } from "../lib/surface";
 
 interface Props {
 	value: {
-		tiers?: { name: string; price?: string; period?: string; description?: string; payments?: string; button_label?: string; button_url?: string; color?: string }[];
+		tiers?: { name: string; price?: string; period?: string; description?: string; payments?: string; lessons?: string; button_label?: string; button_url?: string; color?: string }[];
 		background?: string;
 		space_below?: string;
 	};
@@ -20,7 +21,8 @@ const { tiers = [], background, space_below } = Astro.props.value;
 					{t.price && <p class="price"><span class="t-d2">{t.price}</span>{t.period && <span class="t-label">{t.period}</span>}</p>}
 					{t.description && <p class="t-body soft">{t.description}</p>}
 					{t.payments && <p class="t-time-m payments">{t.payments}</p>}
-					{t.button_label && t.button_url && <a class="btn" href={t.button_url}>{t.button_label}</a>}
+					{t.lessons && <p class="t-body" set:html={inline(t.lessons)} />}
+					{t.button_label && t.button_url && <a class="btn" href={t.button_url} data-prefill-plan={t.price && `${t.name}, ${[t.price, t.period].filter(Boolean).join(" ")}`}>{t.button_label}</a>}
 				</li>
 			))}
 		</ul>
@@ -29,7 +31,7 @@ const { tiers = [], background, space_below } = Astro.props.value;
 
 <style>
 	.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--group) var(--gutter); list-style: none; }
-	.tier { display: grid; grid-template-rows: auto auto 1fr auto auto; gap: var(--element); padding: var(--block); border-top: 3px solid var(--accent); }
+	.tier { display: grid; grid-template-rows: auto auto 1fr; gap: var(--element); padding: var(--block); border-top: 3px solid var(--accent); }
 	.sb { font-weight: 600; margin-bottom: calc(var(--text-l) - var(--element)); }
 	.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--text-xs); }
 	.payments { white-space: pre-line; }

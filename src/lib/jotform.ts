@@ -8,6 +8,14 @@ export const jotformUrl = (url?: string | null) => (url && JOTFORM.test(url) ? u
 /** The form's numeric id, which JotForm's resize handler uses to find the iframe. */
 export const jotformId = (url: string) => url.match(/\/(\d{6,})(?:[/?#]|$)/)?.[1];
 
+/** Adds answers to a form's link, by JotForm field name. JotForm wants spaces as %20, not +. */
+export function prefill(url: string, params: Record<string, string> = {}): string {
+	const next = new URL(url);
+	for (const [field, answer] of Object.entries(params)) next.searchParams.set(field, answer);
+	next.search = next.search.replace(/\+/g, "%20");
+	return next.href;
+}
+
 interface Block {
 	_type: string;
 	children?: { text?: string; marks?: string[] }[];

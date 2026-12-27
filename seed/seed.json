@@ -34,6 +34,16 @@
 							"type": "portableText"
 						},
 						{
+							"slug": "button_label",
+							"label": "Button label",
+							"type": "string"
+						},
+						{
+							"slug": "button_url",
+							"label": "Button link",
+							"type": "url"
+						},
+						{
 							"slug": "image",
 							"label": "Photo",
 							"type": "image"
@@ -330,6 +340,22 @@
 									}
 								]
 							}
+						},
+						{
+							"slug": "row_style",
+							"label": "Row style",
+							"type": "select",
+							"validation": {
+								"options": [
+									"Standard",
+									"Dates"
+								]
+							}
+						},
+						{
+							"slug": "footnote",
+							"label": "Text after the rows",
+							"type": "portableText"
 						},
 						{
 							"slug": "callout_title",
@@ -1174,6 +1200,11 @@
 										"type": "text"
 									},
 									{
+										"slug": "lessons",
+										"label": "Lessons line (**bold** allowed)",
+										"type": "text"
+									},
+									{
 										"slug": "button_label",
 										"label": "Button label",
 										"type": "string"
@@ -1355,6 +1386,116 @@
 						{
 							"slug": "aside_form_url",
 							"label": "Side column JotForm link",
+							"type": "url"
+						},
+						{
+							"slug": "background",
+							"label": "Background",
+							"type": "select",
+							"validation": {
+								"options": [
+									"Cream",
+									"Paper",
+									"Green",
+									"Mustard"
+								]
+							},
+							"defaultValue": "Cream"
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Anchor ID",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "seats",
+			"label": "Seats by grade",
+			"description": "One row per grade with its status. Open grades lead to the form with the grade chosen; full grades open the waitlist form.",
+			"icon": "ListChecks",
+			"category": "Program",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "text"
+						},
+						{
+							"slug": "body",
+							"label": "Text",
+							"type": "portableText"
+						},
+						{
+							"slug": "rows",
+							"label": "Grades",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "grade",
+										"label": "Grade",
+										"type": "select",
+										"required": true,
+										"options": [
+											"Third grade",
+											"Fourth grade",
+											"Fifth grade",
+											"Sixth grade"
+										]
+									},
+									{
+										"slug": "status",
+										"label": "Status",
+										"type": "select",
+										"required": true,
+										"options": [
+											"Open",
+											"5 seats left",
+											"4 seats left",
+											"3 seats left",
+											"2 seats left",
+											"1 seat left",
+											"Full"
+										]
+									}
+								]
+							}
+						},
+						{
+							"slug": "reserve_label",
+							"label": "Open grade button",
+							"type": "string"
+						},
+						{
+							"slug": "reserve_url",
+							"label": "Open grade button link",
+							"type": "url"
+						},
+						{
+							"slug": "waitlist_label",
+							"label": "Full grade button",
+							"type": "string"
+						},
+						{
+							"slug": "waitlist_heading",
+							"label": "Waitlist heading ({grade} becomes the grade)",
+							"type": "string"
+						},
+						{
+							"slug": "waitlist_body",
+							"label": "Waitlist text",
+							"type": "portableText"
+						},
+						{
+							"slug": "waitlist_form_url",
+							"label": "Waitlist JotForm link",
 							"type": "url"
 						},
 						{
@@ -1787,6 +1928,7 @@
 							"pricing",
 							"callout",
 							"faq",
+							"seats",
 							"form",
 							"prose",
 							"video",
@@ -5597,7 +5739,8 @@
 									"payments": "Four payments of $2,700:\nAug 1, Oct 1, Jan 1, Mar 1",
 									"button_label": "Reserve a Four-Day seat",
 									"color": "Green",
-									"button_url": "#reserve"
+									"button_url": "#reserve",
+									"lessons": "That's 423 live lessons with a real teacher,\n**about $25 a lesson.**"
 								},
 								{
 									"name": "Five-Day",
@@ -5607,7 +5750,8 @@
 									"payments": "Four payments of $3,105:\nAug 1, Oct 1, Jan 1, Mar 1",
 									"button_label": "Reserve a Five-Day seat",
 									"color": "Mustard",
-									"button_url": "#reserve"
+									"button_url": "#reserve",
+									"lessons": "That's 495 live lessons with a real teacher,\n**about $25 a lesson.**"
 								}
 							]
 						},
@@ -5641,7 +5785,7 @@
 										{
 											"_type": "span",
 											"_key": "s360",
-											"text": " built and run by an educator with fifteen years of experience. You get ten hours of live classes a week, or eleven and a half with Fridays, every book and material for the year, and a records package every quarter. Compare it with what you spend now on curriculum, tutors and outside classes, and with the hours of your own work you give up to teach.",
+											"text": " built and run by an educator with fifteen years of experience. You get ten hours of live classes a week, or eleven and a half with Fridays, every book and material for the year, and quarterly reports. Compare it with what you spend now on curriculum, tutors and outside classes, and with the hours of your own work you give up to teach.",
 											"marks": []
 										}
 									]
@@ -5864,7 +6008,7 @@
 								{
 									"group": "Records, policies and the years ahead",
 									"question": "What will I get for my state's records?",
-									"answer": "A records package every quarter: course summaries, a narrative on your child's strengths and areas for continued growth in each subject (no letter grades), work samples and an hours log, built to meet the strictest state homeschool rules. At the end of the year, you get a full portfolio of your child's year, ready for an evaluator or for the keepsake box. You're still your child's home educator, so knowing your state's rules and filing what it asks for is up to you. Some states don't ask you to file anything. Others ask for test scores, a portfolio review or quarterly reports. Whichever applies to you, we give you the pieces, and you use the ones your state needs."
+									"answer": "A quarterly report: course summaries, a narrative on your child's strengths and areas for continued growth in each subject (no letter grades), work samples and an hours log, built to meet the strictest state homeschool rules. At the end of the year, you get a full portfolio of your child's year, ready for an evaluator or for the keepsake box. You're still your child's home educator, so knowing your state's rules and filing what it asks for is up to you. Some states don't ask you to file anything. Others ask for test scores, a portfolio review or quarterly reports. Whichever applies to you, we give you the pieces, and you use the ones your state needs."
 								},
 								{
 									"group": "Records, policies and the years ahead",
@@ -6013,10 +6157,87 @@
 							]
 						},
 						{
+							"_type": "seats",
+							"_version": 1,
+							"_key": "sea402",
+							"heading": "Seats for\nfall 2027",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "b403",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "b403s0",
+											"text": "There are ten seats in each grade. Enrollment closes August 1, 2027, or sooner for any grade that fills.",
+											"marks": []
+										}
+									]
+								}
+							],
+							"rows": [
+								{
+									"grade": "Third grade",
+									"status": "Open"
+								},
+								{
+									"grade": "Fourth grade",
+									"status": "Open"
+								},
+								{
+									"grade": "Fifth grade",
+									"status": "Open"
+								},
+								{
+									"grade": "Sixth grade",
+									"status": "Open"
+								}
+							],
+							"reserve_label": "Reserve a seat",
+							"reserve_url": "#reserve-form",
+							"waitlist_label": "Join the waitlist",
+							"waitlist_heading": "Join the {grade} waitlist",
+							"waitlist_body": [
+								{
+									"_type": "block",
+									"_key": "b404",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "b404s0",
+											"text": "It’s free, and you can change your mind anytime.",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "b405",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "b405s0",
+											"text": "If a seat opens before August 1, we’ll email families in the order they joined.",
+											"marks": []
+										}
+									]
+								}
+							],
+							"waitlist_form_url": "https://form.jotform.com/263597097380066",
+							"background": "Paper",
+							"anchor_id": "reserve"
+						},
+						{
 							"_type": "form",
 							"_version": 1,
 							"_key": "for401",
-							"anchor_id": "reserve",
+							"anchor_id": "reserve-form",
 							"heading": "Reserve a seat",
 							"background": "Paper",
 							"form_name": "Reserve a seat",
@@ -6143,6 +6364,115 @@
 											"marks": []
 										}
 									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "seat-reserved",
+				"slug": "seat-reserved",
+				"status": "published",
+				"data": {
+					"title": "Seat reserved",
+					"layout": [
+						{
+							"_type": "page_hero",
+							"_version": 1,
+							"_key": "pag406",
+							"headline": "Thank you.",
+							"intro": [
+								{
+									"_type": "block",
+									"_key": "b407",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "b407s0",
+											"text": "Your seat for fall 2027 is reserved. The next step is your placement call, fifteen minutes with Melissa to meet your family and confirm the grade.",
+											"marks": []
+										}
+									]
+								}
+							],
+							"button_label": "Schedule your placement call",
+							"button_url": "https://calendar.app.google/zX7enUWdVAbf1Ljw7"
+						},
+						{
+							"_type": "section",
+							"_version": 1,
+							"_key": "sec408",
+							"heading": "What happens next",
+							"columns": "Narrow left",
+							"row_style": "Dates",
+							"rows": [
+								{
+									"label": "August 1",
+									"title": "First tuition payment",
+									"description": "Nothing else is charged until then. Tuition is charged in four payments, on August 1, October 1, January 1 and March 1."
+								},
+								{
+									"label": "August",
+									"title": "Day One Box",
+									"description": "Your box arrives in August, packed by hand."
+								},
+								{
+									"label": "August 16",
+									"title": "First day of class",
+									"description": "Class starts Monday, August 16, 2027."
+								}
+							],
+							"footnote": [
+								{
+									"_type": "block",
+									"_key": "b409",
+									"style": "normal",
+									"markDefs": [
+										{
+											"_key": "l410",
+											"_type": "link",
+											"href": "mailto:hello@thelomaacademy.com"
+										}
+									],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "b409s0",
+											"text": "Questions? Email me at ",
+											"marks": []
+										},
+										{
+											"_type": "span",
+											"_key": "b409s1",
+											"text": "hello@thelomaacademy.com",
+											"marks": [
+												"l410"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "b409s2",
+											"text": ".",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "image",
+									"_key": "i412",
+									"asset": {
+										"$media": {
+											"file": "media/melissa-signature-green.png",
+											"alt": "Melissa",
+											"filename": "melissa-signature-green.png"
+										}
+									},
+									"alt": "Melissa",
+									"displayWidth": 176,
+									"caption": "Melissa Nichols, Founder and Director"
 								}
 							]
 						}

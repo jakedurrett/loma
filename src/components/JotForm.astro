@@ -1,5 +1,5 @@
 ---
-import { jotformId, jotformUrl } from "../lib/jotform";
+import { jotformId, jotformUrl, prefill } from "../lib/jotform";
 import { ui } from "../ui";
 
 interface Props {
@@ -7,14 +7,16 @@ interface Props {
 	name?: string;
 	/** Starting height until JotForm reports the form's real height. */
 	height?: number;
+	/** Fields to fill in, by JotForm field name. */
+	params?: Record<string, string>;
 }
-const { url, name, height = 600 } = Astro.props;
-const src = jotformUrl(url);
+const { url, name, height = 600, params } = Astro.props;
+const src = jotformUrl(url) && prefill(url!, params);
 const id = src && jotformId(src);
 ---
 
 {src ? (
-	<iframe class="jotform" id={id && `JotFormIFrame-${id}`} src={src} title={name} height={height} scrolling="no" loading="lazy" allow="payment" data-jotform />
+	<iframe class="jotform" id={id && ["JotFormIFrame", id, ...Object.values(params ?? {})].join("-")} src={src} title={name} height={height} scrolling="no" loading="lazy" allow="payment" data-jotform />
 ) : import.meta.env.DEV && name ? (
 	<p class="jotform pending t-label">{ui.formPending}: {name}</p>
 ) : null}
@@ -25,10 +27,11 @@ const id = src && jotformId(src);
 	// (JotForm's embed handler sent one form's height to another when a page had two.)
 	addEventListener("message", (e) => {
 		if (!/^https:\/\/([a-z0-9-]+\.)*jotform\.com$/i.test(e.origin) || typeof e.data !== "string") return;
-		const [kind, px, id] = e.data.split(":");
+		const [kind, px] = e.data.split(":");
 		if (kind !== "setHeight" || !/^\d+$/.test(px)) return;
-		const frame = document.getElementById(`JotFormIFrame-${id}`) as HTMLIFrameElement | null;
-		if (frame?.contentWindow === e.source) frame.style.height = `${px}px`;
+		for (const frame of document.querySelectorAll<HTMLIFrameElement>("iframe[data-jotform]")) {
+			if (frame.contentWindow === e.source) frame.style.height = `${px}px`;
+		}
 	});
 </script>
 

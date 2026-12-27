@@ -1,0 +1,104 @@
+---
+import JotForm from "../components/JotForm.astro";
+import Rich from "../components/Rich.astro";
+import { band } from "../lib/surface";
+
+interface Props {
+	value: {
+		heading?: string;
+		body?: unknown[];
+		rows?: { grade: string; status?: string }[];
+		reserve_label?: string;
+		reserve_url?: string;
+		waitlist_label?: string;
+		waitlist_heading?: string;
+		waitlist_body?: unknown[];
+		waitlist_form_url?: string;
+		background?: string;
+		anchor_id?: string;
+	};
+	blockKey: string;
+}
+const { value: v, blockKey } = Astro.props;
+// The forms list grades as "Third", "Fourth" and so on, so a row prefills them with its first word.
+const rows = (v.rows ?? []).map((row, i) => ({ ...row, id: `${blockKey}-${i}`, value: row.grade.split(" ")[0], full: row.status === "Full" }));
+---
+
+<section class:list={["blk", "seats", band(v.background)]} id={v.anchor_id || undefined}>
+	<div class="wrap grid cols-narrow">
+		<div class="col intro">
+			{v.heading && <h2 class="t-d2">{v.heading}</h2>}
+			<Rich value={v.body} class="rt-compact soft" />
+		</div>
+		<ul class="rows">
+			{rows.map(({ id, grade, status, value, full }) => {
+				const heading = v.waitlist_heading?.replace("{grade}", grade.toLowerCase());
+				return (
+					<li>
+						<div class="row">
+							<h3 class="t-serif-m" id={`${id}-grade`}>{grade}</h3>
+							<p class:list={["t-body", { soft: full }]} id={`${id}-status`}>{status}</p>
+							{full ? (
+								v.waitlist_form_url && (
+									<button type="button" class="btn" aria-expanded="false" aria-controls={`${id}-panel`} aria-describedby={`${id}-grade ${id}-status`} data-waitlist>{v.waitlist_label}</button>
+								)
+							) : (
+								v.reserve_url && <a class="btn" href={v.reserve_url} aria-describedby={`${id}-grade ${id}-status`} data-prefill-grade={value}>{v.reserve_label}</a>
+							)}
+						</div>
+						{full && v.waitlist_form_url && (
+							<div class="panel on-green" id={`${id}-panel`} hidden>
+								<div class="ask">
+									{heading && <h4 class="t-d4" tabindex="-1">{heading}</h4>}
+									<Rich value={v.waitlist_body} class="ask-text" />
+								</div>
+								<JotForm url={v.waitlist_form_url} name={heading ?? v.waitlist_label} params={{ grade: value }} height={200} />
+							</div>
+						)}
+					</li>
+				);
+			})}
+		</ul>
+	</div>
+</section>
+
+<script>
+	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-waitlist]")) {
+		const panel = document.getElementById(button.getAttribute("aria-controls")!)!;
+		button.addEventListener("click", () => {
+			const open = button.getAttribute("aria-expanded") !== "true";
+			button.setAttribute("aria-expanded", String(open));
+			panel.hidden = !open;
+			if (open) panel.querySelector<HTMLElement>("h4")?.focus({ preventScroll: true });
+		});
+	}
+	// Once a family joins, JotForm's own thank-you message stands alone in the panel.
+	addEventListener("message", (e) => {
+		if (!/^https:\/\/([a-z0-9-]+\.)*jotform\.com$/i.test(e.origin)) return;
+		if (!(typeof e.data === "string" ? e.data : JSON.stringify(e.data ?? "")).includes("submission-completed")) return;
+		for (const panel of document.querySelectorAll<HTMLElement>(".seats .panel")) {
+			if (panel.querySelector("iframe")?.contentWindow === e.source) panel.querySelector<HTMLElement>(".ask")!.hidden = true;
+		}
+	});
+</script>
+
+<style>
+	.intro { gap: var(--element); }
+	.rows { list-style: none; border-top: 1px solid var(--line); }
+	.rows li { padding-block: var(--element); border-bottom: 1px solid var(--line); }
+	.row { display: grid; grid-template-columns: 240px 1fr 207px; gap: var(--element); align-items: first baseline; }
+	.row .btn { padding-inline: var(--text-l); white-space: nowrap; }
+	.panel { display: grid; gap: var(--element); margin-top: var(--element); padding: var(--group); border-radius: var(--radius); }
+	.panel[hidden], .ask[hidden] { display: none; }
+	.ask { display: grid; gap: var(--text-m); }
+	.ask h4:focus { outline: none; }
+	.ask :global(.ask-text) { --rt-gap: var(--text-m); color: var(--on-dark-body); }
+	/* The form is a new step, so it keeps a full section's distance rather than the tighter gap between two bands of one color. */
+	.seats:global(.on-paper.band:has(+ .on-paper.band)), .seats:global(.on-green.band:has(+ .on-green.band)) { padding-bottom: var(--section); }
+	@media (min-width: 1024px) { .rows { margin-top: 5px; } }
+	@media (max-width: 639px) {
+		.row { grid-template-columns: 1fr auto; gap: var(--text-l) var(--element); }
+		.row .btn { grid-column: 1 / -1; }
+		.panel { padding: var(--element); }
+	}
+</style>
