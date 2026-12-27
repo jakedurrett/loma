@@ -56,19 +56,19 @@ for (const row of v.rows ?? []) {
 			))}
 		</div>
 	</div>
-</section>
-
-<script>
-	for (const schedule of document.querySelectorAll<HTMLElement>("[data-schedule]")) {
-		const buttons = schedule.querySelectorAll<HTMLButtonElement>("button[data-zone]");
-		for (const button of buttons) {
-			button.addEventListener("click", () => {
-				for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
-				for (const time of schedule.querySelectorAll<HTMLElement>("th [data-zone]")) time.hidden = time.dataset.zone !== button.dataset.zone;
-			});
+	{/* Inside the section: a script between sections would break the band spacing rules in global.css. */}
+	<script>
+		for (const schedule of document.querySelectorAll<HTMLElement>("[data-schedule]")) {
+			const buttons = schedule.querySelectorAll<HTMLButtonElement>("button[data-zone]");
+			for (const button of buttons) {
+				button.addEventListener("click", () => {
+					for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+					for (const time of schedule.querySelectorAll<HTMLElement>("th [data-zone]")) time.hidden = time.dataset.zone !== button.dataset.zone;
+				});
+			}
 		}
-	}
-</script>
+	</script>
+</section>
 
 <style>
 	.zones { display: flex; flex-wrap: wrap; gap: var(--text-xs); }

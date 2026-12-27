@@ -36,28 +36,28 @@ const boxed = Boolean(v.form_title || v.form_intro);
 			<JotForm url={v.form_url} name={v.form_name} redirects />
 		</div>
 	</div>
+	{/* Inside the section: a script between sections would break the band spacing rules in global.css. */}
+	<script>
+		import { prefill } from "../lib/jotform";
+
+		// Plan and grade buttons carry their answer (data-prefill-<field>) down to the page's form.
+		const answers: Record<string, string> = {};
+		document.addEventListener("click", (e) => {
+			const link = (e.target as Element).closest<HTMLElement>("a[href*='#']");
+			const picked = Object.entries(link?.dataset ?? {}).filter(([key]) => key.startsWith("prefill")) as [string, string][];
+			if (!picked.length) return;
+			for (const [key, answer] of picked) answers[key.slice("prefill".length).toLowerCase()] = answer;
+			for (const frame of document.querySelectorAll<HTMLIFrameElement>("[data-form] iframe[data-jotform]")) {
+				const src = prefill(frame.src, answers);
+				if (src === frame.src) continue;
+				// A new frame, not a new src: changing src would add a step to the Back button.
+				const next = frame.cloneNode() as HTMLIFrameElement;
+				next.src = src;
+				frame.replaceWith(next);
+			}
+		});
+	</script>
 </section>
-
-<script>
-	import { prefill } from "../lib/jotform";
-
-	// Plan and grade buttons carry their answer (data-prefill-<field>) down to the page's form.
-	const answers: Record<string, string> = {};
-	document.addEventListener("click", (e) => {
-		const link = (e.target as Element).closest<HTMLElement>("a[href*='#']");
-		const picked = Object.entries(link?.dataset ?? {}).filter(([key]) => key.startsWith("prefill")) as [string, string][];
-		if (!picked.length) return;
-		for (const [key, answer] of picked) answers[key.slice("prefill".length).toLowerCase()] = answer;
-		for (const frame of document.querySelectorAll<HTMLIFrameElement>("[data-form] iframe[data-jotform]")) {
-			const src = prefill(frame.src, answers);
-			if (src === frame.src) continue;
-			// A new frame, not a new src: changing src would add a step to the Back button.
-			const next = frame.cloneNode() as HTMLIFrameElement;
-			next.src = src;
-			frame.replaceWith(next);
-		}
-	});
-</script>
 
 <style>
 	.box { gap: var(--text-m); padding: var(--element); border: 1px solid var(--line); }

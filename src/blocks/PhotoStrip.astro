@@ -33,30 +33,30 @@ const id = `strip-${Astro.props.blockKey}`;
 				</li>
 			))}
 		</ul>
-	</section>
-)}
-
-<script>
-	for (const strip of document.querySelectorAll<HTMLElement>("[data-strip]")) {
-		const track = strip.querySelector<HTMLElement>(".track")!;
-		const controls = strip.querySelector<HTMLElement>(".controls")!;
-		const [prev, next] = controls.querySelectorAll("button");
-		const update = () => {
-			prev.disabled = track.scrollLeft <= 1;
-			next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-		};
-		for (const button of [prev, next]) {
-			button.addEventListener("click", () => {
-				const step = track.querySelector("li")!.getBoundingClientRect().width + 16;
-				const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-				track.scrollBy({ left: Number(button.dataset.dir) * step * 2, behavior: reduce ? "auto" : "smooth" });
-			});
+		{/* Inside the section: a script between sections would break the band spacing rules in global.css. */}
+	<script>
+		for (const strip of document.querySelectorAll<HTMLElement>("[data-strip]")) {
+			const track = strip.querySelector<HTMLElement>(".track")!;
+			const controls = strip.querySelector<HTMLElement>(".controls")!;
+			const [prev, next] = controls.querySelectorAll("button");
+			const update = () => {
+				prev.disabled = track.scrollLeft <= 1;
+				next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+			};
+			for (const button of [prev, next]) {
+				button.addEventListener("click", () => {
+					const step = track.querySelector("li")!.getBoundingClientRect().width + 16;
+					const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+					track.scrollBy({ left: Number(button.dataset.dir) * step * 2, behavior: reduce ? "auto" : "smooth" });
+				});
+			}
+			track.addEventListener("scroll", update, { passive: true });
+			controls.hidden = false;
+			update();
 		}
-		track.addEventListener("scroll", update, { passive: true });
-		controls.hidden = false;
-		update();
-	}
-</script>
+	</script>
+</section>
+)}
 
 <style>
 	.photos { container-type: inline-size; }
