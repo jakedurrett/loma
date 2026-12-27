@@ -9,14 +9,17 @@ interface Props {
 	height?: number;
 	/** Fields to fill in, by JotForm field name. */
 	params?: Record<string, string>;
+	/** Let the form send the whole page on to checkout after it is submitted. Chrome blocks that without the sandbox list. */
+	redirects?: boolean;
 }
-const { url, name, height = 600, params } = Astro.props;
+const { url, name, height = 600, params, redirects } = Astro.props;
 const src = jotformUrl(url) && prefill(url!, params);
 const id = src && jotformId(src);
+const sandbox = redirects ? "allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation" : undefined;
 ---
 
 {src ? (
-	<iframe class="jotform" id={id && ["JotFormIFrame", id, ...Object.values(params ?? {})].join("-")} src={src} title={name} height={height} scrolling="no" loading="lazy" allow="payment" data-jotform />
+	<iframe class="jotform" id={id && ["JotFormIFrame", id, ...Object.values(params ?? {})].join("-")} src={src} title={name} height={height} scrolling="no" loading="lazy" allow="payment" sandbox={sandbox} data-jotform />
 ) : import.meta.env.DEV && name ? (
 	<p class="jotform pending t-label">{ui.formPending}: {name}</p>
 ) : null}

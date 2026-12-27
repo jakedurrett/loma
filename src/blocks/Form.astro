@@ -33,7 +33,7 @@ const boxed = Boolean(v.form_title || v.form_intro);
 		<div class:list={["col", { box: boxed }]}>
 			{v.form_title && <h3 class="t-subhead">{v.form_title}</h3>}
 			{v.form_intro && <p class="t-small">{v.form_intro}</p>}
-			<JotForm url={v.form_url} name={v.form_name} />
+			<JotForm url={v.form_url} name={v.form_name} redirects />
 		</div>
 	</div>
 </section>
