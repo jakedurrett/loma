@@ -17,6 +17,18 @@ const { headline, intro, button_label, button_url, image, image_caption, image_s
 		<Cta button_label={button_label} button_url={button_url} />
 		<Figure image={image} caption={image_caption} shape={image_shape} sizes="(max-width: 1199px) 100vw, 1136px" priority />
 	</div>
+	<script>
+		// Stripe sends families here with ?session_id=cs_…; a Cal.com button carries it along so the booking can be matched to them.
+		const session = new URLSearchParams(location.search).get("session_id");
+		if (session?.startsWith("cs_")) {
+			for (const link of document.querySelectorAll<HTMLAnchorElement>(".hero a.btn")) {
+				if (link.hostname !== "cal.com") continue;
+				const url = new URL(link.href);
+				url.searchParams.set("metadata[checkoutSession]", session);
+				link.href = url.href;
+			}
+		}
+	</script>
 </header>
 
 <style>
