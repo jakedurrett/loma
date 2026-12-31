@@ -11,11 +11,15 @@ export interface PageLayoutPageHeroV1Block {
   _key: string;
   "headline": string;
   "intro"?: PortableTextBlock[] | null;
+  "signature"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "signature_name"?: string | null;
   "button_label"?: string | null;
   "button_url"?: string | null;
   "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
   "image_caption"?: string | null;
-  "image_shape"?: "Original" | "Panorama 7:3" | "Video 16:9" | "Wide 2:1" | "Classic 3:2" | "Landscape 4:3" | "Portrait 4:5" | "Tall 2:3" | null;
+  "image_shape"?: "Original" | "Panorama 7:3" | "Video 16:9" | "Wide 2:1" | "Classic 3:2" | "Landscape 4:3" | "Portrait 4:5" | "Portrait 3:4" | "Tall 2:3" | null;
+  "image_position"?: "Below the text" | "Beside the text" | null;
+  "hide_announcement"?: boolean | null;
 }
 
 export type PageLayoutPageHeroBlock = PageLayoutPageHeroV1Block;
@@ -239,6 +243,25 @@ export interface PageLayoutFaqV1Block {
 
 export type PageLayoutFaqBlock = PageLayoutFaqV1Block;
 
+export interface PageLayoutSeatsV1Block {
+  _type: "seats";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "body"?: PortableTextBlock[] | null;
+  "rows"?: { "grade": "Third grade" | "Fourth grade" | "Fifth grade" | "Sixth grade"; "status": "Open" | "5 seats left" | "4 seats left" | "3 seats left" | "2 seats left" | "1 seat left" | "Full" }[] | null;
+  "reserve_label"?: string | null;
+  "reserve_url"?: string | null;
+  "waitlist_label"?: string | null;
+  "waitlist_heading"?: string | null;
+  "waitlist_body"?: PortableTextBlock[] | null;
+  "waitlist_form_url"?: string | null;
+  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
+  "anchor_id"?: string | null;
+}
+
+export type PageLayoutSeatsBlock = PageLayoutSeatsV1Block;
+
 export interface PageLayoutFormV1Block {
   _type: "form";
   _version: 1;
@@ -331,26 +354,7 @@ export interface PageLayoutOpenRolesV1Block {
 
 export type PageLayoutOpenRolesBlock = PageLayoutOpenRolesV1Block;
 
-export interface PageLayoutSeatsV1Block {
-  _type: "seats";
-  _version: 1;
-  _key: string;
-  "heading"?: string | null;
-  "body"?: PortableTextBlock[] | null;
-  "rows"?: { "grade": "Third grade" | "Fourth grade" | "Fifth grade" | "Sixth grade"; "status": "Open" | "5 seats left" | "4 seats left" | "3 seats left" | "2 seats left" | "1 seat left" | "Full" }[] | null;
-  "reserve_label"?: string | null;
-  "reserve_url"?: string | null;
-  "waitlist_label"?: string | null;
-  "waitlist_heading"?: string | null;
-  "waitlist_body"?: PortableTextBlock[] | null;
-  "waitlist_form_url"?: string | null;
-  "background"?: "Cream" | "Paper" | "Green" | "Mustard" | null;
-  "anchor_id"?: string | null;
-}
-
-export type PageLayoutSeatsBlock = PageLayoutSeatsV1Block;
-
-export type PageLayoutBlock = PageLayoutPageHeroBlock | PageLayoutHomeHeroBlock | PageLayoutSectionBlock | PageLayoutFeatureStripBlock | PageLayoutPhotoStripBlock | PageLayoutTeachersBlock | PageLayoutCardGridBlock | PageLayoutWeekPlansBlock | PageLayoutScheduleBlock | PageLayoutLetterBlock | PageLayoutQuotesBlock | PageLayoutCtaBandBlock | PageLayoutPricingBlock | PageLayoutCalloutBlock | PageLayoutFaqBlock | PageLayoutFormBlock | PageLayoutProseBlock | PageLayoutVideoBlock | PageLayoutGradeBlock | PageLayoutDividerBlock | PageLayoutJumpLinksBlock | PageLayoutOpenRolesBlock | PageLayoutSeatsBlock;
+export type PageLayoutBlock = PageLayoutPageHeroBlock | PageLayoutHomeHeroBlock | PageLayoutSectionBlock | PageLayoutFeatureStripBlock | PageLayoutPhotoStripBlock | PageLayoutTeachersBlock | PageLayoutCardGridBlock | PageLayoutWeekPlansBlock | PageLayoutScheduleBlock | PageLayoutLetterBlock | PageLayoutQuotesBlock | PageLayoutCtaBandBlock | PageLayoutPricingBlock | PageLayoutCalloutBlock | PageLayoutFaqBlock | PageLayoutSeatsBlock | PageLayoutFormBlock | PageLayoutProseBlock | PageLayoutVideoBlock | PageLayoutGradeBlock | PageLayoutDividerBlock | PageLayoutJumpLinksBlock | PageLayoutOpenRolesBlock;
 
 export interface Page {
   id: string;

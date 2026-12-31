@@ -11,9 +11,11 @@ interface Props {
 const { entry } = Astro.props;
 const { title: siteTitle } = await getSiteSettings();
 const isHome = entry.id === "home";
+const layout = entry.data.layout ?? [];
+const hideNotice = layout.some((block) => block._type === "page_hero" && block.hide_announcement);
 const seo = getSeoMeta(entry, { siteTitle, siteUrl: Astro.url.origin, path: Astro.url.pathname.replace(/\/$/, "") });
 ---
 
-<Base title={isHome ? (siteTitle ?? seo.title) : seo.title} description={seo.description} canonical={seo.canonical} content={{ collection: "pages", id: entry.data.id, slug: entry.id }}>
-	<Blocks value={groupGrades(entry.data.layout ?? [])} components={blocks} />
+<Base title={isHome ? (siteTitle ?? seo.title) : seo.title} description={seo.description} canonical={seo.canonical} content={{ collection: "pages", id: entry.data.id, slug: entry.id }} hideNotice={hideNotice}>
+	<Blocks value={groupGrades(layout)} components={blocks} />
 </Base>

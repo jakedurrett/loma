@@ -12,9 +12,10 @@ interface Props {
 	description?: string | null;
 	canonical?: string | null;
 	content?: { collection: string; id: string; slug?: string | null };
+	hideNotice?: boolean;
 }
 
-const { title, description, canonical, content } = Astro.props;
+const { title, description, canonical, content, hideNotice } = Astro.props;
 const settings = await getSiteSettingsWithCacheHint();
 if (Astro.cache?.enabled) Astro.cache.set(settings.cacheHint);
 const site = settings.data.title ?? "";
@@ -61,7 +62,7 @@ const page = createPublicPageContext({
 	</head>
 	<body>
 		<EmDashBodyStart page={page} />
-		<Header />
+		<Header hideNotice={hideNotice} />
 		<main id="main" tabindex="-1">
 			<slot />
 		</main>

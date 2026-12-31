@@ -3,6 +3,11 @@ import { getMenuWithCacheHint, getSiteSettingsWithCacheHint, getWidgetAreaWithCa
 import { PortableText } from "emdash/ui";
 import { ui } from "../ui";
 
+interface Props {
+	hideNotice?: boolean;
+}
+const { hideNotice } = Astro.props;
+
 const [settings, primary, action, secondary, announcement] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
 	getMenuWithCacheHint("primary"),
@@ -23,7 +28,7 @@ const rel = (target?: string) => (target === "_blank" ? "noopener noreferrer" : 
 ---
 
 <a class="skip" href="#main">{ui.skip}</a>
-{notice && (
+{notice && !hideNotice && (
 	<aside class="notice on-mustard" aria-label={notice.title || undefined}>
 		<div class="wrap t-label-m"><PortableText value={notice.content} /></div>
 	</aside>
