@@ -6465,7 +6465,7 @@
 										{
 											"_type": "span",
 											"_key": "b407s0",
-											"text": "Your seat for the 2027–28 school year is saved, and I’m so happy your family is joining us. I know choosing this was a big decision, and I don’t take it lightly. Next, I’d love to meet you. Pick a time for your placement call, and we’ll spend fifteen minutes talking about your child, what they love and which grade fits best. Until then, go tell your kid the good news. They’re going to be in Loma’s very first class.",
+											"text": "Your seat for the 2027–28 school year is saved, and we’re so happy your family is joining us. We know choosing this was a big decision, and we don’t take it lightly. Next, you’ll meet with Melissa. Pick a time for your placement call, and she’ll spend fifteen minutes talking with you about your child, what they love and which grade fits best. Until then, go tell your kid the good news. They’re going to be in Loma’s very first class.",
 											"marks": []
 										}
 									]
@@ -6513,7 +6513,7 @@
 								{
 									"label": "August 16",
 									"title": "First day of class",
-									"description": "Class starts Monday, August 16, 2027."
+									"description": "Class starts Monday, August 16, 2027. [See the 2027–28 academic calendar](#calendar)."
 								},
 								{
 									"label": "August 1",
@@ -6537,7 +6537,7 @@
 										{
 											"_type": "span",
 											"_key": "b409s0",
-											"text": "Questions? Email me at ",
+											"text": "Questions? Email us at ",
 											"marks": []
 										},
 										{
