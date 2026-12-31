@@ -8,6 +8,7 @@ export const ui = {
 	mainNav: "Main",
 	menu: "Menu",
 	close: "Close",
+	newTab: "Opens in a new tab",
 	previous: "Previous photos",
 	next: "Next photos",
 	timeZone: "Time zone",
